@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
@@ -39,8 +41,24 @@ class Emoji extends StatelessWidget {
   final String emoji;
   final double size;
 
+  /// Kişisel kelimelerde emoji yerine fotoğraf: `file:` + dosya yolu.
+  static const photoPrefix = 'file:';
+
   @override
   Widget build(BuildContext context) {
+    if (emoji.startsWith(photoPrefix)) {
+      return ClipRRect(
+        borderRadius: BorderRadius.circular(size * 0.18),
+        child: Image.file(
+          File(emoji.substring(photoPrefix.length)),
+          width: size,
+          height: size,
+          fit: BoxFit.cover,
+          cacheWidth: (size * 3).round(),
+          errorBuilder: (_, _, _) => Text('🖼️', style: TextStyle(fontSize: size * 0.85)),
+        ),
+      );
+    }
     final path = EmojiAssets.pathFor(emoji);
     if (path == null) {
       return Text(emoji, style: TextStyle(fontSize: size * 0.85, height: 1.15));

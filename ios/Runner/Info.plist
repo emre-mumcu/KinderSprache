@@ -2,6 +2,10 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>NSCameraUsageDescription</key>
+	<string>Kişisel kelimelere fotoğraf eklemek için kamera kullanılır. Fotoğraflar yalnızca cihazda kalır.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Kişisel kelimelere galeriden fotoğraf eklemek için kullanılır. Fotoğraflar yalnızca cihazda kalır.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Söylediğin kelimeleri dinlemek için mikrofon kullanılır.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

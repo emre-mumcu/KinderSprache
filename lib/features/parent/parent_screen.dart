@@ -5,6 +5,7 @@ import '../../core/widgets/emoji.dart';
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/theme/app_theme.dart';
+import 'custom_words_screen.dart';
 import 'profiles_section.dart';
 import 'voice_record_screen.dart';
 
@@ -33,6 +34,19 @@ class ParentScreen extends StatelessWidget {
             children: [
               const ProfilesSection(),
               const Divider(height: 40),
+              Text('Kişisel kelimeler', style: text.titleLarge),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Emoji('⭐', size: 36),
+                title: Text('Çocuğunuzun hayatından kelimeler ekleyin (${scope.words.words.length} kelime)'),
+                subtitle: const Text(
+                  'Fotoğraf ya da emoji ile; ana ekranda ⭐ "Meine Wörter" olarak oynanır.',
+                ),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () =>
+                    Navigator.of(context).push(MaterialPageRoute(builder: (_) => const CustomWordsScreen())),
+              ),
+              const SizedBox(height: 16),
               Text('Kendi sesiniz', style: text.titleLarge),
               ListTile(
                 contentPadding: EdgeInsets.zero,

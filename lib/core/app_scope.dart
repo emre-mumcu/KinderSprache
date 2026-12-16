@@ -4,6 +4,7 @@ import '../content/content_repository.dart';
 import 'audio/audio_service.dart';
 import 'audio/voice_store.dart';
 import 'speech/speech_service.dart';
+import 'storage/custom_words.dart';
 import 'storage/profiles.dart';
 import 'storage/progress_store.dart';
 
@@ -17,6 +18,7 @@ class AppScope extends InheritedWidget {
     required this.speech,
     required this.profiles,
     required this.voices,
+    required this.words,
     required super.child,
   });
 
@@ -28,6 +30,9 @@ class AppScope extends InheritedWidget {
 
   /// Ebeveynin kendi sesiyle kayıtları.
   final VoiceStore voices;
+
+  /// Ebeveynin eklediği kişisel kelimeler.
+  final CustomWordStore words;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -42,5 +47,6 @@ class AppScope extends InheritedWidget {
       progress != oldWidget.progress ||
       speech != oldWidget.speech ||
       profiles != oldWidget.profiles ||
-      voices != oldWidget.voices;
+      voices != oldWidget.voices ||
+      words != oldWidget.words;
 }

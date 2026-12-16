@@ -93,6 +93,15 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Ebeveynin eklediği kişisel kelimeler ("Meine Wörter").
+  void _openMyWords(Topic topic) {
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => TopicScreen(topic: topic, pool: [for (final l in topic.lessons) ...l.items]),
+      ),
+    );
+  }
+
   /// Harfler bölümü: seviyelerden bağımsız, her zaman açık.
   Future<void> _openLetters() async {
     final letters = await AppScope.of(context).content.loadLetters();
@@ -135,7 +144,7 @@ class _HomeScreenState extends State<HomeScreen> {
               final levelLocked = snap.data!.locked;
               final pool = level.items.values.toList();
               return ListenableBuilder(
-                listenable: Listenable.merge([progress, profiles]),
+                listenable: Listenable.merge([progress, profiles, AppScope.of(context).words]),
                 builder: (context, _) {
                   final topics = level.topics;
                   final allOpen = progress.settings.unlockAll;
@@ -143,6 +152,7 @@ class _HomeScreenState extends State<HomeScreen> {
                   // Tema, bir önceki temanın tüm dersleri bitince açılır.
                   bool locked(int i) => levelLocked || (!allOpen && i > 0 && !done(topics[i - 1]));
                   final due = _dueIn(level, progress).length;
+                  final myWords = AppScope.of(context).words.topic();
                   return Column(
                     children: [
                       Row(
@@ -234,6 +244,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             ),
                           ),
                           const SizedBox(width: AppSizes.gap),
+                          if (myWords != null) ...[
+                            BigButton(
+                              emoji: '⭐',
+                              color: AppColors.islands[0],
+                              semanticLabel: 'Benim kelimelerim',
+                              onTap: () => _openMyWords(myWords),
+                            ),
+                            const SizedBox(width: AppSizes.gap),
+                          ],
                           BigButton(
                             emoji: '🔤',
                             color: AppColors.islands[2],

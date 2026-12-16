@@ -6,6 +6,7 @@ import 'core/app_scope.dart';
 import 'core/audio/audio_service.dart';
 import 'core/audio/voice_store.dart';
 import 'core/speech/speech_service.dart';
+import 'core/storage/custom_words.dart';
 import 'core/storage/profiles.dart';
 import 'core/storage/progress_store.dart';
 import 'core/theme/app_theme.dart';
@@ -13,10 +14,11 @@ import 'features/home/home_screen.dart';
 import 'features/profiles/profile_picker_screen.dart';
 
 class KinderSpracheApp extends StatefulWidget {
-  const KinderSpracheApp({super.key, required this.profiles, required this.voices});
+  const KinderSpracheApp({super.key, required this.profiles, required this.voices, required this.words});
 
   final ProfileManager profiles;
   final VoiceStore voices;
+  final CustomWordStore words;
 
   @override
   State<KinderSpracheApp> createState() => _KinderSpracheAppState();
@@ -79,6 +81,7 @@ class _KinderSpracheAppState extends State<KinderSpracheApp> {
       speech: _speech,
       profiles: widget.profiles,
       voices: widget.voices,
+      words: widget.words,
       child: MaterialApp(
         title: 'KinderSprache',
         debugShowCheckedModeBanner: false,

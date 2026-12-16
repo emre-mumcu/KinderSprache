@@ -66,6 +66,15 @@ class _VoiceRecordScreenState extends State<VoiceRecordScreen> {
         ));
       }
     }
+    final words = AppScope.of(context).words.words;
+    if (words.isNotEmpty) {
+      final store = AppScope.of(context).words;
+      groups.add((
+        title: 'Benim kelimelerim',
+        icon: '⭐',
+        entries: [for (final w in words) (emoji: store.itemFor(w).emoji, text: w.target)],
+      ));
+    }
     for (final t in widget.level.topics) {
       final seen = <String>{};
       groups.add((
