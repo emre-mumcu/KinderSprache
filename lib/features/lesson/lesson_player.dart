@@ -9,6 +9,8 @@ import '../../core/widgets/big_button.dart';
 import '../rewards/reward_screen.dart';
 import 'activities/flashcard_activity.dart';
 import 'activities/listen_choose_activity.dart';
+import 'activities/memory_activity.dart';
+import 'activities/scene_activity.dart';
 import 'activities/speak_activity.dart';
 import 'activities/true_false_activity.dart';
 import 'activity.dart';
@@ -20,8 +22,8 @@ class LessonPlayer extends StatefulWidget {
 
   final Lesson lesson;
 
-  /// Henüz yazılmamış aktiviteler (memory, speak, scene…) atlanır.
-  static const supported = {'flashcard', 'listen_choose', 'true_false', 'speak'};
+  /// Henüz yazılmamış aktiviteler (ör. Seviye 2 oyunları) atlanır.
+  static const supported = {'flashcard', 'listen_choose', 'memory', 'true_false', 'scene', 'speak'};
 
   @override
   State<LessonPlayer> createState() => _LessonPlayerState();
@@ -29,7 +31,10 @@ class LessonPlayer extends StatefulWidget {
 
 class _LessonPlayerState extends State<LessonPlayer> {
   late final List<String> _plan = () {
-    final p = widget.lesson.activities.where(LessonPlayer.supported.contains).toList();
+    final p = widget.lesson.activities
+        .where(LessonPlayer.supported.contains)
+        .where((a) => a != 'scene' || widget.lesson.scenes.isNotEmpty)
+        .toList();
     return p.isEmpty ? ['flashcard'] : p;
   }();
 
@@ -74,6 +79,8 @@ class _LessonPlayerState extends State<LessonPlayer> {
     return switch (_plan[_step]) {
       'listen_choose' => ListenChooseActivity(lesson: lesson, onDone: _onDone),
       'true_false' => TrueFalseActivity(lesson: lesson, onDone: _onDone),
+      'memory' => MemoryActivity(lesson: lesson, onDone: _onDone),
+      'scene' => SceneActivity(lesson: lesson, onDone: _onDone),
       'speak' => SpeakActivity(lesson: lesson, onDone: _onDone),
       _ => FlashcardActivity(lesson: lesson, onDone: _onDone),
     };

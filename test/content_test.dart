@@ -21,6 +21,8 @@ void main() {
         for (final l in t.lessons) {
           expect(ids.add('lesson:${l.id}'), isTrue, reason: 'Tekrarlı ders id: ${l.id}');
           expect(l.items.length, greaterThanOrEqualTo(4), reason: '${l.id}: Dinle-Seç için en az 4 öğe');
+          final emojis = l.items.map((i) => i.emoji).toSet();
+          expect(emojis.length, l.items.length, reason: '${l.id}: ders içinde aynı emoji iki kez');
           for (final i in l.items) {
             expect(ids.add('item:${i.id}'), isTrue, reason: 'Tekrarlı öğe id: ${i.id}');
             expect(i.target.trim(), isNotEmpty);

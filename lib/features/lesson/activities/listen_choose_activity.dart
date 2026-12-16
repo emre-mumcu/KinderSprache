@@ -72,7 +72,11 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
     if (mounted) await _speakPrompt();
   }
 
-  Future<void> _speakPrompt() => _audio.speak(_target.prompt ?? _target.target, lang: 'de');
+  /// İsimlerde "Wo ist der Stift?" sorusu, diğerlerinde ifadenin kendisi.
+  String get _promptText =>
+      _target.prompt ?? (_target.article != null ? 'Wo ist ${_target.target}?' : _target.target);
+
+  Future<void> _speakPrompt() => _audio.speak(_promptText, lang: 'de');
 
   Future<void> _onTap(ContentItem item) async {
     if (_solved || _wrong.contains(item.id)) return;

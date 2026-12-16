@@ -37,18 +37,64 @@ class ContentItem {
   );
 }
 
+/// Ders öğelerine id ile erişim (sahne cevapları tüm seviyeden seçilebilir).
+typedef ItemIndex = Map<String, ContentItem>;
+
+/// Mini diyalog: bir karakter konuşur, çocuk doğru cevap kartını seçer.
+class Scene {
+  const Scene({
+    required this.speaker,
+    required this.target,
+    required this.source,
+    required this.answers,
+    required this.correct,
+    this.picture,
+  });
+
+  /// Konuşan karakter (emoji), ör. 🧑‍🏫.
+  final String speaker;
+
+  /// Durumu gösteren isteğe bağlı resim (ör. 🥤 = susamış).
+  final String? picture;
+  final String target;
+  final String source;
+  final List<ContentItem> answers;
+  final ContentItem correct;
+
+  factory Scene.fromJson(Map<String, dynamic> j, String src, String tgt, ItemIndex index) {
+    ContentItem find(String id) => index[id] ?? (throw ArgumentError('Sahnede bilinmeyen öğe: $id'));
+    final answers = [for (final a in j['answers'] as List) find(a as String)];
+    final correct = find(j['correct'] as String);
+    if (!answers.contains(correct)) throw ArgumentError('Doğru cevap seçeneklerde yok: ${correct.id}');
+    return Scene(
+      speaker: j['speaker'] as String,
+      picture: j['picture'] as String?,
+      target: j[tgt] as String,
+      source: j[src] as String,
+      answers: answers,
+      correct: correct,
+    );
+  }
+}
+
 class Lesson {
-  const Lesson({required this.id, required this.items, required this.activities});
+  const Lesson({required this.id, required this.items, required this.activities, this.scenes = const []});
+
+  /// JSON'da "activities" yoksa kullanılan varsayılan ders akışı.
+  static const defaultActivities = ['flashcard', 'listen_choose', 'memory', 'true_false', 'scene', 'speak'];
 
   final String id;
   final List<ContentItem> items;
   final List<String> activities;
+  final List<Scene> scenes;
 
-  factory Lesson.fromJson(Map<String, dynamic> j, String src, String tgt) => Lesson(
+  factory Lesson.fromJson(Map<String, dynamic> j, String src, String tgt, ItemIndex index) => Lesson(
     id: j['id'] as String,
-    items: [for (final i in j['items'] as List) ContentItem.fromJson(i as Map<String, dynamic>, src, tgt)],
-    activities: [
-      for (final a in (j['activities'] as List? ?? const ['flashcard'])) a as String,
+    items: [for (final i in j['items'] as List) index[(i as Map<String, dynamic>)['id']]!],
+    activities: [for (final a in (j['activities'] as List? ?? defaultActivities)) a as String],
+    scenes: [
+      for (final s in (j['scenes'] as List? ?? const []))
+        Scene.fromJson(s as Map<String, dynamic>, src, tgt, index),
     ],
   );
 }
@@ -68,14 +114,16 @@ class Topic {
   final String titleTarget;
   final List<Lesson> lessons;
 
-  factory Topic.fromJson(Map<String, dynamic> j, String src, String tgt) {
+  factory Topic.fromJson(Map<String, dynamic> j, String src, String tgt, ItemIndex index) {
     final title = j['title'] as Map<String, dynamic>;
     return Topic(
       id: j['id'] as String,
       icon: j['icon'] as String,
       titleSource: title[src] as String,
       titleTarget: title[tgt] as String,
-      lessons: [for (final l in j['lessons'] as List) Lesson.fromJson(l as Map<String, dynamic>, src, tgt)],
+      lessons: [
+        for (final l in j['lessons'] as List) Lesson.fromJson(l as Map<String, dynamic>, src, tgt, index),
+      ],
     );
   }
 }
@@ -96,11 +144,24 @@ class LevelContent {
   factory LevelContent.fromJson(Map<String, dynamic> j) {
     final src = j['source'] as String;
     final tgt = j['target'] as String;
+    final topicsJson = j['topics'] as List;
+    // 1. geçiş: tüm öğeleri indeksle (tekrarlı id hata verir).
+    final index = <String, ContentItem>{};
+    for (final t in topicsJson) {
+      for (final l in (t as Map<String, dynamic>)['lessons'] as List) {
+        for (final i in (l as Map<String, dynamic>)['items'] as List) {
+          final item = ContentItem.fromJson(i as Map<String, dynamic>, src, tgt);
+          if (index.containsKey(item.id)) throw ArgumentError('Tekrarlı öğe id: ${item.id}');
+          index[item.id] = item;
+        }
+      }
+    }
+    // 2. geçiş: temalar, dersler ve sahneler.
     return LevelContent(
       level: j['level'] as int,
       sourceLang: src,
       targetLang: tgt,
-      topics: [for (final t in j['topics'] as List) Topic.fromJson(t as Map<String, dynamic>, src, tgt)],
+      topics: [for (final t in topicsJson) Topic.fromJson(t as Map<String, dynamic>, src, tgt, index)],
     );
   }
 }

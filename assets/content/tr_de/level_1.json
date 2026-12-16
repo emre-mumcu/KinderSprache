@@ -4,13 +4,10 @@
   "target": "de",
   "topics": [
     {
-      "id": "greetings",
-      "icon": "👋",
-      "title": { "tr": "Merhaba!", "de": "Hallo!" },
+      "id": "greetings", "icon": "👋", "title": { "tr": "Merhaba!", "de": "Hallo!" },
       "lessons": [
         {
           "id": "greetings_1",
-          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "hallo", "emoji": "🙋", "de": "Hallo!", "tr": "Merhaba!" },
             { "id": "guten_morgen", "emoji": "🌅", "de": "Guten Morgen!", "tr": "Günaydın!" },
@@ -18,11 +15,14 @@
             { "id": "bis_morgen", "emoji": "📅", "de": "Bis morgen!", "tr": "Yarın görüşürüz!" },
             { "id": "danke", "emoji": "🙏", "de": "Danke!", "tr": "Teşekkürler!" },
             { "id": "bitte", "emoji": "🎁", "de": "Bitte!", "tr": "Lütfen! / Buyrun!" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Guten Morgen!", "tr": "Günaydın!", "answers": ["guten_morgen", "tschuess", "danke"], "correct": "guten_morgen" },
+            { "speaker": "👦", "picture": "🎁", "de": "Hier, für dich!", "tr": "Al, bu senin için!", "answers": ["danke", "hallo", "bis_morgen"], "correct": "danke" }
           ]
         },
         {
           "id": "greetings_2",
-          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "ja", "emoji": "👍", "de": "Ja!", "tr": "Evet!" },
             { "id": "nein", "emoji": "👎", "de": "Nein!", "tr": "Hayır!" },
@@ -30,18 +30,19 @@
             { "id": "mir_gehts_gut", "emoji": "😊", "de": "Mir geht's gut!", "tr": "İyiyim!" },
             { "id": "entschuldigung", "emoji": "🙇", "de": "Entschuldigung!", "tr": "Özür dilerim! / Affedersin!" },
             { "id": "gute_nacht", "emoji": "🌙", "de": "Gute Nacht!", "tr": "İyi geceler!" }
+          ],
+          "scenes": [
+            { "speaker": "👧", "de": "Hallo! Wie geht's?", "tr": "Merhaba! Nasılsın?", "answers": ["mir_gehts_gut", "gute_nacht", "nein"], "correct": "mir_gehts_gut" },
+            { "speaker": "👦", "picture": "💥", "de": "Aua! Du hast mich geschubst!", "tr": "Ah! Beni ittin!", "answers": ["entschuldigung", "ja", "wie_gehts"], "correct": "entschuldigung" }
           ]
         }
       ]
     },
     {
-      "id": "needs",
-      "icon": "🆘",
-      "title": { "tr": "Yardım", "de": "Ich brauche Hilfe" },
+      "id": "needs", "icon": "🆘", "title": { "tr": "Yardım", "de": "Ich brauche Hilfe" },
       "lessons": [
         {
           "id": "needs_1",
-          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "toilette", "emoji": "🚽", "de": "Ich muss auf die Toilette.", "tr": "Tuvalete gitmem lazım." },
             { "id": "durst", "emoji": "🥤", "de": "Ich habe Durst.", "tr": "Susadım." },
@@ -49,11 +50,14 @@
             { "id": "schlecht", "emoji": "🤢", "de": "Mir ist schlecht.", "tr": "Midem bulanıyor." },
             { "id": "bauchweh", "emoji": "🤕", "de": "Mein Bauch tut weh.", "tr": "Karnım ağrıyor." },
             { "id": "kalt", "emoji": "🥶", "de": "Mir ist kalt.", "tr": "Üşüdüm." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🚽", "de": "Was ist los?", "tr": "Ne oldu?", "answers": ["toilette", "hunger", "kalt"], "correct": "toilette" },
+            { "speaker": "🧑‍🏫", "picture": "🥤", "de": "Was brauchst du?", "tr": "Neye ihtiyacın var?", "answers": ["durst", "bauchweh", "schlecht"], "correct": "durst" }
           ]
         },
         {
           "id": "needs_2",
-          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "verstehe_nicht", "emoji": "❓", "de": "Ich verstehe das nicht.", "tr": "Anlamıyorum." },
             { "id": "weiss_nicht", "emoji": "🤷", "de": "Ich weiß es nicht.", "tr": "Bilmiyorum." },
@@ -61,18 +65,19 @@
             { "id": "noch_einmal", "emoji": "🔁", "de": "Noch einmal, bitte.", "tr": "Bir daha, lütfen." },
             { "id": "langsamer", "emoji": "🐢", "de": "Langsamer, bitte.", "tr": "Daha yavaş, lütfen." },
             { "id": "fertig", "emoji": "✅", "de": "Ich bin fertig.", "tr": "Bitirdim." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "❓", "de": "Hast du das verstanden?", "tr": "Anladın mı?", "answers": ["verstehe_nicht", "fertig", "danke"], "correct": "verstehe_nicht" },
+            { "speaker": "🧑‍🏫", "picture": "✏️", "de": "Bist du schon fertig?", "tr": "Bitirdin mi?", "answers": ["fertig", "langsamer", "hallo"], "correct": "fertig" }
           ]
         }
       ]
     },
     {
-      "id": "teacher",
-      "icon": "🧑‍🏫",
-      "title": { "tr": "Öğretmen diyor ki", "de": "Die Lehrerin sagt" },
+      "id": "teacher", "icon": "🧑‍🏫", "title": { "tr": "Öğretmen diyor ki", "de": "Die Lehrerin sagt" },
       "lessons": [
         {
           "id": "teacher_1",
-          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "setz_dich", "emoji": "🪑", "de": "Setz dich!", "tr": "Otur!" },
             { "id": "steh_auf", "emoji": "🧍", "de": "Steh auf!", "tr": "Ayağa kalk!" },
@@ -84,7 +89,6 @@
         },
         {
           "id": "teacher_2",
-          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "buch_auf", "emoji": "📖", "de": "Mach das Buch auf!", "tr": "Kitabı aç!" },
             { "id": "pack_ein", "emoji": "🎒", "de": "Pack deine Sachen ein!", "tr": "Eşyalarını çantana koy!" },
@@ -92,6 +96,419 @@
             { "id": "haende_waschen", "emoji": "🧼", "de": "Wasch dir die Hände!", "tr": "Ellerini yıka!" },
             { "id": "reihe", "emoji": "🚶🚶🚶", "de": "Stellt euch in einer Reihe auf!", "tr": "Sıraya girin!" },
             { "id": "melde_dich", "emoji": "✋", "de": "Melde dich!", "tr": "Parmak kaldır!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "me", "icon": "🙂", "title": { "tr": "Ben", "de": "Das bin ich" },
+      "lessons": [
+        {
+          "id": "me_1",
+          "items": [
+            { "id": "wie_heisst_du", "emoji": "🤔", "de": "Wie heißt du?", "tr": "Adın ne?" },
+            { "id": "ich_heisse", "emoji": "😀", "de": "Ich heiße Fini.", "tr": "Benim adım Fini." },
+            { "id": "wie_alt", "emoji": "🎂", "de": "Wie alt bist du?", "tr": "Kaç yaşındasın?" },
+            { "id": "ich_bin_sechs", "emoji": "6️⃣", "de": "Ich bin sechs Jahre alt.", "tr": "Altı yaşındayım." },
+            { "id": "woher", "emoji": "🌍", "de": "Woher kommst du?", "tr": "Nereden geliyorsun?" },
+            { "id": "tuerkei", "emoji": "🇹🇷", "de": "Ich komme aus der Türkei.", "tr": "Türkiye'den geliyorum." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Hallo! Wie heißt du?", "tr": "Merhaba! Adın ne?", "answers": ["ich_heisse", "ich_bin_sechs", "tuerkei"], "correct": "ich_heisse" },
+            { "speaker": "👧", "de": "Wie alt bist du?", "tr": "Kaç yaşındasın?", "answers": ["ich_bin_sechs", "tuerkei", "ich_heisse"], "correct": "ich_bin_sechs" },
+            { "speaker": "👦", "de": "Woher kommst du?", "tr": "Nereden geliyorsun?", "answers": ["tuerkei", "ich_heisse", "ich_bin_sechs"], "correct": "tuerkei" }
+          ]
+        },
+        {
+          "id": "me_2",
+          "items": [
+            { "id": "ich_wohne", "emoji": "🏠", "de": "Ich wohne in Deutschland.", "tr": "Almanya'da yaşıyorum." },
+            { "id": "ich_spreche", "emoji": "🗣️", "de": "Ich spreche Türkisch.", "tr": "Türkçe konuşuyorum." },
+            { "id": "ich_lerne", "emoji": "📚", "de": "Ich lerne Deutsch.", "tr": "Almanca öğreniyorum." },
+            { "id": "junge", "emoji": "👦", "de": "Ich bin ein Junge.", "tr": "Ben bir erkek çocuğum." },
+            { "id": "maedchen", "emoji": "👧", "de": "Ich bin ein Mädchen.", "tr": "Ben bir kız çocuğum." },
+            { "id": "freunde", "emoji": "🤝", "de": "Wir sind Freunde.", "tr": "Biz arkadaşız." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Welche Sprache sprichst du zu Hause?", "tr": "Evde hangi dili konuşuyorsun?", "answers": ["ich_spreche", "ich_wohne", "freunde"], "correct": "ich_spreche" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classroom", "icon": "✏️", "title": { "tr": "Sınıfımız", "de": "Im Klassenzimmer" },
+      "lessons": [
+        {
+          "id": "classroom_1",
+          "items": [
+            { "id": "stift", "emoji": "✏️", "de": "der Stift", "article": "der", "tr": "kalem" },
+            { "id": "schere", "emoji": "✂️", "de": "die Schere", "article": "die", "tr": "makas" },
+            { "id": "kleber", "emoji": "🧴", "de": "der Kleber", "article": "der", "tr": "yapıştırıcı" },
+            { "id": "heft", "emoji": "📓", "de": "das Heft", "article": "das", "tr": "defter" },
+            { "id": "buch", "emoji": "📕", "de": "das Buch", "article": "das", "tr": "kitap" },
+            { "id": "lineal", "emoji": "📏", "de": "das Lineal", "article": "das", "tr": "cetvel" }
+          ],
+          "scenes": [
+            { "speaker": "👧", "picture": "✂️", "de": "Kann ich deine Schere haben?", "tr": "Makasını alabilir miyim?", "answers": ["bitte", "tschuess", "gute_nacht"], "correct": "bitte" },
+            { "speaker": "🧑‍🏫", "de": "Nimm deinen Stift!", "tr": "Kalemini al!", "answers": ["stift", "schere", "heft"], "correct": "stift" }
+          ]
+        },
+        {
+          "id": "classroom_2",
+          "items": [
+            { "id": "ranzen", "emoji": "🎒", "de": "der Ranzen", "article": "der", "tr": "okul çantası" },
+            { "id": "stuhl", "emoji": "🪑", "de": "der Stuhl", "article": "der", "tr": "sandalye" },
+            { "id": "tuer", "emoji": "🚪", "de": "die Tür", "article": "die", "tr": "kapı" },
+            { "id": "fenster", "emoji": "🪟", "de": "das Fenster", "article": "das", "tr": "pencere" },
+            { "id": "buntstift", "emoji": "🖍️", "de": "der Buntstift", "article": "der", "tr": "boya kalemi" },
+            { "id": "pinsel", "emoji": "🖌️", "de": "der Pinsel", "article": "der", "tr": "fırça" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Mach bitte die Tür zu!", "tr": "Kapıyı kapatır mısın?", "answers": ["tuer", "fenster", "stuhl"], "correct": "tuer" },
+            { "speaker": "🧑‍🏫", "de": "Wir malen. Nimm einen Pinsel!", "tr": "Resim yapıyoruz. Bir fırça al!", "answers": ["pinsel", "ranzen", "fenster"], "correct": "pinsel" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "play", "icon": "⚽", "title": { "tr": "Oyun", "de": "Wir spielen" },
+      "lessons": [
+        {
+          "id": "play_1",
+          "items": [
+            { "id": "mitspielen", "emoji": "🙋", "de": "Darf ich mitspielen?", "tr": "Ben de oynayabilir miyim?" },
+            { "id": "willst_du_spielen", "emoji": "🤾", "de": "Willst du mit mir spielen?", "tr": "Benimle oynamak ister misin?" },
+            { "id": "ich_bin_dran", "emoji": "☝️", "de": "Ich bin dran.", "tr": "Sıra bende." },
+            { "id": "du_bist_dran", "emoji": "👉", "de": "Du bist dran.", "tr": "Sıra sende." },
+            { "id": "komm_mit", "emoji": "🏃", "de": "Komm mit!", "tr": "Benimle gel!" },
+            { "id": "warte", "emoji": "⏳", "de": "Warte mal!", "tr": "Bekle!" }
+          ],
+          "scenes": [
+            { "speaker": "👧", "picture": "⚽", "de": "Wir spielen Fußball.", "tr": "Futbol oynuyoruz.", "answers": ["mitspielen", "warte", "tschuess"], "correct": "mitspielen" },
+            { "speaker": "👦", "de": "Willst du mit mir spielen?", "tr": "Benimle oynamak ister misin?", "answers": ["ja", "gute_nacht", "kalt"], "correct": "ja" }
+          ]
+        },
+        {
+          "id": "play_2",
+          "items": [
+            { "id": "ball", "emoji": "⚽", "de": "der Ball", "article": "der", "tr": "top" },
+            { "id": "sandkasten", "emoji": "🏖️", "de": "der Sandkasten", "article": "der", "tr": "kum havuzu" },
+            { "id": "fangen", "emoji": "🏃‍♀️", "de": "Fangen spielen", "tr": "kovalamaca oynamak" },
+            { "id": "verstecken", "emoji": "🙈", "de": "Verstecken spielen", "tr": "saklambaç oynamak" },
+            { "id": "hoer_auf", "emoji": "🛑", "de": "Hör auf!", "tr": "Dur! Yapma!" },
+            { "id": "gewonnen", "emoji": "🏆", "de": "Ich habe gewonnen!", "tr": "Kazandım!" }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "😠", "de": "Ich nehme deinen Ball weg!", "tr": "Topunu alıyorum!", "answers": ["hoer_auf", "gewonnen", "danke"], "correct": "hoer_auf" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "colors", "icon": "🎨", "title": { "tr": "Renkler", "de": "Farben" },
+      "lessons": [
+        {
+          "id": "colors_1",
+          "items": [
+            { "id": "rot", "emoji": "🔴", "de": "rot", "tr": "kırmızı" },
+            { "id": "blau", "emoji": "🔵", "de": "blau", "tr": "mavi" },
+            { "id": "gelb", "emoji": "🟡", "de": "gelb", "tr": "sarı" },
+            { "id": "gruen", "emoji": "🟢", "de": "grün", "tr": "yeşil" },
+            { "id": "schwarz", "emoji": "⚫", "de": "schwarz", "tr": "siyah" },
+            { "id": "weiss", "emoji": "⚪", "de": "weiß", "tr": "beyaz" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🍌", "de": "Welche Farbe hat die Banane?", "tr": "Muz ne renk?", "answers": ["gelb", "blau", "rot"], "correct": "gelb" },
+            { "speaker": "🧑‍🏫", "picture": "🌳", "de": "Welche Farbe hat der Baum?", "tr": "Ağaç ne renk?", "answers": ["gruen", "schwarz", "gelb"], "correct": "gruen" }
+          ]
+        },
+        {
+          "id": "colors_2",
+          "items": [
+            { "id": "orange", "emoji": "🟠", "de": "orange", "tr": "turuncu" },
+            { "id": "rosa", "emoji": "🌸", "de": "rosa", "tr": "pembe" },
+            { "id": "lila", "emoji": "🟣", "de": "lila", "tr": "mor" },
+            { "id": "braun", "emoji": "🟤", "de": "braun", "tr": "kahverengi" },
+            { "id": "grau", "emoji": "🐘", "de": "grau", "tr": "gri" },
+            { "id": "bunt", "emoji": "🌈", "de": "bunt", "tr": "rengârenk" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🍫", "de": "Welche Farbe hat die Schokolade?", "tr": "Çikolata ne renk?", "answers": ["braun", "rosa", "lila"], "correct": "braun" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "numbers", "icon": "🔢", "title": { "tr": "Sayılar", "de": "Zahlen" },
+      "lessons": [
+        {
+          "id": "numbers_1",
+          "items": [
+            { "id": "eins", "emoji": "1️⃣", "de": "eins", "tr": "bir" },
+            { "id": "zwei", "emoji": "2️⃣", "de": "zwei", "tr": "iki" },
+            { "id": "drei", "emoji": "3️⃣", "de": "drei", "tr": "üç" },
+            { "id": "vier", "emoji": "4️⃣", "de": "vier", "tr": "dört" },
+            { "id": "fuenf", "emoji": "5️⃣", "de": "fünf", "tr": "beş" },
+            { "id": "sechs", "emoji": "6️⃣", "de": "sechs", "tr": "altı" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "✋", "de": "Wie viele Finger hat eine Hand?", "tr": "Bir elde kaç parmak var?", "answers": ["fuenf", "zwei", "drei"], "correct": "fuenf" },
+            { "speaker": "🧑‍🏫", "picture": "🍎🍎🍎", "de": "Wie viele Äpfel sind das?", "tr": "Kaç elma var?", "answers": ["drei", "eins", "sechs"], "correct": "drei" }
+          ]
+        },
+        {
+          "id": "numbers_2",
+          "items": [
+            { "id": "sieben", "emoji": "7️⃣", "de": "sieben", "tr": "yedi" },
+            { "id": "acht", "emoji": "8️⃣", "de": "acht", "tr": "sekiz" },
+            { "id": "neun", "emoji": "9️⃣", "de": "neun", "tr": "dokuz" },
+            { "id": "zehn", "emoji": "🔟", "de": "zehn", "tr": "on" },
+            { "id": "null", "emoji": "0️⃣", "de": "null", "tr": "sıfır" },
+            { "id": "wie_viele", "emoji": "🧮", "de": "Wie viele?", "tr": "Kaç tane?" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🙌", "de": "Wie viele Finger hast du?", "tr": "Kaç parmağın var?", "answers": ["zehn", "sieben", "null"], "correct": "zehn" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "family", "icon": "👨‍👩‍👧", "title": { "tr": "Ailem", "de": "Meine Familie" },
+      "lessons": [
+        {
+          "id": "family_1",
+          "items": [
+            { "id": "mama", "emoji": "👩", "de": "die Mama", "article": "die", "tr": "anne" },
+            { "id": "papa", "emoji": "👨", "de": "der Papa", "article": "der", "tr": "baba" },
+            { "id": "bruder", "emoji": "👦", "de": "der Bruder", "article": "der", "tr": "erkek kardeş / abi" },
+            { "id": "schwester", "emoji": "👧", "de": "die Schwester", "article": "die", "tr": "kız kardeş / abla" },
+            { "id": "baby", "emoji": "👶", "de": "das Baby", "article": "das", "tr": "bebek" },
+            { "id": "familie", "emoji": "👨‍👩‍👧", "de": "die Familie", "article": "die", "tr": "aile" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "👶", "de": "Wer ist das?", "tr": "Bu kim?", "answers": ["baby", "papa", "schwester"], "correct": "baby" }
+          ]
+        },
+        {
+          "id": "family_2",
+          "items": [
+            { "id": "oma", "emoji": "👵", "de": "die Oma", "article": "die", "tr": "büyükanne / nine" },
+            { "id": "opa", "emoji": "👴", "de": "der Opa", "article": "der", "tr": "büyükbaba / dede" },
+            { "id": "tante", "emoji": "👩‍🦰", "de": "die Tante", "article": "die", "tr": "teyze / hala" },
+            { "id": "onkel", "emoji": "🧔", "de": "der Onkel", "article": "der", "tr": "amca / dayı" },
+            { "id": "hab_dich_lieb", "emoji": "❤️", "de": "Ich hab dich lieb.", "tr": "Seni seviyorum." },
+            { "id": "zu_hause", "emoji": "🏡", "de": "Ich bin zu Hause.", "tr": "Evdeyim." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "👵", "de": "Wer ist das?", "tr": "Bu kim?", "answers": ["oma", "opa", "onkel"], "correct": "oma" },
+            { "speaker": "🧑‍🏫", "picture": "👴", "de": "Und wer ist das?", "tr": "Peki bu kim?", "answers": ["opa", "tante", "oma"], "correct": "opa" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "body", "icon": "🖐️", "title": { "tr": "Vücudum", "de": "Mein Körper" },
+      "lessons": [
+        {
+          "id": "body_1",
+          "items": [
+            { "id": "kopf", "emoji": "🧑", "de": "der Kopf", "article": "der", "tr": "baş / kafa" },
+            { "id": "hand", "emoji": "✋", "de": "die Hand", "article": "die", "tr": "el" },
+            { "id": "fuss", "emoji": "🦶", "de": "der Fuß", "article": "der", "tr": "ayak" },
+            { "id": "auge", "emoji": "👁️", "de": "das Auge", "article": "das", "tr": "göz" },
+            { "id": "nase", "emoji": "👃", "de": "die Nase", "article": "die", "tr": "burun" },
+            { "id": "mund", "emoji": "👄", "de": "der Mund", "article": "der", "tr": "ağız" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Womit siehst du?", "tr": "Neyle görürsün?", "answers": ["auge", "nase", "fuss"], "correct": "auge" },
+            { "speaker": "🧑‍🏫", "picture": "🌸", "de": "Womit riechst du?", "tr": "Neyle koklarsın?", "answers": ["nase", "hand", "mund"], "correct": "nase" }
+          ]
+        },
+        {
+          "id": "body_2",
+          "items": [
+            { "id": "ohr", "emoji": "👂", "de": "das Ohr", "article": "das", "tr": "kulak" },
+            { "id": "zahn", "emoji": "🦷", "de": "der Zahn", "article": "der", "tr": "diş" },
+            { "id": "haare", "emoji": "💇", "de": "die Haare", "article": "die", "prompt": "Wo sind die Haare?", "tr": "saçlar" },
+            { "id": "arm", "emoji": "💪", "de": "der Arm", "article": "der", "tr": "kol" },
+            { "id": "bein", "emoji": "🦵", "de": "das Bein", "article": "das", "tr": "bacak" },
+            { "id": "krank", "emoji": "🤒", "de": "Ich bin krank.", "tr": "Hastayım." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🎵", "de": "Womit hörst du?", "tr": "Neyle duyarsın?", "answers": ["ohr", "zahn", "bein"], "correct": "ohr" },
+            { "speaker": "👩", "picture": "🤒", "de": "Was ist los?", "tr": "Ne oldu?", "answers": ["krank", "gewonnen", "fertig"], "correct": "krank" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "food", "icon": "🍎", "title": { "tr": "Yemek", "de": "Essen und Trinken" },
+      "lessons": [
+        {
+          "id": "food_1",
+          "items": [
+            { "id": "apfel", "emoji": "🍎", "de": "der Apfel", "article": "der", "tr": "elma" },
+            { "id": "banane", "emoji": "🍌", "de": "die Banane", "article": "die", "tr": "muz" },
+            { "id": "brot", "emoji": "🥖", "de": "das Brot", "article": "das", "tr": "ekmek" },
+            { "id": "wasser", "emoji": "💧", "de": "das Wasser", "article": "das", "tr": "su" },
+            { "id": "milch", "emoji": "🥛", "de": "die Milch", "article": "die", "tr": "süt" },
+            { "id": "kaese", "emoji": "🧀", "de": "der Käse", "article": "der", "tr": "peynir" }
+          ],
+          "scenes": [
+            { "speaker": "👩‍🍳", "de": "Was möchtest du trinken?", "tr": "Ne içmek istersin?", "answers": ["milch", "brot", "apfel"], "correct": "milch" }
+          ]
+        },
+        {
+          "id": "food_2",
+          "items": [
+            { "id": "ei", "emoji": "🥚", "de": "das Ei", "article": "das", "tr": "yumurta" },
+            { "id": "nudeln", "emoji": "🍝", "de": "die Nudeln", "article": "die", "prompt": "Wo sind die Nudeln?", "tr": "makarna" },
+            { "id": "pausenbrot", "emoji": "🥪", "de": "das Pausenbrot", "article": "das", "tr": "beslenme (okulda)" },
+            { "id": "schmeckt", "emoji": "😋", "de": "Das schmeckt gut!", "tr": "Çok lezzetli!" },
+            { "id": "mag_nicht", "emoji": "🙅", "de": "Das mag ich nicht.", "tr": "Bunu sevmiyorum." },
+            { "id": "kein_schwein", "emoji": "🐷", "de": "Ich esse kein Schweinefleisch.", "tr": "Domuz eti yemiyorum." }
+          ],
+          "scenes": [
+            { "speaker": "👩‍🍳", "picture": "🍝", "de": "Schmeckt es dir?", "tr": "Beğendin mi?", "answers": ["schmeckt", "nudeln", "ei"], "correct": "schmeckt" },
+            { "speaker": "👩‍🍳", "picture": "🌭", "de": "Möchtest du eine Wurst mit Schweinefleisch?", "tr": "Domuz etli sosis ister misin?", "answers": ["kein_schwein", "schmeckt", "pausenbrot"], "correct": "kein_schwein" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "feelings", "icon": "😊", "title": { "tr": "Duygular", "de": "Gefühle" },
+      "lessons": [
+        {
+          "id": "feelings_1",
+          "items": [
+            { "id": "froh", "emoji": "😄", "de": "Ich bin froh.", "tr": "Mutluyum." },
+            { "id": "traurig", "emoji": "😢", "de": "Ich bin traurig.", "tr": "Üzgünüm." },
+            { "id": "muede", "emoji": "😴", "de": "Ich bin müde.", "tr": "Yorgunum / Uykum var." },
+            { "id": "wuetend", "emoji": "😠", "de": "Ich bin wütend.", "tr": "Kızgınım." },
+            { "id": "angst", "emoji": "😨", "de": "Ich habe Angst.", "tr": "Korkuyorum." },
+            { "id": "ueberrascht", "emoji": "😮", "de": "Ich bin überrascht.", "tr": "Şaşırdım." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "😢", "de": "Wie fühlst du dich?", "tr": "Kendini nasıl hissediyorsun?", "answers": ["traurig", "froh", "muede"], "correct": "traurig" },
+            { "speaker": "🧑‍🏫", "picture": "😴", "de": "Wie fühlst du dich?", "tr": "Kendini nasıl hissediyorsun?", "answers": ["muede", "wuetend", "froh"], "correct": "muede" }
+          ]
+        },
+        {
+          "id": "feelings_2",
+          "items": [
+            { "id": "alles_gut", "emoji": "🤗", "de": "Alles gut?", "tr": "İyi misin?" },
+            { "id": "nicht_schlimm", "emoji": "👌", "de": "Das ist nicht schlimm.", "tr": "Önemli değil." },
+            { "id": "vermisse", "emoji": "💭", "de": "Ich vermisse meine Mama.", "tr": "Annemi özledim." },
+            { "id": "allein", "emoji": "😔", "de": "Ich bin allein.", "tr": "Yalnızım." },
+            { "id": "lustig", "emoji": "😂", "de": "Das ist lustig!", "tr": "Çok komik!" },
+            { "id": "mutig", "emoji": "🦁", "de": "Ich bin mutig.", "tr": "Ben cesurum." }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "🤕", "de": "Aua! Ich bin hingefallen.", "tr": "Ah! Düştüm.", "answers": ["alles_gut", "lustig", "mutig"], "correct": "alles_gut" },
+            { "speaker": "👧", "picture": "🥛", "de": "Oh nein, ich habe deine Milch umgekippt!", "tr": "Eyvah, sütünü devirdim!", "answers": ["nicht_schlimm", "lustig", "allein"], "correct": "nicht_schlimm" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "animals", "icon": "🐶", "title": { "tr": "Hayvanlar", "de": "Tiere" },
+      "lessons": [
+        {
+          "id": "animals_1",
+          "items": [
+            { "id": "hund", "emoji": "🐶", "de": "der Hund", "article": "der", "tr": "köpek" },
+            { "id": "katze", "emoji": "🐱", "de": "die Katze", "article": "die", "tr": "kedi" },
+            { "id": "vogel", "emoji": "🐦", "de": "der Vogel", "article": "der", "tr": "kuş" },
+            { "id": "fisch", "emoji": "🐟", "de": "der Fisch", "article": "der", "tr": "balık" },
+            { "id": "maus", "emoji": "🐭", "de": "die Maus", "article": "die", "tr": "fare" },
+            { "id": "hase", "emoji": "🐰", "de": "der Hase", "article": "der", "tr": "tavşan" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Wer sagt „Miau“?", "tr": "Kim 'miyav' der?", "answers": ["katze", "hund", "fisch"], "correct": "katze" },
+            { "speaker": "🧑‍🏫", "de": "Wer sagt „Wau wau“?", "tr": "Kim 'hav hav' der?", "answers": ["hund", "maus", "vogel"], "correct": "hund" }
+          ]
+        },
+        {
+          "id": "animals_2",
+          "items": [
+            { "id": "pferd", "emoji": "🐴", "de": "das Pferd", "article": "das", "tr": "at" },
+            { "id": "kuh", "emoji": "🐮", "de": "die Kuh", "article": "die", "tr": "inek" },
+            { "id": "schaf", "emoji": "🐑", "de": "das Schaf", "article": "das", "tr": "koyun" },
+            { "id": "ente", "emoji": "🦆", "de": "die Ente", "article": "die", "tr": "ördek" },
+            { "id": "baer", "emoji": "🐻", "de": "der Bär", "article": "der", "tr": "ayı" },
+            { "id": "loewe", "emoji": "🦁", "de": "der Löwe", "article": "der", "tr": "aslan" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Wer sagt „Muh“?", "tr": "Kim 'möö' der?", "answers": ["kuh", "ente", "pferd"], "correct": "kuh" },
+            { "speaker": "🧑‍🏫", "de": "Wer sagt „Quak quak“?", "tr": "Kim 'vak vak' der?", "answers": ["ente", "schaf", "baer"], "correct": "ente" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clothes", "icon": "🧥", "title": { "tr": "Giysiler", "de": "Kleidung" },
+      "lessons": [
+        {
+          "id": "clothes_1",
+          "items": [
+            { "id": "jacke", "emoji": "🧥", "de": "die Jacke", "article": "die", "tr": "mont / ceket" },
+            { "id": "muetze", "emoji": "🧢", "de": "die Mütze", "article": "die", "tr": "bere / şapka" },
+            { "id": "hose", "emoji": "👖", "de": "die Hose", "article": "die", "tr": "pantolon" },
+            { "id": "tshirt", "emoji": "👕", "de": "das T-Shirt", "article": "das", "tr": "tişört" },
+            { "id": "schuhe", "emoji": "👟", "de": "die Schuhe", "article": "die", "prompt": "Wo sind die Schuhe?", "tr": "ayakkabılar" },
+            { "id": "schal", "emoji": "🧣", "de": "der Schal", "article": "der", "tr": "atkı" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "❄️", "de": "Es ist kalt. Was ziehst du an?", "tr": "Hava soğuk. Ne giyersin?", "answers": ["jacke", "tshirt", "hose"], "correct": "jacke" }
+          ]
+        },
+        {
+          "id": "clothes_2",
+          "items": [
+            { "id": "handschuhe", "emoji": "🧤", "de": "die Handschuhe", "article": "die", "prompt": "Wo sind die Handschuhe?", "tr": "eldivenler" },
+            { "id": "gummistiefel", "emoji": "👢", "de": "die Gummistiefel", "article": "die", "prompt": "Wo sind die Gummistiefel?", "tr": "yağmur çizmeleri" },
+            { "id": "hausschuhe", "emoji": "🩴", "de": "die Hausschuhe", "article": "die", "prompt": "Wo sind die Hausschuhe?", "tr": "terlikler (sınıfta)" },
+            { "id": "kleid", "emoji": "👗", "de": "das Kleid", "article": "das", "tr": "elbise" },
+            { "id": "zieh_an", "emoji": "🧥", "de": "Zieh deine Jacke an!", "tr": "Montunu giy!" },
+            { "id": "zieh_aus", "emoji": "👟", "de": "Zieh deine Schuhe aus!", "tr": "Ayakkabılarını çıkar!" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🏫", "de": "Zieh deine Hausschuhe an!", "tr": "Terliklerini giy!", "answers": ["hausschuhe", "handschuhe", "kleid"], "correct": "hausschuhe" },
+            { "speaker": "🧑‍🏫", "picture": "🌧️", "de": "Es regnet. Was brauchst du für die Füße?", "tr": "Yağmur yağıyor. Ayakların için neye ihtiyacın var?", "answers": ["gummistiefel", "handschuhe", "kleid"], "correct": "gummistiefel" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "weather", "icon": "🌦️", "title": { "tr": "Hava", "de": "Das Wetter" },
+      "lessons": [
+        {
+          "id": "weather_1",
+          "items": [
+            { "id": "sonne", "emoji": "☀️", "de": "die Sonne", "article": "die", "tr": "güneş" },
+            { "id": "regen", "emoji": "🌧️", "de": "der Regen", "article": "der", "tr": "yağmur" },
+            { "id": "schnee", "emoji": "❄️", "de": "der Schnee", "article": "der", "tr": "kar" },
+            { "id": "wind", "emoji": "💨", "de": "der Wind", "article": "der", "tr": "rüzgâr" },
+            { "id": "wolke", "emoji": "☁️", "de": "die Wolke", "article": "die", "tr": "bulut" },
+            { "id": "regenbogen", "emoji": "🌈", "de": "der Regenbogen", "article": "der", "tr": "gökkuşağı" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🌧️", "de": "Was siehst du?", "tr": "Ne görüyorsun?", "answers": ["regen", "sonne", "schnee"], "correct": "regen" }
+          ]
+        },
+        {
+          "id": "weather_2",
+          "items": [
+            { "id": "es_ist_kalt", "emoji": "🧊", "de": "Es ist kalt.", "tr": "Hava soğuk." },
+            { "id": "es_ist_warm", "emoji": "🥵", "de": "Es ist warm.", "tr": "Hava sıcak." },
+            { "id": "es_regnet", "emoji": "☔", "de": "Es regnet.", "tr": "Yağmur yağıyor." },
+            { "id": "es_schneit", "emoji": "☃️", "de": "Es schneit.", "tr": "Kar yağıyor." },
+            { "id": "regenschirm", "emoji": "🌂", "de": "der Regenschirm", "article": "der", "tr": "şemsiye" },
+            { "id": "pfuetze", "emoji": "💦", "de": "die Pfütze", "article": "die", "tr": "su birikintisi" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "☃️", "de": "Wie ist das Wetter heute?", "tr": "Bugün hava nasıl?", "answers": ["es_schneit", "es_ist_warm", "es_regnet"], "correct": "es_schneit" },
+            { "speaker": "🧑‍🏫", "picture": "☔", "de": "Es regnet. Was brauchst du?", "tr": "Yağmur yağıyor. Neye ihtiyacın var?", "answers": ["regenschirm", "pfuetze", "es_ist_warm"], "correct": "regenschirm" }
           ]
         }
       ]
