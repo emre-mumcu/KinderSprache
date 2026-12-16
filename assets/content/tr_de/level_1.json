@@ -10,7 +10,7 @@
       "lessons": [
         {
           "id": "greetings_1",
-          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "hallo", "emoji": "🙋", "de": "Hallo!", "tr": "Merhaba!" },
             { "id": "guten_morgen", "emoji": "🌅", "de": "Guten Morgen!", "tr": "Günaydın!" },
@@ -22,7 +22,7 @@
         },
         {
           "id": "greetings_2",
-          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "ja", "emoji": "👍", "de": "Ja!", "tr": "Evet!" },
             { "id": "nein", "emoji": "👎", "de": "Nein!", "tr": "Hayır!" },
@@ -41,7 +41,7 @@
       "lessons": [
         {
           "id": "needs_1",
-          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "toilette", "emoji": "🚽", "de": "Ich muss auf die Toilette.", "tr": "Tuvalete gitmem lazım." },
             { "id": "durst", "emoji": "🥤", "de": "Ich habe Durst.", "tr": "Susadım." },
@@ -53,7 +53,7 @@
         },
         {
           "id": "needs_2",
-          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "verstehe_nicht", "emoji": "❓", "de": "Ich verstehe das nicht.", "tr": "Anlamıyorum." },
             { "id": "weiss_nicht", "emoji": "🤷", "de": "Ich weiß es nicht.", "tr": "Bilmiyorum." },
@@ -72,7 +72,7 @@
       "lessons": [
         {
           "id": "teacher_1",
-          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "setz_dich", "emoji": "🪑", "de": "Setz dich!", "tr": "Otur!" },
             { "id": "steh_auf", "emoji": "🧍", "de": "Steh auf!", "tr": "Ayağa kalk!" },
@@ -84,7 +84,7 @@
         },
         {
           "id": "teacher_2",
-          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "activities": ["flashcard", "listen_choose", "true_false", "memory", "speak"],
           "items": [
             { "id": "buch_auf", "emoji": "📖", "de": "Mach das Buch auf!", "tr": "Kitabı aç!" },
             { "id": "pack_ein", "emoji": "🎒", "de": "Pack deine Sachen ein!", "tr": "Eşyalarını çantana koy!" },

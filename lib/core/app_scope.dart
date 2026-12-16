@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../content/content_repository.dart';
 import 'audio/audio_service.dart';
+import 'storage/progress_store.dart';
 
 /// Servisleri widget ağacına dağıtır (DI paketi kullanmadan).
 class AppScope extends InheritedWidget {
@@ -9,11 +10,13 @@ class AppScope extends InheritedWidget {
     super.key,
     required this.content,
     required this.audio,
+    required this.progress,
     required super.child,
   });
 
   final ContentRepository content;
   final AudioService audio;
+  final ProgressStore progress;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -23,5 +26,5 @@ class AppScope extends InheritedWidget {
 
   @override
   bool updateShouldNotify(AppScope oldWidget) =>
-      content != oldWidget.content || audio != oldWidget.audio;
+      content != oldWidget.content || audio != oldWidget.audio || progress != oldWidget.progress;
 }

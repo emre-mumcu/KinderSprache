@@ -7,18 +7,17 @@ import '../../../core/app_scope.dart';
 import '../../../core/audio/audio_service.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/big_button.dart';
-import '../../../core/widgets/mascot.dart';
 import '../../../core/widgets/picture_card.dart';
+import '../activity.dart';
 
 /// "Tanış" aktivitesi: kartlar tek tek gösterilir, hedef dilde sesli okunur.
 /// Karta dokununca tekrar okunur; 🇹🇷 butonu Türkçe anlamı söyler.
+/// Puanlanmaz (öğrenme adımı).
 class FlashcardActivity extends StatefulWidget {
-  const FlashcardActivity({super.key, required this.lesson, this.onFinished});
+  const FlashcardActivity({super.key, required this.lesson, required this.onDone});
 
   final Lesson lesson;
-
-  /// Faz 3'te ders oynatıcı sonraki aktiviteye geçmek için kullanacak.
-  final VoidCallback? onFinished;
+  final ActivityDone onDone;
 
   @override
   State<FlashcardActivity> createState() => _FlashcardActivityState();
@@ -27,7 +26,6 @@ class FlashcardActivity extends StatefulWidget {
 class _FlashcardActivityState extends State<FlashcardActivity> {
   int _index = 0;
   bool _showSource = false;
-  bool _done = false;
   bool _started = false;
   late AudioService _audio;
 
@@ -49,8 +47,7 @@ class _FlashcardActivityState extends State<FlashcardActivity> {
     if (mounted) await _speakTarget();
   }
 
-  Future<void> _speakTarget() =>
-      _audio.speak(_item.target, lang: 'de');
+  Future<void> _speakTarget() => _audio.speak(_item.target, lang: 'de');
 
   Future<void> _speakSource() async {
     setState(() => _showSource = true);
@@ -61,8 +58,7 @@ class _FlashcardActivityState extends State<FlashcardActivity> {
     final next = _index + delta;
     if (next < 0) return;
     if (next >= _items.length) {
-      setState(() => _done = true);
-      _audio.speak('Super gemacht!', lang: 'de');
+      widget.onDone(const ActivityResult(0, 0));
       return;
     }
     setState(() {
@@ -73,114 +69,84 @@ class _FlashcardActivityState extends State<FlashcardActivity> {
   }
 
   @override
-  void dispose() {
-    _audio.stop();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    final shortest = MediaQuery.sizeOf(context).shortestSide;
-    final cardSize = math.min(320.0, shortest * 0.55);
-    final text = Theme.of(context).textTheme;
-
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(AppSizes.gap),
-          child: Column(
-            children: [
-              Row(
-                children: [
-                  BigButton(
-                    emoji: '✖️',
-                    size: 64,
-                    color: Colors.grey.shade300,
-                    semanticLabel: 'Kapat',
-                    onTap: () => Navigator.of(context).pop(),
+    final cardSize = math.min(320.0, MediaQuery.sizeOf(context).shortestSide * 0.5);
+    return Column(
+      children: [
+        Row(
+          children: [
+            const SizedBox(width: 64),
+            const Spacer(),
+            ItemDots(count: _items.length, current: _index),
+            const Spacer(),
+            BigButton(
+              emoji: '🇹🇷',
+              size: 64,
+              color: AppColors.islands[4],
+              semanticLabel: 'Türkçesi',
+              onTap: _speakSource,
+            ),
+          ],
+        ),
+        Expanded(
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 250),
+                  transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
+                  child: PictureCard(
+                    key: ValueKey(_item.id),
+                    emoji: _item.emoji,
+                    caption: _item.target,
+                    article: _item.article,
+                    size: cardSize,
+                    onTap: _speakTarget,
                   ),
-                  const Spacer(),
-                  _ProgressDots(count: _items.length, current: _done ? _items.length : _index),
-                  const Spacer(),
-                  BigButton(
-                    emoji: '🇹🇷',
-                    size: 64,
-                    color: AppColors.islands[4],
-                    semanticLabel: 'Türkçesi',
-                    onTap: _done ? null : _speakSource,
+                ),
+                const SizedBox(height: 12),
+                AnimatedOpacity(
+                  opacity: _showSource ? 1 : 0,
+                  duration: const Duration(milliseconds: 200),
+                  child: Text(
+                    _item.source,
+                    style: Theme.of(context).textTheme.titleLarge?.copyWith(color: Colors.grey.shade600),
                   ),
-                ],
-              ),
-              Expanded(
-                child: Center(
-                  child: _done
-                      ? _FinishView(onClose: () {
-                          widget.onFinished?.call();
-                          if (widget.onFinished == null) Navigator.of(context).pop();
-                        })
-                      : Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            AnimatedSwitcher(
-                              duration: const Duration(milliseconds: 250),
-                              transitionBuilder: (child, a) => ScaleTransition(scale: a, child: child),
-                              child: PictureCard(
-                                key: ValueKey(_item.id),
-                                emoji: _item.emoji,
-                                caption: _item.target,
-                                article: _item.article,
-                                size: cardSize,
-                                onTap: _speakTarget,
-                              ),
-                            ),
-                            const SizedBox(height: 12),
-                            AnimatedOpacity(
-                              opacity: _showSource ? 1 : 0,
-                              duration: const Duration(milliseconds: 200),
-                              child: Text(_item.source,
-                                  style: text.titleLarge?.copyWith(color: Colors.grey.shade600)),
-                            ),
-                          ],
-                        ),
                 ),
-              ),
-              if (!_done)
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Opacity(
-                      opacity: _index == 0 ? 0.3 : 1,
-                      child: BigButton(
-                        emoji: '⬅️',
-                        color: AppColors.secondary,
-                        semanticLabel: 'Önceki',
-                        onTap: _index == 0 ? null : () => _go(-1),
-                      ),
-                    ),
-                    BigButton(
-                      emoji: '🔊',
-                      color: AppColors.star,
-                      semanticLabel: 'Tekrar dinle',
-                      onTap: _speakTarget,
-                    ),
-                    BigButton(
-                      emoji: _index == _items.length - 1 ? '🏁' : '➡️',
-                      color: AppColors.success,
-                      semanticLabel: 'Sonraki',
-                      onTap: () => _go(1),
-                    ),
-                  ],
-                ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Opacity(
+              opacity: _index == 0 ? 0.3 : 1,
+              child: BigButton(
+                emoji: '⬅️',
+                color: AppColors.secondary,
+                semanticLabel: 'Önceki',
+                onTap: _index == 0 ? null : () => _go(-1),
+              ),
+            ),
+            BigButton(emoji: '🔊', color: AppColors.star, semanticLabel: 'Tekrar dinle', onTap: _speakTarget),
+            BigButton(
+              emoji: _index == _items.length - 1 ? '🏁' : '➡️',
+              color: AppColors.success,
+              semanticLabel: 'Sonraki',
+              onTap: () => _go(1),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
 
-class _ProgressDots extends StatelessWidget {
-  const _ProgressDots({required this.count, required this.current});
+/// Aktivite içindeki tur/kart ilerleme noktaları.
+class ItemDots extends StatelessWidget {
+  const ItemDots({super.key, required this.count, required this.current});
 
   final int count;
   final int current;
@@ -201,26 +167,6 @@ class _ProgressDots extends StatelessWidget {
               borderRadius: BorderRadius.circular(7),
             ),
           ),
-      ],
-    );
-  }
-}
-
-class _FinishView extends StatelessWidget {
-  const _FinishView({required this.onClose});
-
-  final VoidCallback onClose;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const Text('🎉', style: TextStyle(fontSize: 96)),
-        const SizedBox(height: 12),
-        const Mascot(message: 'Super gemacht!'),
-        const SizedBox(height: 24),
-        BigButton(emoji: '✔️', color: AppColors.success, semanticLabel: 'Bitti', onTap: onClose),
       ],
     );
   }

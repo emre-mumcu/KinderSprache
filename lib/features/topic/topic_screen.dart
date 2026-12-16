@@ -5,7 +5,7 @@ import '../../core/app_scope.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/big_button.dart';
 import '../../core/widgets/mascot.dart';
-import '../lesson/activities/flashcard_activity.dart';
+import '../lesson/lesson_player.dart';
 
 /// Tema ekranı: dersler büyük numaralı butonlar olarak listelenir.
 class TopicScreen extends StatefulWidget {
@@ -33,7 +33,9 @@ class _TopicScreenState extends State<TopicScreen> {
   @override
   Widget build(BuildContext context) {
     final topic = widget.topic;
-    final audio = AppScope.of(context).audio;
+    final scope = AppScope.of(context);
+    final audio = scope.audio;
+    final progress = scope.progress;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -53,39 +55,35 @@ class _TopicScreenState extends State<TopicScreen> {
                   Flexible(
                     child: GestureDetector(
                       onTap: () => audio.speak(topic.titleTarget, lang: 'de'),
-                      child: Text('${topic.icon}  ${topic.titleTarget}',
-                          style: Theme.of(context).textTheme.headlineMedium),
+                      child: Text(
+                        '${topic.icon}  ${topic.titleTarget}',
+                        style: Theme.of(context).textTheme.headlineMedium,
+                      ),
                     ),
                   ),
                 ],
               ),
               Expanded(
                 child: Center(
-                  child: Wrap(
-                    spacing: 40,
-                    runSpacing: 24,
-                    children: [
-                      for (var i = 0; i < topic.lessons.length; i++)
-                        Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            BigButton(
-                              emoji: _numbers[i % _numbers.length],
-                              size: 130,
-                              color: AppColors.islands[i % AppColors.islands.length],
-                              semanticLabel: 'Ders ${i + 1}',
-                              onTap: () => Navigator.of(context).push(
-                                MaterialPageRoute(
-                                  builder: (_) => FlashcardActivity(lesson: topic.lessons[i]),
-                                ),
-                              ),
-                            ),
-                            const SizedBox(height: 8),
-                            // Faz 3: kazanılan yıldızlar
-                            const Text('☆☆☆', style: TextStyle(fontSize: 28, color: AppColors.star)),
-                          ],
-                        ),
-                    ],
+                  child: ListenableBuilder(
+                    listenable: progress,
+                    builder: (context, _) => Wrap(
+                      spacing: 40,
+                      runSpacing: 24,
+                      children: [
+                        for (var i = 0; i < topic.lessons.length; i++)
+                          _LessonButton(
+                            number: _numbers[i % _numbers.length],
+                            color: AppColors.islands[i % AppColors.islands.length],
+                            stars: progress.starsFor(topic.lessons[i].id),
+                            // Ders, bir öncekini bitirince açılır.
+                            locked: i > 0 && !progress.isCompleted(topic.lessons[i - 1].id),
+                            onTap: () => Navigator.of(
+                              context,
+                            ).push(MaterialPageRoute(builder: (_) => LessonPlayer(lesson: topic.lessons[i]))),
+                          ),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -96,6 +94,52 @@ class _TopicScreenState extends State<TopicScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LessonButton extends StatelessWidget {
+  const _LessonButton({
+    required this.number,
+    required this.color,
+    required this.stars,
+    required this.locked,
+    required this.onTap,
+  });
+
+  final String number;
+  final Color color;
+  final int stars;
+  final bool locked;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Opacity(
+      opacity: locked ? 0.45 : 1,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          BigButton(
+            emoji: locked ? '🔒' : number,
+            size: 130,
+            color: color,
+            semanticLabel: locked ? 'Kilitli ders' : 'Ders',
+            onTap: locked ? null : onTap,
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (var s = 0; s < 3; s++)
+                Opacity(
+                  opacity: s < stars ? 1 : 0.2,
+                  child: const Text('⭐', style: TextStyle(fontSize: 28)),
+                ),
+            ],
+          ),
+        ],
       ),
     );
   }

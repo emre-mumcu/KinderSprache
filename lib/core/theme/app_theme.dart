@@ -26,11 +26,11 @@ abstract final class AppColors {
   ];
 
   static Color? article(String? a) => switch (a) {
-        'der' => der,
-        'die' => die,
-        'das' => das,
-        _ => null,
-      };
+    'der' => der,
+    'die' => die,
+    'das' => das,
+    _ => null,
+  };
 }
 
 /// Çocuk dostu boyutlar (dp).
@@ -41,10 +41,7 @@ abstract final class AppSizes {
 }
 
 ThemeData buildAppTheme() {
-  final scheme = ColorScheme.fromSeed(
-    seedColor: AppColors.primary,
-    surface: AppColors.background,
-  );
+  final scheme = ColorScheme.fromSeed(seedColor: AppColors.primary, surface: AppColors.background);
   return ThemeData(
     colorScheme: scheme,
     scaffoldBackgroundColor: AppColors.background,

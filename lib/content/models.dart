@@ -28,13 +28,13 @@ class ContentItem {
   final String? prompt;
 
   factory ContentItem.fromJson(Map<String, dynamic> j, String src, String tgt) => ContentItem(
-        id: j['id'] as String,
-        emoji: j['emoji'] as String,
-        target: j[tgt] as String,
-        source: j[src] as String,
-        article: j['article'] as String?,
-        prompt: j['prompt'] as String?,
-      );
+    id: j['id'] as String,
+    emoji: j['emoji'] as String,
+    target: j[tgt] as String,
+    source: j[src] as String,
+    article: j['article'] as String?,
+    prompt: j['prompt'] as String?,
+  );
 }
 
 class Lesson {
@@ -45,12 +45,12 @@ class Lesson {
   final List<String> activities;
 
   factory Lesson.fromJson(Map<String, dynamic> j, String src, String tgt) => Lesson(
-        id: j['id'] as String,
-        items: [
-          for (final i in j['items'] as List) ContentItem.fromJson(i as Map<String, dynamic>, src, tgt),
-        ],
-        activities: [for (final a in (j['activities'] as List? ?? const ['flashcard'])) a as String],
-      );
+    id: j['id'] as String,
+    items: [for (final i in j['items'] as List) ContentItem.fromJson(i as Map<String, dynamic>, src, tgt)],
+    activities: [
+      for (final a in (j['activities'] as List? ?? const ['flashcard'])) a as String,
+    ],
+  );
 }
 
 class Topic {

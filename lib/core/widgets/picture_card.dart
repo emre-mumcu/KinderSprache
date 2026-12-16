@@ -38,16 +38,12 @@ class PictureCard extends StatelessWidget {
           color: AppColors.card,
           borderRadius: BorderRadius.circular(AppSizes.radius),
           border: Border.all(color: border, width: 6),
-          boxShadow: const [
-            BoxShadow(color: Color(0x22000000), offset: Offset(0, 6), blurRadius: 12),
-          ],
+          boxShadow: const [BoxShadow(color: Color(0x22000000), offset: Offset(0, 6), blurRadius: 12)],
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Expanded(
-              child: FittedBox(child: Text(emoji)),
-            ),
+            Expanded(child: FittedBox(child: Text(emoji))),
             if (caption != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),

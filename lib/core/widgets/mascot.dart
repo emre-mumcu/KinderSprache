@@ -32,10 +32,8 @@ class _MascotState extends State<Mascot> with SingleTickerProviderStateMixin {
       children: [
         AnimatedBuilder(
           animation: _c,
-          builder: (_, child) => Transform.translate(
-            offset: Offset(0, -6 * Curves.easeInOut.transform(_c.value)),
-            child: child,
-          ),
+          builder: (_, child) =>
+              Transform.translate(offset: Offset(0, -6 * Curves.easeInOut.transform(_c.value)), child: child),
           child: Text('🦊', style: TextStyle(fontSize: widget.size)),
         ),
         if (widget.message != null) ...[
