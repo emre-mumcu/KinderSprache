@@ -77,8 +77,26 @@ class Scene {
   }
 }
 
+/// Hikâyenin bir cümlesi (Seviye 3+).
+class StoryLine {
+  const StoryLine({required this.emoji, required this.target, required this.source});
+
+  final String emoji;
+  final String target;
+  final String source;
+
+  factory StoryLine.fromJson(Map<String, dynamic> j, String src, String tgt) =>
+      StoryLine(emoji: j['emoji'] as String, target: j[tgt] as String, source: j[src] as String);
+}
+
 class Lesson {
-  const Lesson({required this.id, required this.items, required this.activities, this.scenes = const []});
+  const Lesson({
+    required this.id,
+    required this.items,
+    required this.activities,
+    this.scenes = const [],
+    this.story = const [],
+  });
 
   /// JSON'da "activities" yoksa kullanılan varsayılan ders akışı.
   static const defaultActivities = ['flashcard', 'listen_choose', 'memory', 'true_false', 'scene', 'speak'];
@@ -87,6 +105,9 @@ class Lesson {
   final List<ContentItem> items;
   final List<String> activities;
   final List<Scene> scenes;
+
+  /// Dersi açan kısa hikâye (isteğe bağlı).
+  final List<StoryLine> story;
 
   factory Lesson.fromJson(
     Map<String, dynamic> j,
@@ -101,6 +122,10 @@ class Lesson {
     scenes: [
       for (final s in (j['scenes'] as List? ?? const []))
         Scene.fromJson(s as Map<String, dynamic>, src, tgt, index),
+    ],
+    story: [
+      for (final s in (j['story'] as List? ?? const []))
+        StoryLine.fromJson(s as Map<String, dynamic>, src, tgt),
     ],
   );
 }

@@ -1,0 +1,301 @@
+{
+  "level": 3,
+  "source": "tr",
+  "target": "de",
+  "activities": ["story", "flashcard", "listen_choose", "sentence_build", "article_sort", "scene", "speak"],
+  "topics": [
+    {
+      "id": "weekend", "icon": "🗓️", "title": { "tr": "Hafta sonum", "de": "Mein Wochenende" },
+      "lessons": [
+        {
+          "id": "weekend_1",
+          "story": [
+            { "emoji": "🗓️", "de": "Am Samstag habe ich lange geschlafen.", "tr": "Cumartesi günü uzun uyudum." },
+            { "emoji": "🥞", "de": "Dann habe ich mit Papa Pfannkuchen gemacht.", "tr": "Sonra babamla krep yaptım." },
+            { "emoji": "⚽", "de": "Am Nachmittag habe ich mit Ben Fußball gespielt.", "tr": "Öğleden sonra Ben'le futbol oynadım." },
+            { "emoji": "📺", "de": "Am Abend haben wir einen Film gesehen.", "tr": "Akşam bir film izledik." },
+            { "emoji": "😊", "de": "Das Wochenende war toll!", "tr": "Hafta sonu harikaydı!" }
+          ],
+          "items": [
+            { "id": "p_geschlafen", "emoji": "😴", "de": "Ich habe lange geschlafen.", "tr": "Uzun uyudum." },
+            { "id": "p_gemacht", "emoji": "🥞", "de": "Ich habe Pfannkuchen gemacht.", "tr": "Krep yaptım." },
+            { "id": "p_gespielt", "emoji": "⚽", "de": "Ich habe Fußball gespielt.", "tr": "Futbol oynadım." },
+            { "id": "p_gesehen", "emoji": "📺", "de": "Wir haben einen Film gesehen.", "tr": "Bir film izledik." },
+            { "id": "p_gegessen", "emoji": "🍕", "de": "Ich habe Pizza gegessen.", "tr": "Pizza yedim." },
+            { "id": "p_gelesen", "emoji": "📚", "de": "Ich habe ein Buch gelesen.", "tr": "Bir kitap okudum." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Was hast du am Nachmittag gemacht?", "tr": "Öğleden sonra ne yaptın?", "answers": ["p_gespielt", "p_geschlafen", "p_gelesen"], "correct": "p_gespielt" },
+            { "speaker": "🧑‍🏫", "de": "Und was habt ihr am Abend gemacht?", "tr": "Peki akşam ne yaptınız?", "answers": ["p_gesehen", "p_gemacht", "p_gegessen"], "correct": "p_gesehen" }
+          ]
+        },
+        {
+          "id": "weekend_2",
+          "story": [
+            { "emoji": "🧑‍🏫", "de": "Am Montag fragt die Lehrerin: „Was habt ihr am Wochenende gemacht?“", "tr": "Pazartesi öğretmen soruyor: 'Hafta sonu ne yaptınız?'" },
+            { "emoji": "👵", "de": "Ich habe meine Oma besucht.", "tr": "Büyükannemi ziyaret ettim." },
+            { "emoji": "🍰", "de": "Wir haben zusammen Kuchen gebacken.", "tr": "Birlikte kek pişirdik." },
+            { "emoji": "🎲", "de": "Danach haben wir ein Spiel gespielt.", "tr": "Sonra bir oyun oynadık." },
+            { "emoji": "😂", "de": "Ich habe viel gelacht.", "tr": "Çok güldüm." }
+          ],
+          "items": [
+            { "id": "p_besucht", "emoji": "👵", "de": "Ich habe meine Oma besucht.", "tr": "Büyükannemi ziyaret ettim." },
+            { "id": "p_gebacken", "emoji": "🍰", "de": "Wir haben Kuchen gebacken.", "tr": "Kek pişirdik." },
+            { "id": "p_gelacht", "emoji": "😂", "de": "Ich habe viel gelacht.", "tr": "Çok güldüm." },
+            { "id": "p_gemalt", "emoji": "🎨", "de": "Ich habe ein Bild gemalt.", "tr": "Bir resim yaptım." },
+            { "id": "p_gekauft", "emoji": "🛍️", "de": "Wir haben Schuhe gekauft.", "tr": "Ayakkabı aldık." },
+            { "id": "p_geholfen", "emoji": "🧹", "de": "Ich habe Mama geholfen.", "tr": "Anneme yardım ettim." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Wen hast du am Wochenende besucht?", "tr": "Hafta sonu kimi ziyaret ettin?", "answers": ["p_besucht", "p_gemalt", "p_gekauft"], "correct": "p_besucht" },
+            { "speaker": "🧑‍🏫", "de": "Was habt ihr zusammen gebacken?", "tr": "Birlikte ne pişirdiniz?", "answers": ["p_gebacken", "p_gekauft", "p_geholfen"], "correct": "p_gebacken" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trip", "icon": "🚌", "title": { "tr": "Gezi", "de": "Der Ausflug" },
+      "lessons": [
+        {
+          "id": "trip_1",
+          "story": [
+            { "emoji": "🚌", "de": "Letzte Woche ist meine Klasse mit dem Bus in den Zoo gefahren.", "tr": "Geçen hafta sınıfım otobüsle hayvanat bahçesine gitti." },
+            { "emoji": "🦒", "de": "Wir haben Giraffen und Affen gesehen.", "tr": "Zürafalar ve maymunlar gördük." },
+            { "emoji": "🐒", "de": "Ein Affe ist auf einen Baum geklettert.", "tr": "Bir maymun ağaca tırmandı." },
+            { "emoji": "🥪", "de": "Mittags haben wir im Park gegessen.", "tr": "Öğlen parkta yemek yedik." },
+            { "emoji": "🌙", "de": "Am Abend bin ich spät nach Hause gekommen.", "tr": "Akşam eve geç geldim." }
+          ],
+          "items": [
+            { "id": "s_gefahren", "emoji": "🚌", "de": "Wir sind mit dem Bus gefahren.", "tr": "Otobüsle gittik." },
+            { "id": "s_gegangen", "emoji": "🚶", "de": "Ich bin zu Fuß gegangen.", "tr": "Yürüyerek gittim." },
+            { "id": "s_geklettert", "emoji": "🧗", "de": "Ich bin auf einen Baum geklettert.", "tr": "Bir ağaca tırmandım." },
+            { "id": "s_gelaufen", "emoji": "🏃", "de": "Ich bin schnell gelaufen.", "tr": "Hızlı koştum." },
+            { "id": "s_geschwommen", "emoji": "🏊", "de": "Ich bin im See geschwommen.", "tr": "Gölde yüzdüm." },
+            { "id": "s_gekommen", "emoji": "🏠", "de": "Ich bin spät nach Hause gekommen.", "tr": "Eve geç geldim." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Wie seid ihr in den Zoo gefahren?", "tr": "Hayvanat bahçesine nasıl gittiniz?", "answers": ["s_gefahren", "s_geschwommen", "s_gelaufen"], "correct": "s_gefahren" },
+            { "speaker": "👩", "picture": "🌙", "de": "Wann bist du nach Hause gekommen?", "tr": "Eve ne zaman geldin?", "answers": ["s_gekommen", "s_gegangen", "s_geklettert"], "correct": "s_gekommen" }
+          ]
+        },
+        {
+          "id": "trip_2",
+          "story": [
+            { "emoji": "🌞", "de": "Im Sommer bin ich mit meiner Familie ans Meer gefahren.", "tr": "Yazın ailemle denize gittim." },
+            { "emoji": "🏖️", "de": "Wir sind jeden Tag an den Strand gegangen.", "tr": "Her gün plaja gittik." },
+            { "emoji": "🏰", "de": "Ich habe eine große Sandburg gebaut.", "tr": "Kumdan büyük bir kale yaptım." },
+            { "emoji": "🏨", "de": "Wir sind zwei Wochen geblieben.", "tr": "İki hafta kaldık." },
+            { "emoji": "✈️", "de": "Dann sind wir nach Hause geflogen.", "tr": "Sonra eve uçakla döndük." }
+          ],
+          "items": [
+            { "id": "s_meer", "emoji": "🌊", "de": "Wir sind ans Meer gefahren.", "tr": "Denize gittik." },
+            { "id": "s_strand", "emoji": "🏖️", "de": "Wir sind an den Strand gegangen.", "tr": "Plaja gittik." },
+            { "id": "s_geflogen", "emoji": "✈️", "de": "Wir sind nach Hause geflogen.", "tr": "Eve uçakla döndük." },
+            { "id": "s_sandburg", "emoji": "🏰", "de": "Ich habe eine Sandburg gebaut.", "tr": "Kumdan kale yaptım." },
+            { "id": "s_aufgestanden", "emoji": "⏰", "de": "Ich bin früh aufgestanden.", "tr": "Erken kalktım." },
+            { "id": "s_geblieben", "emoji": "🏨", "de": "Wir sind zwei Wochen geblieben.", "tr": "İki hafta kaldık." }
+          ],
+          "scenes": [
+            { "speaker": "👧", "de": "Wohin seid ihr im Sommer gefahren?", "tr": "Yazın nereye gittiniz?", "answers": ["s_meer", "s_aufgestanden", "s_geblieben"], "correct": "s_meer" },
+            { "speaker": "👧", "de": "Wie seid ihr nach Hause gekommen?", "tr": "Eve nasıl döndünüz?", "answers": ["s_geflogen", "s_strand", "s_sandburg"], "correct": "s_geflogen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "describe", "icon": "🐘", "title": { "tr": "Nasıl?", "de": "Wie ist das?" },
+      "lessons": [
+        {
+          "id": "describe_1",
+          "story": [
+            { "emoji": "🐘", "de": "Der Elefant ist sehr groß.", "tr": "Fil çok büyük." },
+            { "emoji": "🐭", "de": "Die Maus ist klein.", "tr": "Fare küçük." },
+            { "emoji": "🐆", "de": "Der Gepard ist schnell.", "tr": "Çita hızlı." },
+            { "emoji": "🐌", "de": "Die Schnecke ist langsam.", "tr": "Salyangoz yavaş." },
+            { "emoji": "🦁", "de": "Der Löwe ist laut.", "tr": "Aslan gürültülü." }
+          ],
+          "items": [
+            { "id": "adj_gross", "emoji": "🐘", "de": "groß", "tr": "büyük" },
+            { "id": "adj_klein", "emoji": "🐭", "de": "klein", "tr": "küçük" },
+            { "id": "adj_schnell", "emoji": "🐆", "de": "schnell", "tr": "hızlı" },
+            { "id": "adj_langsam", "emoji": "🐌", "de": "langsam", "tr": "yavaş" },
+            { "id": "adj_laut", "emoji": "📢", "de": "laut", "tr": "gürültülü / yüksek sesli" },
+            { "id": "adj_leise", "emoji": "🤫", "de": "leise", "tr": "sessiz" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🐌", "de": "Wie ist die Schnecke?", "tr": "Salyangoz nasıl?", "answers": ["adj_langsam", "adj_schnell", "adj_gross"], "correct": "adj_langsam" },
+            { "speaker": "🧑‍🏫", "picture": "🐘", "de": "Wie ist der Elefant?", "tr": "Fil nasıl?", "answers": ["adj_gross", "adj_klein", "adj_leise"], "correct": "adj_gross" }
+          ]
+        },
+        {
+          "id": "describe_2",
+          "story": [
+            { "emoji": "👫", "de": "Lea und Ben vergleichen sich.", "tr": "Lea ve Ben kendilerini karşılaştırıyor." },
+            { "emoji": "📏", "de": "Ben ist größer als Lea.", "tr": "Ben, Lea'dan daha uzun." },
+            { "emoji": "🏃", "de": "Aber Lea ist schneller als Ben.", "tr": "Ama Lea, Ben'den daha hızlı." },
+            { "emoji": "🎂", "de": "Ben ist zehn, Lea ist elf. Lea ist älter.", "tr": "Ben on, Lea on bir yaşında. Lea daha büyük." },
+            { "emoji": "🤝", "de": "Beide sind gute Freunde.", "tr": "İkisi de iyi arkadaş." }
+          ],
+          "items": [
+            { "id": "cmp_groesser", "emoji": "🦒", "de": "Die Giraffe ist größer als das Pferd.", "tr": "Zürafa attan daha uzun." },
+            { "id": "cmp_schneller", "emoji": "🚀", "de": "Die Rakete ist schneller als das Auto.", "tr": "Roket arabadan daha hızlı." },
+            { "id": "cmp_aelter", "emoji": "👴", "de": "Opa ist älter als Papa.", "tr": "Dede babadan daha yaşlı." },
+            { "id": "cmp_kaelter", "emoji": "❄️", "de": "Der Winter ist kälter als der Herbst.", "tr": "Kış sonbahardan daha soğuk." },
+            { "id": "cmp_am_groessten", "emoji": "🐋", "de": "Der Wal ist am größten.", "tr": "En büyüğü balina." },
+            { "id": "cmp_lieber", "emoji": "❤️", "de": "Ich esse lieber Äpfel als Bananen.", "tr": "Elmayı muza tercih ederim." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🦒🐴", "de": "Wer ist größer?", "tr": "Hangisi daha uzun?", "answers": ["cmp_groesser", "cmp_schneller", "cmp_aelter"], "correct": "cmp_groesser" },
+            { "speaker": "🧑‍🏫", "picture": "🐋", "de": "Welches Tier ist am größten?", "tr": "Hangi hayvan en büyük?", "answers": ["cmp_am_groessten", "cmp_kaelter", "cmp_lieber"], "correct": "cmp_am_groessten" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "onTheWay", "icon": "🚲", "title": { "tr": "Yolda", "de": "Unterwegs" },
+      "lessons": [
+        {
+          "id": "onTheWay_1",
+          "story": [
+            { "emoji": "🏫", "de": "Jeden Morgen gehe ich zur Schule.", "tr": "Her sabah okula gidiyorum." },
+            { "emoji": "☀️", "de": "Bei gutem Wetter gehe ich zu Fuß.", "tr": "Hava güzelse yürüyerek gidiyorum." },
+            { "emoji": "🌧️", "de": "Wenn es regnet, fahre ich mit dem Bus.", "tr": "Yağmur yağarsa otobüsle gidiyorum." },
+            { "emoji": "🚲", "de": "Mein Freund fährt mit dem Fahrrad.", "tr": "Arkadaşım bisikletle gidiyor." },
+            { "emoji": "⛑️", "de": "Er trägt immer einen Helm.", "tr": "Her zaman kask takıyor." }
+          ],
+          "items": [
+            { "id": "mit_bus", "emoji": "🚌", "de": "Ich fahre mit dem Bus.", "tr": "Otobüsle gidiyorum." },
+            { "id": "mit_bahn", "emoji": "🚆", "de": "Ich fahre mit der Bahn.", "tr": "Trenle gidiyorum." },
+            { "id": "mit_rad", "emoji": "🚲", "de": "Ich fahre mit dem Fahrrad.", "tr": "Bisikletle gidiyorum." },
+            { "id": "mit_auto", "emoji": "🚗", "de": "Ich fahre mit dem Auto.", "tr": "Arabayla gidiyorum." },
+            { "id": "zu_fuss", "emoji": "🚶", "de": "Ich gehe zu Fuß.", "tr": "Yürüyerek gidiyorum." },
+            { "id": "mit_roller", "emoji": "🛴", "de": "Ich fahre mit dem Roller.", "tr": "Scooter ile gidiyorum." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🌧️", "de": "Wie kommst du zur Schule, wenn es regnet?", "tr": "Yağmur yağınca okula nasıl geliyorsun?", "answers": ["mit_bus", "zu_fuss", "mit_roller"], "correct": "mit_bus" },
+            { "speaker": "🧑‍🏫", "picture": "☀️", "de": "Und bei gutem Wetter?", "tr": "Peki hava güzelken?", "answers": ["zu_fuss", "mit_bahn", "mit_auto"], "correct": "zu_fuss" }
+          ]
+        },
+        {
+          "id": "onTheWay_2",
+          "story": [
+            { "emoji": "😟", "de": "Ich suche meinen Ranzen.", "tr": "Okul çantamı arıyorum." },
+            { "emoji": "🛏️", "de": "Er ist nicht unter dem Bett.", "tr": "Yatağın altında değil." },
+            { "emoji": "🪑", "de": "Er ist auch nicht auf dem Stuhl.", "tr": "Sandalyenin üstünde de değil." },
+            { "emoji": "🚪", "de": "Ah! Er steht neben der Tür!", "tr": "Ah! Kapının yanında duruyor!" },
+            { "emoji": "😄", "de": "Jetzt kann ich zur Schule gehen.", "tr": "Şimdi okula gidebilirim." }
+          ],
+          "items": [
+            { "id": "im_ranzen", "emoji": "🎒", "de": "Das Heft ist im Ranzen.", "tr": "Defter çantada." },
+            { "id": "auf_tisch", "emoji": "📚", "de": "Das Buch liegt auf dem Tisch.", "tr": "Kitap masanın üstünde." },
+            { "id": "unter_stuhl", "emoji": "🐱", "de": "Die Katze ist unter dem Stuhl.", "tr": "Kedi sandalyenin altında." },
+            { "id": "neben_tuer", "emoji": "🚪", "de": "Der Ranzen steht neben der Tür.", "tr": "Çanta kapının yanında." },
+            { "id": "im_park", "emoji": "🌳", "de": "Wir spielen im Park.", "tr": "Parkta oynuyoruz." },
+            { "id": "in_schule", "emoji": "🏫", "de": "Ich bin in der Schule.", "tr": "Okuldayım." }
+          ],
+          "scenes": [
+            { "speaker": "👩", "de": "Wo war dein Ranzen?", "tr": "Çantan neredeydi?", "answers": ["neben_tuer", "auf_tisch", "im_park"], "correct": "neben_tuer" },
+            { "speaker": "👩", "picture": "🐱", "de": "Wo ist die Katze?", "tr": "Kedi nerede?", "answers": ["unter_stuhl", "auf_tisch", "im_ranzen"], "correct": "unter_stuhl" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "environment", "icon": "♻️", "title": { "tr": "Çevre", "de": "Umwelt und Müll" },
+      "lessons": [
+        {
+          "id": "environment_1",
+          "story": [
+            { "emoji": "♻️", "de": "In Deutschland trennen wir den Müll.", "tr": "Almanya'da çöpleri ayırıyoruz." },
+            { "emoji": "📦", "de": "Papier kommt in die blaue Tonne.", "tr": "Kâğıt mavi kutuya gider." },
+            { "emoji": "🥤", "de": "Plastik kommt in die gelbe Tonne.", "tr": "Plastik sarı kutuya gider." },
+            { "emoji": "🍌", "de": "Die Bananenschale kommt in die Biotonne.", "tr": "Muz kabuğu organik atık kutusuna gider." },
+            { "emoji": "🌍", "de": "So schützen wir die Umwelt.", "tr": "Böylece çevreyi koruyoruz." }
+          ],
+          "items": [
+            { "id": "gelbe_tonne", "emoji": "🟨", "de": "die gelbe Tonne", "article": "die", "tr": "sarı kutu (plastik, ambalaj)" },
+            { "id": "blaue_tonne", "emoji": "🟦", "de": "die blaue Tonne", "article": "die", "tr": "mavi kutu (kâğıt)" },
+            { "id": "biotonne", "emoji": "🟫", "de": "die Biotonne", "article": "die", "tr": "organik atık kutusu" },
+            { "id": "restmuell", "emoji": "⬛", "de": "der Restmüll", "article": "der", "tr": "diğer çöpler" },
+            { "id": "altglas", "emoji": "🍾", "de": "das Altglas", "article": "das", "tr": "cam atık" },
+            { "id": "pfandflasche", "emoji": "🧴", "de": "die Pfandflasche", "article": "die", "tr": "depozitolu şişe" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "📰", "de": "Wohin kommt die alte Zeitung?", "tr": "Eski gazete nereye gider?", "answers": ["blaue_tonne", "gelbe_tonne", "biotonne"], "correct": "blaue_tonne" },
+            { "speaker": "🧑‍🏫", "picture": "🍎", "de": "Wohin kommt der Apfelrest?", "tr": "Elma artığı nereye gider?", "answers": ["biotonne", "altglas", "restmuell"], "correct": "biotonne" }
+          ]
+        },
+        {
+          "id": "environment_2",
+          "story": [
+            { "emoji": "🏫", "de": "Heute ist Umwelttag in der Schule.", "tr": "Bugün okulda çevre günü." },
+            { "emoji": "🗑️", "de": "Wir sammeln Müll auf dem Schulhof.", "tr": "Okul bahçesinde çöp topluyoruz." },
+            { "emoji": "🌱", "de": "Dann pflanzen wir einen kleinen Baum.", "tr": "Sonra küçük bir ağaç dikiyoruz." },
+            { "emoji": "💡", "de": "Die Lehrerin sagt: „Macht immer das Licht aus!“", "tr": "Öğretmen diyor ki: 'Işığı hep kapatın!'" },
+            { "emoji": "💚", "de": "Ich will der Umwelt helfen.", "tr": "Çevreye yardım etmek istiyorum." }
+          ],
+          "items": [
+            { "id": "licht_aus", "emoji": "💡", "de": "Mach das Licht aus!", "tr": "Işığı kapat!" },
+            { "id": "wasser_sparen", "emoji": "🚰", "de": "Wir sparen Wasser.", "tr": "Su tasarrufu yapıyoruz." },
+            { "id": "muell_aufheben", "emoji": "🗑️", "de": "Ich hebe den Müll auf.", "tr": "Çöpü yerden alıyorum." },
+            { "id": "baum_pflanzen", "emoji": "🌱", "de": "Wir pflanzen einen Baum.", "tr": "Bir ağaç dikiyoruz." },
+            { "id": "rad_statt_auto", "emoji": "🚲", "de": "Ich fahre Fahrrad statt Auto.", "tr": "Araba yerine bisiklete biniyorum." },
+            { "id": "umwelt", "emoji": "🌍", "de": "die Umwelt", "article": "die", "tr": "çevre" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Was macht ihr nach dem Müllsammeln?", "tr": "Çöp topladıktan sonra ne yapıyorsunuz?", "answers": ["baum_pflanzen", "licht_aus", "wasser_sparen"], "correct": "baum_pflanzen" },
+            { "speaker": "🧑‍🏫", "picture": "🚿", "de": "Was können wir beim Duschen tun?", "tr": "Duş alırken ne yapabiliriz?", "answers": ["wasser_sparen", "muell_aufheben", "rad_statt_auto"], "correct": "wasser_sparen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "opinion", "icon": "💬", "title": { "tr": "Fikrim", "de": "Meine Meinung" },
+      "lessons": [
+        {
+          "id": "opinion_1",
+          "story": [
+            { "emoji": "🧑‍🏫", "de": "Die Klasse plant einen Ausflug.", "tr": "Sınıf bir gezi planlıyor." },
+            { "emoji": "🏊", "de": "Lea sagt: „Ich möchte ins Schwimmbad, weil es heiß ist.“", "tr": "Lea: 'Yüzme havuzuna gitmek istiyorum çünkü hava sıcak.'" },
+            { "emoji": "🦁", "de": "Ben sagt: „Ich finde den Zoo besser.“", "tr": "Ben: 'Bence hayvanat bahçesi daha iyi.'" },
+            { "emoji": "🗳️", "de": "Wir stimmen ab.", "tr": "Oylama yapıyoruz." },
+            { "emoji": "🎉", "de": "Die meisten wollen ins Schwimmbad!", "tr": "Çoğunluk havuza gitmek istiyor!" }
+          ],
+          "items": [
+            { "id": "finde_gut", "emoji": "👍", "de": "Ich finde das gut.", "tr": "Bence bu iyi." },
+            { "id": "finde_doof", "emoji": "👎", "de": "Ich finde das doof.", "tr": "Bence bu saçma." },
+            { "id": "weil_spass", "emoji": "😄", "de": "Ich mag Sport, weil er Spaß macht.", "tr": "Sporu seviyorum çünkü eğlenceli." },
+            { "id": "weil_heiss", "emoji": "🥵", "de": "Weil es heiß ist.", "tr": "Çünkü hava sıcak." },
+            { "id": "einverstanden", "emoji": "🤝", "de": "Ich bin einverstanden.", "tr": "Katılıyorum." },
+            { "id": "anderer_meinung", "emoji": "🙅", "de": "Ich bin anderer Meinung.", "tr": "Farklı düşünüyorum." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Warum möchte Lea ins Schwimmbad?", "tr": "Lea neden havuza gitmek istiyor?", "answers": ["weil_heiss", "weil_spass", "finde_gut"], "correct": "weil_heiss" }
+          ]
+        },
+        {
+          "id": "opinion_2",
+          "story": [
+            { "emoji": "🗣️", "de": "In der Klasse diskutieren wir.", "tr": "Sınıfta tartışıyoruz." },
+            { "emoji": "✋", "de": "Wer etwas sagen möchte, meldet sich.", "tr": "Bir şey söylemek isteyen parmak kaldırır." },
+            { "emoji": "👂", "de": "Wir hören einander zu.", "tr": "Birbirimizi dinliyoruz." },
+            { "emoji": "🙅", "de": "Wir lachen niemanden aus.", "tr": "Kimseyle alay etmiyoruz." },
+            { "emoji": "💡", "de": "So finden wir zusammen gute Ideen.", "tr": "Böylece birlikte iyi fikirler buluyoruz." }
+          ],
+          "items": [
+            { "id": "meiner_meinung", "emoji": "💭", "de": "Meiner Meinung nach ist das richtig.", "tr": "Bence bu doğru." },
+            { "id": "stimmt", "emoji": "👌", "de": "Das stimmt.", "tr": "Bu doğru." },
+            { "id": "stimmt_nicht", "emoji": "❌", "de": "Das stimmt nicht.", "tr": "Bu doğru değil." },
+            { "id": "warum_denkst", "emoji": "🤔", "de": "Warum denkst du das?", "tr": "Neden böyle düşünüyorsun?" },
+            { "id": "ausreden", "emoji": "✋", "de": "Lass mich bitte ausreden.", "tr": "Lütfen sözümü bitirmeme izin ver." },
+            { "id": "gute_idee", "emoji": "💡", "de": "Das ist eine gute Idee!", "tr": "Bu iyi bir fikir!" }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "🗣️", "de": "Nein, nein, jetzt rede ich!", "tr": "Hayır hayır, şimdi ben konuşuyorum!", "answers": ["ausreden", "gute_idee", "stimmt"], "correct": "ausreden" },
+            { "speaker": "👧", "picture": "📰", "de": "Wir können eine Schülerzeitung machen!", "tr": "Bir okul gazetesi çıkarabiliriz!", "answers": ["gute_idee", "stimmt_nicht", "warum_denkst"], "correct": "gute_idee" }
+          ]
+        }
+      ]
+    }
+  ]
+}

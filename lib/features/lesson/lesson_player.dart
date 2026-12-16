@@ -15,6 +15,7 @@ import 'activities/odd_one_out_activity.dart';
 import 'activities/scene_activity.dart';
 import 'activities/sentence_build_activity.dart';
 import 'activities/speak_activity.dart';
+import 'activities/story_activity.dart';
 import 'activities/true_false_activity.dart';
 import 'activity.dart';
 
@@ -51,6 +52,7 @@ class LessonPlayer extends StatefulWidget {
     'article_sort',
     'sentence_build',
     'odd_one_out',
+    'story',
   };
 
   @override
@@ -80,6 +82,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
     final p = lesson.activities
         .where(LessonPlayer.supported.contains)
         .where((a) => a != 'scene' || lesson.scenes.isNotEmpty)
+        .where((a) => a != 'story' || lesson.story.isNotEmpty)
         .where((a) => a != 'speak' || speakEnabled)
         .where((a) => a != 'article_sort' || ArticleSortActivity.canPlay(lesson))
         .where((a) => a != 'sentence_build' || SentenceBuildActivity.canPlay(lesson))
@@ -148,6 +151,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
       'speak' => SpeakActivity(lesson: lesson, onDone: _onDone),
       'article_sort' => ArticleSortActivity(lesson: lesson, onDone: _onDone),
       'sentence_build' => SentenceBuildActivity(lesson: lesson, onDone: _onDone),
+      'story' => StoryActivity(lesson: lesson, onDone: _onDone),
       'odd_one_out' => OddOneOutActivity(lesson: lesson, others: _others, onDone: _onDone),
       _ => FlashcardActivity(lesson: lesson, onDone: _onDone),
     };
