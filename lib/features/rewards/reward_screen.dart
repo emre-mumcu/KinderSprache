@@ -7,9 +7,12 @@ import '../../core/widgets/mascot.dart';
 
 /// Ders sonu ödül ekranı: yıldızlar tek tek belirir, maskot övgü söyler.
 class RewardScreen extends StatefulWidget {
-  const RewardScreen({super.key, required this.stars, required this.onReplay});
+  const RewardScreen({super.key, required this.stars, required this.onReplay, this.sticker});
 
   final int stars;
+
+  /// Tema bittiyse kazanılan yeni çıkartma (tema ikonu).
+  final String? sticker;
   final void Function(BuildContext context) onReplay;
 
   @override
@@ -37,6 +40,9 @@ class _RewardScreenState extends State<RewardScreen> with SingleTickerProviderSt
     await audio.speak('Super gemacht!', lang: 'de');
     if (mounted) {
       await audio.speak('${widget.stars} yıldız kazandın!', lang: 'tr');
+    }
+    if (mounted && widget.sticker != null) {
+      await audio.speak('Yeni bir çıkartma kazandın!', lang: 'tr');
     }
   }
 
@@ -76,6 +82,7 @@ class _RewardScreenState extends State<RewardScreen> with SingleTickerProviderSt
                 ],
               ),
               const SizedBox(height: 16),
+              if (widget.sticker != null) _NewSticker(emoji: widget.sticker!),
               const Mascot(message: 'Super gemacht!'),
               const SizedBox(height: 32),
               Row(
@@ -100,6 +107,37 @@ class _RewardScreenState extends State<RewardScreen> with SingleTickerProviderSt
             ],
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// "Yeni çıkartma!" rozeti: dönerek büyüyen tema ikonu.
+class _NewSticker extends StatelessWidget {
+  const _NewSticker({required this.emoji});
+
+  final String emoji;
+
+  @override
+  Widget build(BuildContext context) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 900),
+      curve: Curves.elasticOut,
+      builder: (_, v, child) => Transform.rotate(
+        angle: (1 - v) * 3,
+        child: Transform.scale(scale: v, child: child),
+      ),
+      child: Container(
+        margin: const EdgeInsets.only(bottom: 12),
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.star,
+          shape: BoxShape.circle,
+          border: Border.all(color: Colors.white, width: 6),
+          boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 6))],
+        ),
+        child: Text(emoji, style: const TextStyle(fontSize: 56)),
       ),
     );
   }

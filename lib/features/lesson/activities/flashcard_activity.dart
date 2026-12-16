@@ -79,12 +79,19 @@ class _FlashcardActivityState extends State<FlashcardActivity> {
             const Spacer(),
             ItemDots(count: _items.length, current: _index),
             const Spacer(),
-            BigButton(
-              emoji: '🇹🇷',
-              size: 64,
-              color: AppColors.islands[4],
-              semanticLabel: 'Türkçesi',
-              onTap: _speakSource,
+            // Ebeveyn ayarından kapatılabilir.
+            Visibility(
+              visible: AppScope.of(context).progress.settings.turkishHints,
+              maintainSize: true,
+              maintainAnimation: true,
+              maintainState: true,
+              child: BigButton(
+                emoji: '🇹🇷',
+                size: 64,
+                color: AppColors.islands[4],
+                semanticLabel: 'Türkçesi',
+                onTap: _speakSource,
+              ),
             ),
           ],
         ),

@@ -36,6 +36,7 @@ class _TrueFalseActivityState extends State<TrueFalseActivity> {
   bool _busy = false;
   bool _revealed = false;
   int _shake = 0;
+  final Map<String, bool> _results = {};
 
   ContentItem get _picture => _queue[_round];
 
@@ -73,6 +74,7 @@ class _TrueFalseActivityState extends State<TrueFalseActivity> {
   Future<void> _answer(bool saysTrue) async {
     if (_busy) return;
     setState(() => _busy = true);
+    _results[_picture.id] = saysTrue == _isTrue;
     if (saysTrue == _isTrue) {
       _correct++;
       setState(() => _revealed = true);
@@ -88,7 +90,7 @@ class _TrueFalseActivityState extends State<TrueFalseActivity> {
     await Future<void>.delayed(const Duration(milliseconds: 400));
     if (!mounted) return;
     if (_round + 1 >= _queue.length) {
-      widget.onDone(ActivityResult(_correct, _queue.length));
+      widget.onDone(ActivityResult(_correct, _queue.length, _results));
     } else {
       setState(() {
         _round++;

@@ -134,12 +134,16 @@ class LevelContent {
     required this.sourceLang,
     required this.targetLang,
     required this.topics,
+    required this.items,
   });
 
   final int level;
   final String sourceLang;
   final String targetLang;
   final List<Topic> topics;
+
+  /// Öğe id → öğe (tekrar ve çeldiriciler için).
+  final Map<String, ContentItem> items;
 
   factory LevelContent.fromJson(Map<String, dynamic> j) {
     final src = j['source'] as String;
@@ -162,6 +166,7 @@ class LevelContent {
       sourceLang: src,
       targetLang: tgt,
       topics: [for (final t in topicsJson) Topic.fromJson(t as Map<String, dynamic>, src, tgt, index)],
+      items: index,
     );
   }
 }

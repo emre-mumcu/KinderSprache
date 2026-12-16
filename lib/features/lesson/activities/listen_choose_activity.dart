@@ -35,6 +35,7 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
   late List<ContentItem> _options;
   final Set<String> _wrong = {};
   final Map<String, int> _shakes = {};
+  final Map<String, bool> _results = {};
   bool _missed = false;
   bool _solved = false;
 
@@ -83,11 +84,12 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
     if (item.id == _target.id) {
       setState(() => _solved = true);
       if (!_missed) _correct++;
+      _results[_target.id] = !_missed;
       await _audio.speak(randomPraise(), lang: 'de');
       await Future<void>.delayed(const Duration(milliseconds: 400));
       if (!mounted) return;
       if (_round + 1 >= _queue.length) {
-        widget.onDone(ActivityResult(_correct, _queue.length));
+        widget.onDone(ActivityResult(_correct, _queue.length, _results));
       } else {
         setState(() {
           _round++;

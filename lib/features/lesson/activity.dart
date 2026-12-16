@@ -4,9 +4,12 @@ import 'package:material_ui/material_ui.dart';
 
 /// Bir aktivitenin sonucu: ilk denemede doğru bilinen tur sayısı / toplam tur.
 class ActivityResult {
-  const ActivityResult(this.correct, this.total);
+  const ActivityResult(this.correct, this.total, [this.items = const {}]);
   final int correct;
   final int total;
+
+  /// Öğe id → ilk denemede doğru mu (aralıklı tekrar için).
+  final Map<String, bool> items;
 }
 
 typedef ActivityDone = void Function(ActivityResult result);

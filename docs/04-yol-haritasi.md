@@ -10,7 +10,7 @@ Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) i
 | **3** ✅ | Ders oynatıcı, Dinle-Seç ve Doğru mu? aktiviteleri, ödül ekranı, yıldızlar, ilerleme kaydı | `shared_preferences` | Oynanabilir ilk dersler |
 | **4** ✅ | Söyle aktivitesi (konuşma tanıma, esnek değerlendirme), mikrofon izinleri | `speech_to_text` | Sesli cevap verme |
 | **5** ✅ | Hafıza ve Sahne (diyalog) aktiviteleri; Seviye 1 içeriğinin tamamlanması (15 tema) | – | Seviye 1 tamam |
-| **6** | Ebeveyn alanı, ayarlar (Söyle aktivitesini aç/kapat dahil), Leitner tekrar ("Günün tekrarı"), çıkartma albümü | – | Tekrar ve ebeveyn kontrolü |
+| **6** ✅ | Ebeveyn alanı, ayarlar (Söyle aktivitesini aç/kapat dahil), Leitner tekrar ("Günün tekrarı"), çıkartma albümü | – | Tekrar ve ebeveyn kontrolü |
 | **7** | Seviye 2 içeriği; Artikel, Cümle kur, Farklı olan aktiviteleri | – | Seviye 2 tamam |
 | **8** | Açık lisanslı görsel seti, font, ses efektleri, (isteğe bağlı) kayıtlı ses; Android release APK ve tablete kurulum | `flutter_svg`, `audioplayers` | Kurulabilir sürüm |
 | **9+** | Seviye 3–5, yeni dil çiftleri, çoklu profil | – | – |

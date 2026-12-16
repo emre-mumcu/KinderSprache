@@ -6,6 +6,9 @@ import 'models.dart';
 
 /// İçerik paketlerini `assets/content/<kaynak>_<hedef>/level_<n>.json` dosyalarından yükler.
 class ContentRepository {
+  /// Uygulamada içeriği hazır olan seviyeler.
+  static const availableLevels = [1];
+
   ContentRepository({this.pair = 'tr_de'});
 
   /// Dil çifti klasörü, ör. "tr_de".

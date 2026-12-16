@@ -37,6 +37,14 @@ class TtsAudioService implements AudioService {
     }
   }
 
+  Future<void> setRate(double rate) async {
+    speechRate = rate;
+    if (!_ready) return;
+    try {
+      await _tts.setSpeechRate(rate);
+    } catch (_) {}
+  }
+
   @override
   Future<void> speak(String text, {required String lang}) async {
     await _init();

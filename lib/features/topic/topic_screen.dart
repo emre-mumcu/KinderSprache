@@ -9,9 +9,12 @@ import '../lesson/lesson_player.dart';
 
 /// Tema ekranı: dersler büyük numaralı butonlar olarak listelenir.
 class TopicScreen extends StatefulWidget {
-  const TopicScreen({super.key, required this.topic});
+  const TopicScreen({super.key, required this.topic, this.pool = const []});
 
   final Topic topic;
+
+  /// Seviyedeki tüm öğeler (çeldirici gerektiren oyunlar için).
+  final List<ContentItem> pool;
 
   @override
   State<TopicScreen> createState() => _TopicScreenState();
@@ -77,10 +80,16 @@ class _TopicScreenState extends State<TopicScreen> {
                             color: AppColors.islands[i % AppColors.islands.length],
                             stars: progress.starsFor(topic.lessons[i].id),
                             // Ders, bir öncekini bitirince açılır.
-                            locked: i > 0 && !progress.isCompleted(topic.lessons[i - 1].id),
-                            onTap: () => Navigator.of(
-                              context,
-                            ).push(MaterialPageRoute(builder: (_) => LessonPlayer(lesson: topic.lessons[i]))),
+                            locked:
+                                !progress.settings.unlockAll &&
+                                i > 0 &&
+                                !progress.isCompleted(topic.lessons[i - 1].id),
+                            onTap: () => Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) =>
+                                    LessonPlayer(lesson: topic.lessons[i], topic: topic, pool: widget.pool),
+                              ),
+                            ),
                           ),
                       ],
                     ),

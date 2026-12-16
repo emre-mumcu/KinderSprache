@@ -15,14 +15,29 @@ import 'activities/speak_activity.dart';
 import 'activities/true_false_activity.dart';
 import 'activity.dart';
 
-/// Bir dersin aktivitelerini sırayla oynatır, sonunda yıldızları kaydeder
-/// ve ödül ekranını gösterir.
+/// Bir dersin aktivitelerini sırayla oynatır; sonunda yıldızları ve öğe
+/// sonuçlarını (aralıklı tekrar) kaydeder ve ödül ekranını gösterir.
 class LessonPlayer extends StatefulWidget {
-  const LessonPlayer({super.key, required this.lesson});
+  const LessonPlayer({
+    super.key,
+    required this.lesson,
+    this.topic,
+    this.pool = const [],
+    this.isReview = false,
+  });
 
   final Lesson lesson;
 
-  /// Henüz yazılmamış aktiviteler (ör. Seviye 2 oyunları) atlanır.
+  /// Dersin teması; tema bitince çıkartma vermek için.
+  final Topic? topic;
+
+  /// Seviyedeki tüm öğeler (çeldirici gerektiren oyunlar için).
+  final List<ContentItem> pool;
+
+  /// "Günün tekrarı": ders yıldızı kaydedilmez.
+  final bool isReview;
+
+  /// Henüz yazılmamış aktiviteler atlanır.
   static const supported = {'flashcard', 'listen_choose', 'memory', 'true_false', 'scene', 'speak'};
 
   @override
@@ -30,45 +45,70 @@ class LessonPlayer extends StatefulWidget {
 }
 
 class _LessonPlayerState extends State<LessonPlayer> {
-  late final List<String> _plan = () {
-    final p = widget.lesson.activities
-        .where(LessonPlayer.supported.contains)
-        .where((a) => a != 'scene' || widget.lesson.scenes.isNotEmpty)
-        .toList();
-    return p.isEmpty ? ['flashcard'] : p;
-  }();
-
+  List<String>? _plan;
   int _step = 0;
   int _correct = 0;
   int _total = 0;
+  final Map<String, bool> _itemResults = {};
   late AudioService _audio;
   late SpeechService _speech;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _audio = AppScope.of(context).audio;
-    _speech = AppScope.of(context).speech;
+    final scope = AppScope.of(context);
+    _audio = scope.audio;
+    _speech = scope.speech;
+    _plan ??= _buildPlan(scope.progress.settings.speakEnabled);
+  }
+
+  List<String> _buildPlan(bool speakEnabled) {
+    final lesson = widget.lesson;
+    final p = lesson.activities
+        .where(LessonPlayer.supported.contains)
+        .where((a) => a != 'scene' || lesson.scenes.isNotEmpty)
+        .where((a) => a != 'speak' || speakEnabled)
+        .toList();
+    return p.isEmpty ? ['flashcard'] : p;
+  }
+
+  bool _topicDone() {
+    final t = widget.topic;
+    if (t == null) return false;
+    final progress = AppScope.of(context).progress;
+    return t.lessons.every((l) => progress.isCompleted(l.id));
   }
 
   Future<void> _onDone(ActivityResult r) async {
     _correct += r.correct;
     _total += r.total;
-    if (_step + 1 < _plan.length) {
+    r.items.forEach((id, ok) => _itemResults[id] = (_itemResults[id] ?? true) && ok);
+    if (_step + 1 < _plan!.length) {
       setState(() => _step++);
       return;
     }
     final stars = starsForScore(_correct, _total);
-    final scope = AppScope.of(context);
-    await scope.progress.recordLesson(widget.lesson.id, stars);
+    final progress = AppScope.of(context).progress;
+    final topicWasDone = _topicDone();
+    await progress.recordItems(_itemResults);
+    if (!widget.isReview) await progress.recordLesson(widget.lesson.id, stars);
     if (!mounted) return;
+    final newSticker = !topicWasDone && _topicDone() ? widget.topic!.icon : null;
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
         builder: (_) => RewardScreen(
           stars: stars,
-          onReplay: (ctx) =>
-              Navigator.of(ctx)
-                  .pushReplacement(MaterialPageRoute(builder: (_) => LessonPlayer(lesson: widget.lesson))),
+          sticker: newSticker,
+          onReplay: (ctx) => Navigator.of(ctx).pushReplacement(
+            MaterialPageRoute(
+              builder: (_) => LessonPlayer(
+                lesson: widget.lesson,
+                topic: widget.topic,
+                pool: widget.pool,
+                isReview: widget.isReview,
+              ),
+            ),
+          ),
         ),
       ),
     );
@@ -76,7 +116,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
 
   Widget _buildActivity() {
     final lesson = widget.lesson;
-    return switch (_plan[_step]) {
+    return switch (_plan![_step]) {
       'listen_choose' => ListenChooseActivity(lesson: lesson, onDone: _onDone),
       'true_false' => TrueFalseActivity(lesson: lesson, onDone: _onDone),
       'memory' => MemoryActivity(lesson: lesson, onDone: _onDone),
@@ -113,7 +153,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
                       onTap: () => Navigator.of(context).pop(),
                     ),
                     Expanded(
-                      child: _StepBar(count: _plan.length, current: _step),
+                      child: _StepBar(count: _plan!.length, current: _step),
                     ),
                     const SizedBox(width: 64),
                   ],

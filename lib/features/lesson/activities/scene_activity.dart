@@ -33,6 +33,7 @@ class _SceneActivityState extends State<SceneActivity> {
   late List<ContentItem> _options;
   final Set<String> _wrong = {};
   final Map<String, int> _shakes = {};
+  final Map<String, bool> _results = {};
   String? _reading; // şu an okunan seçenek
   bool _missed = false;
   bool _solved = false;
@@ -93,12 +94,13 @@ class _SceneActivityState extends State<SceneActivity> {
         _reading = null;
       });
       if (!_missed) _correct++;
+      _results[_scene.correct.id] = !_missed;
       await _audio.speak(item.target, lang: 'de');
       await _audio.speak(randomPraise(), lang: 'de');
       await Future<void>.delayed(const Duration(milliseconds: 400));
       if (!mounted) return;
       if (_round + 1 >= _scenes.length) {
-        widget.onDone(ActivityResult(_correct, _scenes.length));
+        widget.onDone(ActivityResult(_correct, _scenes.length, _results));
       } else {
         setState(() {
           _round++;

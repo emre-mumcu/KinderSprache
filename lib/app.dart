@@ -8,20 +8,43 @@ import 'core/storage/progress_store.dart';
 import 'core/theme/app_theme.dart';
 import 'features/home/home_screen.dart';
 
-class KinderSpracheApp extends StatelessWidget {
-  KinderSpracheApp({super.key, required this.progress});
+class KinderSpracheApp extends StatefulWidget {
+  const KinderSpracheApp({super.key, required this.progress});
 
   final ProgressStore progress;
+
+  @override
+  State<KinderSpracheApp> createState() => _KinderSpracheAppState();
+}
+
+class _KinderSpracheAppState extends State<KinderSpracheApp> {
   final _content = ContentRepository();
-  final _audio = TtsAudioService();
+  late final _audio = TtsAudioService(speechRate: widget.progress.settings.speechRate);
   final _speech = SttSpeechService();
+
+  @override
+  void initState() {
+    super.initState();
+    widget.progress.addListener(_applySettings);
+  }
+
+  void _applySettings() {
+    final rate = widget.progress.settings.speechRate;
+    if (rate != _audio.speechRate) _audio.setRate(rate);
+  }
+
+  @override
+  void dispose() {
+    widget.progress.removeListener(_applySettings);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return AppScope(
       content: _content,
       audio: _audio,
-      progress: progress,
+      progress: widget.progress,
       speech: _speech,
       child: MaterialApp(
         title: 'KinderSprache',
