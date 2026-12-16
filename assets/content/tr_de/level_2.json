@@ -408,6 +408,55 @@
           ]
         }
       ]
+    },
+    {
+      "id": "verbs", "icon": "🏃", "title": { "tr": "Fiiller", "de": "Was machst du?" },
+      "lessons": [
+        {
+          "id": "verbs_1",
+          "items": [
+            { "id": "v_ich_spiele", "emoji": "🙋", "de": "Ich spiele Ball.", "tr": "Ben top oynuyorum." },
+            { "id": "v_du_spielst", "emoji": "👉", "de": "Du spielst Ball.", "tr": "Sen top oynuyorsun." },
+            { "id": "v_er_spielt", "emoji": "👦", "de": "Er spielt Ball.", "tr": "O (erkek) top oynuyor." },
+            { "id": "v_sie_spielt", "emoji": "👧", "de": "Sie spielt Ball.", "tr": "O (kız) top oynuyor." },
+            { "id": "v_wir_spielen", "emoji": "👫", "de": "Wir spielen Ball.", "tr": "Biz top oynuyoruz." },
+            { "id": "v_ihr_spielt", "emoji": "👥", "de": "Ihr spielt Ball.", "tr": "Siz top oynuyorsunuz." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "👫", "de": "Was macht ihr zwei?", "tr": "Siz ikiniz ne yapıyorsunuz?", "answers": ["v_wir_spielen", "v_ihr_spielt", "v_er_spielt"], "correct": "v_wir_spielen" }
+          ]
+        },
+        {
+          "id": "verbs_2",
+          "items": [
+            { "id": "v_ich_habe", "emoji": "🐕", "de": "Ich habe einen Hund.", "tr": "Benim bir köpeğim var." },
+            { "id": "v_du_hast", "emoji": "🐈", "de": "Du hast eine Katze.", "tr": "Senin bir kedin var." },
+            { "id": "v_er_hat", "emoji": "🏀", "de": "Er hat einen Ball.", "tr": "Onun bir topu var." },
+            { "id": "v_ich_bin", "emoji": "7️⃣", "de": "Ich bin sieben Jahre alt.", "tr": "Ben yedi yaşındayım." },
+            { "id": "v_du_bist", "emoji": "🤝", "de": "Du bist mein Freund.", "tr": "Sen benim arkadaşımsın." },
+            { "id": "v_sie_ist", "emoji": "😊", "de": "Sie ist sehr nett.", "tr": "O çok kibar." }
+          ],
+          "scenes": [
+            { "speaker": "👦", "de": "Wie alt bist du?", "tr": "Kaç yaşındasın?", "answers": ["v_ich_bin", "v_du_bist", "v_sie_ist"], "correct": "v_ich_bin" },
+            { "speaker": "👧", "picture": "🐕", "de": "Hast du ein Haustier?", "tr": "Evcil hayvanın var mı?", "answers": ["v_ich_habe", "v_du_hast", "v_er_hat"], "correct": "v_ich_habe" }
+          ]
+        },
+        {
+          "id": "verbs_3",
+          "items": [
+            { "id": "v_ich_esse", "emoji": "🍏", "de": "Ich esse einen Apfel.", "tr": "Ben bir elma yiyorum." },
+            { "id": "v_du_isst", "emoji": "🍌", "de": "Du isst eine Banane.", "tr": "Sen bir muz yiyorsun." },
+            { "id": "v_er_isst", "emoji": "🥪", "de": "Er isst ein Brot.", "tr": "O bir sandviç yiyor." },
+            { "id": "v_ich_lese", "emoji": "📗", "de": "Ich lese ein Buch.", "tr": "Ben bir kitap okuyorum." },
+            { "id": "v_du_liest", "emoji": "📜", "de": "Du liest eine Geschichte.", "tr": "Sen bir hikâye okuyorsun." },
+            { "id": "v_sie_liest", "emoji": "📰", "de": "Sie liest eine Zeitung.", "tr": "O bir gazete okuyor." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "👩📰", "de": "Was macht die Mama?", "tr": "Anne ne yapıyor?", "answers": ["v_sie_liest", "v_du_liest", "v_er_isst"], "correct": "v_sie_liest" }
+          ]
+        }
+      ]
     }
+
   ]
 }
