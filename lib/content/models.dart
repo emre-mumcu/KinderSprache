@@ -88,10 +88,16 @@ class Lesson {
   final List<String> activities;
   final List<Scene> scenes;
 
-  factory Lesson.fromJson(Map<String, dynamic> j, String src, String tgt, ItemIndex index) => Lesson(
+  factory Lesson.fromJson(
+    Map<String, dynamic> j,
+    String src,
+    String tgt,
+    ItemIndex index, [
+    List<String> defaults = defaultActivities,
+  ]) => Lesson(
     id: j['id'] as String,
     items: [for (final i in j['items'] as List) index[(i as Map<String, dynamic>)['id']]!],
-    activities: [for (final a in (j['activities'] as List? ?? defaultActivities)) a as String],
+    activities: [for (final a in (j['activities'] as List? ?? defaults)) a as String],
     scenes: [
       for (final s in (j['scenes'] as List? ?? const []))
         Scene.fromJson(s as Map<String, dynamic>, src, tgt, index),
@@ -114,7 +120,13 @@ class Topic {
   final String titleTarget;
   final List<Lesson> lessons;
 
-  factory Topic.fromJson(Map<String, dynamic> j, String src, String tgt, ItemIndex index) {
+  factory Topic.fromJson(
+    Map<String, dynamic> j,
+    String src,
+    String tgt,
+    ItemIndex index, [
+    List<String> defaults = Lesson.defaultActivities,
+  ]) {
     final title = j['title'] as Map<String, dynamic>;
     return Topic(
       id: j['id'] as String,
@@ -122,7 +134,8 @@ class Topic {
       titleSource: title[src] as String,
       titleTarget: title[tgt] as String,
       lessons: [
-        for (final l in j['lessons'] as List) Lesson.fromJson(l as Map<String, dynamic>, src, tgt, index),
+        for (final l in j['lessons'] as List)
+          Lesson.fromJson(l as Map<String, dynamic>, src, tgt, index, defaults),
       ],
     );
   }
@@ -149,6 +162,8 @@ class LevelContent {
     final src = j['source'] as String;
     final tgt = j['target'] as String;
     final topicsJson = j['topics'] as List;
+    // Seviye JSON'u kendi varsayılan ders akışını tanımlayabilir.
+    final defaults = [for (final a in (j['activities'] as List? ?? Lesson.defaultActivities)) a as String];
     // 1. geçiş: tüm öğeleri indeksle (tekrarlı id hata verir).
     final index = <String, ContentItem>{};
     for (final t in topicsJson) {
@@ -165,7 +180,9 @@ class LevelContent {
       level: j['level'] as int,
       sourceLang: src,
       targetLang: tgt,
-      topics: [for (final t in topicsJson) Topic.fromJson(t as Map<String, dynamic>, src, tgt, index)],
+      topics: [
+        for (final t in topicsJson) Topic.fromJson(t as Map<String, dynamic>, src, tgt, index, defaults),
+      ],
       items: index,
     );
   }

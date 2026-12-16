@@ -7,10 +7,13 @@ import '../../core/speech/speech_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/big_button.dart';
 import '../rewards/reward_screen.dart';
+import 'activities/article_sort_activity.dart';
 import 'activities/flashcard_activity.dart';
 import 'activities/listen_choose_activity.dart';
 import 'activities/memory_activity.dart';
+import 'activities/odd_one_out_activity.dart';
 import 'activities/scene_activity.dart';
+import 'activities/sentence_build_activity.dart';
 import 'activities/speak_activity.dart';
 import 'activities/true_false_activity.dart';
 import 'activity.dart';
@@ -38,7 +41,17 @@ class LessonPlayer extends StatefulWidget {
   final bool isReview;
 
   /// Henüz yazılmamış aktiviteler atlanır.
-  static const supported = {'flashcard', 'listen_choose', 'memory', 'true_false', 'scene', 'speak'};
+  static const supported = {
+    'flashcard',
+    'listen_choose',
+    'memory',
+    'true_false',
+    'scene',
+    'speak',
+    'article_sort',
+    'sentence_build',
+    'odd_one_out',
+  };
 
   @override
   State<LessonPlayer> createState() => _LessonPlayerState();
@@ -68,9 +81,20 @@ class _LessonPlayerState extends State<LessonPlayer> {
         .where(LessonPlayer.supported.contains)
         .where((a) => a != 'scene' || lesson.scenes.isNotEmpty)
         .where((a) => a != 'speak' || speakEnabled)
+        .where((a) => a != 'article_sort' || ArticleSortActivity.canPlay(lesson))
+        .where((a) => a != 'sentence_build' || SentenceBuildActivity.canPlay(lesson))
+        .where((a) => a != 'odd_one_out' || OddOneOutActivity.canPlay(lesson, _others))
         .toList();
     return p.isEmpty ? ['flashcard'] : p;
   }
+
+  /// Bu temanın dışındaki öğeler (Farklı olan oyunu için).
+  late final List<ContentItem> _others = () {
+    final own = {
+      for (final l in widget.topic?.lessons ?? [widget.lesson]) ...l.items.map((i) => i.id),
+    };
+    return widget.pool.where((i) => !own.contains(i.id)).toList();
+  }();
 
   bool _topicDone() {
     final t = widget.topic;
@@ -122,6 +146,9 @@ class _LessonPlayerState extends State<LessonPlayer> {
       'memory' => MemoryActivity(lesson: lesson, onDone: _onDone),
       'scene' => SceneActivity(lesson: lesson, onDone: _onDone),
       'speak' => SpeakActivity(lesson: lesson, onDone: _onDone),
+      'article_sort' => ArticleSortActivity(lesson: lesson, onDone: _onDone),
+      'sentence_build' => SentenceBuildActivity(lesson: lesson, onDone: _onDone),
+      'odd_one_out' => OddOneOutActivity(lesson: lesson, others: _others, onDone: _onDone),
       _ => FlashcardActivity(lesson: lesson, onDone: _onDone),
     };
   }

@@ -1,0 +1,413 @@
+{
+  "level": 2,
+  "source": "tr",
+  "target": "de",
+  "activities": ["flashcard", "listen_choose", "article_sort", "sentence_build", "odd_one_out", "scene", "speak"],
+  "topics": [
+    {
+      "id": "routine", "icon": "⏰", "title": { "tr": "Günüm", "de": "Mein Tag" },
+      "lessons": [
+        {
+          "id": "routine_1",
+          "items": [
+            { "id": "aufstehen", "emoji": "⏰", "de": "Ich stehe auf.", "tr": "Kalkıyorum." },
+            { "id": "zaehne_putzen", "emoji": "🪥", "de": "Ich putze mir die Zähne.", "tr": "Dişlerimi fırçalıyorum." },
+            { "id": "anziehen", "emoji": "👕", "de": "Ich ziehe mich an.", "tr": "Giyiniyorum." },
+            { "id": "fruehstuecken", "emoji": "🥣", "de": "Ich frühstücke.", "tr": "Kahvaltı yapıyorum." },
+            { "id": "zur_schule", "emoji": "🏫", "de": "Ich gehe zur Schule.", "tr": "Okula gidiyorum." },
+            { "id": "hausaufgaben", "emoji": "📝", "de": "Ich mache meine Hausaufgaben.", "tr": "Ödevimi yapıyorum." }
+          ],
+          "scenes": [
+            { "speaker": "👩", "picture": "🪥", "de": "Was machst du gerade?", "tr": "Şu an ne yapıyorsun?", "answers": ["zaehne_putzen", "fruehstuecken", "anziehen"], "correct": "zaehne_putzen" }
+          ]
+        },
+        {
+          "id": "routine_2",
+          "items": [
+            { "id": "mittagessen", "emoji": "🍽️", "de": "Ich esse zu Mittag.", "tr": "Öğle yemeği yiyorum." },
+            { "id": "draussen_spielen", "emoji": "🌳", "de": "Ich spiele draußen.", "tr": "Dışarıda oynuyorum." },
+            { "id": "baden", "emoji": "🛁", "de": "Ich nehme ein Bad.", "tr": "Banyo yapıyorum." },
+            { "id": "fernsehen", "emoji": "📺", "de": "Ich sehe fern.", "tr": "Televizyon izliyorum." },
+            { "id": "ins_bett", "emoji": "🛏️", "de": "Ich gehe ins Bett.", "tr": "Yatağa gidiyorum." },
+            { "id": "buch_lesen", "emoji": "📖", "de": "Ich lese ein Buch.", "tr": "Kitap okuyorum." }
+          ],
+          "scenes": [
+            { "speaker": "👩", "picture": "🌙", "de": "Es ist spät. Was machst du jetzt?", "tr": "Geç oldu. Şimdi ne yapıyorsun?", "answers": ["ins_bett", "fernsehen", "mittagessen"], "correct": "ins_bett" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "time", "icon": "📅", "title": { "tr": "Günler ve saat", "de": "Tage und Uhrzeit" },
+      "lessons": [
+        {
+          "id": "time_1",
+          "items": [
+            { "id": "montag", "emoji": "1️⃣", "de": "Montag", "tr": "Pazartesi" },
+            { "id": "dienstag", "emoji": "2️⃣", "de": "Dienstag", "tr": "Salı" },
+            { "id": "mittwoch", "emoji": "3️⃣", "de": "Mittwoch", "tr": "Çarşamba" },
+            { "id": "donnerstag", "emoji": "4️⃣", "de": "Donnerstag", "tr": "Perşembe" },
+            { "id": "freitag", "emoji": "5️⃣", "de": "Freitag", "tr": "Cuma" },
+            { "id": "samstag", "emoji": "6️⃣", "de": "Samstag", "tr": "Cumartesi" },
+            { "id": "sonntag", "emoji": "7️⃣", "de": "Sonntag", "tr": "Pazar" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Welcher Tag kommt nach Montag?", "tr": "Pazartesiden sonra hangi gün gelir?", "answers": ["dienstag", "freitag", "sonntag"], "correct": "dienstag" }
+          ]
+        },
+        {
+          "id": "time_2",
+          "items": [
+            { "id": "wie_spaet", "emoji": "❓", "de": "Wie spät ist es?", "tr": "Saat kaç?" },
+            { "id": "acht_uhr", "emoji": "🕗", "de": "Es ist acht Uhr.", "tr": "Saat sekiz." },
+            { "id": "heute", "emoji": "📍", "de": "heute", "tr": "bugün" },
+            { "id": "morgen_tag", "emoji": "➡️", "de": "morgen", "tr": "yarın" },
+            { "id": "gestern", "emoji": "⬅️", "de": "gestern", "tr": "dün" },
+            { "id": "wochenende", "emoji": "🎈", "de": "das Wochenende", "article": "das", "tr": "hafta sonu" }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "🕗", "de": "Wie spät ist es?", "tr": "Saat kaç?", "answers": ["acht_uhr", "gestern", "wochenende"], "correct": "acht_uhr" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "subjects", "icon": "📐", "title": { "tr": "Dersler", "de": "Schulfächer" },
+      "lessons": [
+        {
+          "id": "subjects_1",
+          "items": [
+            { "id": "mathe", "emoji": "➕", "de": "Mathe", "tr": "matematik" },
+            { "id": "fach_deutsch", "emoji": "🇩🇪", "de": "Deutsch", "tr": "Almanca" },
+            { "id": "fach_sport", "emoji": "🤸", "de": "Sport", "tr": "beden eğitimi" },
+            { "id": "kunst", "emoji": "🎨", "de": "Kunst", "tr": "resim / sanat" },
+            { "id": "musik", "emoji": "🎵", "de": "Musik", "tr": "müzik" },
+            { "id": "sachunterricht", "emoji": "🔬", "de": "Sachunterricht", "tr": "hayat bilgisi / fen" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🖌️", "de": "Heute malen wir. Welches Fach ist das?", "tr": "Bugün resim yapıyoruz. Bu hangi ders?", "answers": ["kunst", "mathe", "musik"], "correct": "kunst" }
+          ]
+        },
+        {
+          "id": "subjects_2",
+          "items": [
+            { "id": "stundenplan", "emoji": "🗓️", "de": "der Stundenplan", "article": "der", "tr": "ders programı" },
+            { "id": "pause", "emoji": "🔔", "de": "die Pause", "article": "die", "tr": "teneffüs" },
+            { "id": "hausaufgabe", "emoji": "📒", "de": "die Hausaufgabe", "article": "die", "tr": "ödev" },
+            { "id": "test", "emoji": "📄", "de": "der Test", "article": "der", "tr": "sınav" },
+            { "id": "zeugnis", "emoji": "📜", "de": "das Zeugnis", "article": "das", "tr": "karne" },
+            { "id": "lieblingsfach", "emoji": "❤️", "de": "Mein Lieblingsfach ist Sport.", "tr": "En sevdiğim ders beden eğitimi." }
+          ],
+          "scenes": [
+            { "speaker": "👧", "de": "Was ist dein Lieblingsfach?", "tr": "En sevdiğin ders hangisi?", "answers": ["lieblingsfach", "stundenplan", "pause"], "correct": "lieblingsfach" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "school", "icon": "🏫", "title": { "tr": "Okulumuz", "de": "Unsere Schule" },
+      "lessons": [
+        {
+          "id": "school_1",
+          "items": [
+            { "id": "turnhalle", "emoji": "🤸", "de": "die Turnhalle", "article": "die", "tr": "spor salonu" },
+            { "id": "pausenhof", "emoji": "🏃", "de": "der Pausenhof", "article": "der", "tr": "okul bahçesi" },
+            { "id": "mensa", "emoji": "🍽️", "de": "die Mensa", "article": "die", "tr": "yemekhane" },
+            { "id": "sekretariat", "emoji": "☎️", "de": "das Sekretariat", "article": "das", "tr": "okul sekreterliği" },
+            { "id": "klassenzimmer", "emoji": "🚪", "de": "das Klassenzimmer", "article": "das", "tr": "sınıf" },
+            { "id": "wc", "emoji": "🚻", "de": "die Toilette", "article": "die", "tr": "tuvalet" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "⚽", "de": "Wir haben jetzt Sport. Wohin gehen wir?", "tr": "Şimdi beden eğitimi var. Nereye gidiyoruz?", "answers": ["turnhalle", "mensa", "sekretariat"], "correct": "turnhalle" }
+          ]
+        },
+        {
+          "id": "school_2",
+          "items": [
+            { "id": "wo_turnhalle", "emoji": "🗺️", "de": "Wo ist die Turnhalle?", "tr": "Spor salonu nerede?" },
+            { "id": "geradeaus", "emoji": "⬆️", "de": "geradeaus", "tr": "dümdüz" },
+            { "id": "links", "emoji": "⬅️", "de": "links", "tr": "sol" },
+            { "id": "rechts", "emoji": "➡️", "de": "rechts", "tr": "sağ" },
+            { "id": "oben", "emoji": "🔼", "de": "oben", "tr": "yukarıda" },
+            { "id": "unten", "emoji": "🔽", "de": "unten", "tr": "aşağıda" }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "👉", "de": "Wo ist die Mensa?", "tr": "Yemekhane nerede?", "answers": ["rechts", "links", "oben"], "correct": "rechts" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shopping", "icon": "🛒", "title": { "tr": "Alışveriş", "de": "Einkaufen" },
+      "lessons": [
+        {
+          "id": "shopping_1",
+          "items": [
+            { "id": "supermarkt", "emoji": "🏪", "de": "der Supermarkt", "article": "der", "tr": "süpermarket" },
+            { "id": "baeckerei", "emoji": "🥨", "de": "die Bäckerei", "article": "die", "tr": "fırın" },
+            { "id": "geld", "emoji": "💶", "de": "das Geld", "article": "das", "tr": "para" },
+            { "id": "kasse", "emoji": "🧾", "de": "die Kasse", "article": "die", "tr": "kasa" },
+            { "id": "was_kostet", "emoji": "🏷️", "de": "Was kostet das?", "tr": "Bu ne kadar?" },
+            { "id": "ich_moechte", "emoji": "🙋", "de": "Ich möchte ein Brötchen, bitte.", "tr": "Bir küçük ekmek istiyorum, lütfen." }
+          ],
+          "scenes": [
+            { "speaker": "👨‍🍳", "picture": "🥨", "de": "Hallo! Was möchtest du?", "tr": "Merhaba! Ne istersin?", "answers": ["ich_moechte", "was_kostet", "kasse"], "correct": "ich_moechte" }
+          ]
+        },
+        {
+          "id": "shopping_2",
+          "items": [
+            { "id": "erdbeere", "emoji": "🍓", "de": "die Erdbeere", "article": "die", "tr": "çilek" },
+            { "id": "tomate", "emoji": "🍅", "de": "die Tomate", "article": "die", "tr": "domates" },
+            { "id": "kartoffel", "emoji": "🥔", "de": "die Kartoffel", "article": "die", "tr": "patates" },
+            { "id": "gurke", "emoji": "🥒", "de": "die Gurke", "article": "die", "tr": "salatalık" },
+            { "id": "broetchen", "emoji": "🥐", "de": "das Brötchen", "article": "das", "tr": "küçük ekmek" },
+            { "id": "obst", "emoji": "🍇", "de": "das Obst", "article": "das", "tr": "meyve" },
+            { "id": "saft", "emoji": "🧃", "de": "der Saft", "article": "der", "tr": "meyve suyu" }
+          ],
+          "scenes": [
+            { "speaker": "👩", "de": "Was ist rot und rund?", "tr": "Kırmızı ve yuvarlak olan ne?", "answers": ["tomate", "gurke", "kartoffel"], "correct": "tomate" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "city", "icon": "🚌", "title": { "tr": "Şehirde", "de": "In der Stadt" },
+      "lessons": [
+        {
+          "id": "city_1",
+          "items": [
+            { "id": "bus", "emoji": "🚌", "de": "der Bus", "article": "der", "tr": "otobüs" },
+            { "id": "ampel", "emoji": "🚦", "de": "die Ampel", "article": "die", "tr": "trafik ışığı" },
+            { "id": "strasse", "emoji": "🛣️", "de": "die Straße", "article": "die", "tr": "cadde / sokak" },
+            { "id": "spielplatz", "emoji": "🏞️", "de": "der Spielplatz", "article": "der", "tr": "oyun parkı" },
+            { "id": "bahnhof", "emoji": "🚉", "de": "der Bahnhof", "article": "der", "tr": "tren istasyonu" },
+            { "id": "auto", "emoji": "🚗", "de": "das Auto", "article": "das", "tr": "araba" }
+          ],
+          "scenes": [
+            { "speaker": "👦", "de": "Womit fährst du zur Schule?", "tr": "Okula neyle gidiyorsun?", "answers": ["bus", "ampel", "spielplatz"], "correct": "bus" }
+          ]
+        },
+        {
+          "id": "city_2",
+          "items": [
+            { "id": "bei_rot", "emoji": "🔴", "de": "Bei Rot bleibe ich stehen.", "tr": "Kırmızıda dururum." },
+            { "id": "bei_gruen", "emoji": "🟢", "de": "Bei Grün darf ich gehen.", "tr": "Yeşilde geçebilirim." },
+            { "id": "aussteigen", "emoji": "🚏", "de": "Ich steige hier aus.", "tr": "Burada iniyorum." },
+            { "id": "verlaufen", "emoji": "😟", "de": "Ich habe mich verlaufen.", "tr": "Kayboldum." },
+            { "id": "wo_wohnst", "emoji": "🏘️", "de": "Wo wohnst du?", "tr": "Nerede oturuyorsun?" },
+            { "id": "ruf_mama", "emoji": "📞", "de": "Bitte ruf meine Mama an.", "tr": "Lütfen annemi ara." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🚦", "de": "Die Ampel ist rot. Was machst du?", "tr": "Işık kırmızı. Ne yaparsın?", "answers": ["bei_rot", "bei_gruen", "aussteigen"], "correct": "bei_rot" },
+            { "speaker": "👮", "picture": "😟", "de": "Was ist passiert?", "tr": "Ne oldu?", "answers": ["verlaufen", "aussteigen", "wo_wohnst"], "correct": "verlaufen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doctor", "icon": "🩺", "title": { "tr": "Doktorda", "de": "Beim Arzt" },
+      "lessons": [
+        {
+          "id": "doctor_1",
+          "items": [
+            { "id": "arzt", "emoji": "🧑‍⚕️", "de": "der Arzt", "article": "der", "tr": "doktor" },
+            { "id": "fieber", "emoji": "🤒", "de": "Ich habe Fieber.", "tr": "Ateşim var." },
+            { "id": "halsschmerzen", "emoji": "😷", "de": "Ich habe Halsschmerzen.", "tr": "Boğazım ağrıyor." },
+            { "id": "husten", "emoji": "🤧", "de": "Ich habe Husten.", "tr": "Öksürüğüm var." },
+            { "id": "zahnschmerzen", "emoji": "🦷", "de": "Ich habe Zahnschmerzen.", "tr": "Dişim ağrıyor." },
+            { "id": "kopfschmerzen", "emoji": "🤕", "de": "Ich habe Kopfschmerzen.", "tr": "Başım ağrıyor." }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍⚕️", "picture": "🦷", "de": "Was tut dir weh?", "tr": "Neren ağrıyor?", "answers": ["zahnschmerzen", "husten", "fieber"], "correct": "zahnschmerzen" }
+          ]
+        },
+        {
+          "id": "doctor_2",
+          "items": [
+            { "id": "medizin", "emoji": "💊", "de": "die Medizin", "article": "die", "tr": "ilaç" },
+            { "id": "pflaster", "emoji": "🩹", "de": "das Pflaster", "article": "das", "tr": "yara bandı" },
+            { "id": "apotheke", "emoji": "⚕️", "de": "die Apotheke", "article": "die", "tr": "eczane" },
+            { "id": "krankenwagen", "emoji": "🚑", "de": "der Krankenwagen", "article": "der", "tr": "ambulans" },
+            { "id": "gute_besserung", "emoji": "💐", "de": "Gute Besserung!", "tr": "Geçmiş olsun!" },
+            { "id": "ich_blute", "emoji": "🩸", "de": "Mein Knie blutet.", "tr": "Dizim kanıyor." }
+          ],
+          "scenes": [
+            { "speaker": "👧", "picture": "🤒", "de": "Ich bin krank.", "tr": "Hastayım.", "answers": ["gute_besserung", "pflaster", "krankenwagen"], "correct": "gute_besserung" },
+            { "speaker": "🧑‍🏫", "picture": "🩸", "de": "Oh! Was brauchst du?", "tr": "Ah! Neye ihtiyacın var?", "answers": ["pflaster", "medizin", "apotheke"], "correct": "pflaster" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hobbies", "icon": "🚲", "title": { "tr": "Hobiler", "de": "Hobbys" },
+      "lessons": [
+        {
+          "id": "hobbies_1",
+          "items": [
+            { "id": "gern_fussball", "emoji": "⚽", "de": "Ich spiele gern Fußball.", "tr": "Futbol oynamayı severim." },
+            { "id": "gern_malen", "emoji": "🎨", "de": "Ich male gern.", "tr": "Resim yapmayı severim." },
+            { "id": "gern_schwimmen", "emoji": "🏊", "de": "Ich schwimme gern.", "tr": "Yüzmeyi severim." },
+            { "id": "gern_tanzen", "emoji": "💃", "de": "Ich tanze gern.", "tr": "Dans etmeyi severim." },
+            { "id": "gern_lesen", "emoji": "📚", "de": "Ich lese gern.", "tr": "Okumayı severim." },
+            { "id": "gern_rad", "emoji": "🚲", "de": "Ich fahre gern Fahrrad.", "tr": "Bisiklete binmeyi severim." }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "🏊", "de": "Was machst du gern?", "tr": "Ne yapmayı seversin?", "answers": ["gern_schwimmen", "gern_malen", "gern_lesen"], "correct": "gern_schwimmen" }
+          ]
+        },
+        {
+          "id": "hobbies_2",
+          "items": [
+            { "id": "kannst_du", "emoji": "🤔", "de": "Kannst du schwimmen?", "tr": "Yüzebilir misin?" },
+            { "id": "ich_kann", "emoji": "💪", "de": "Ja, das kann ich!", "tr": "Evet, yapabilirim!" },
+            { "id": "ich_kann_nicht", "emoji": "🙅", "de": "Nein, das kann ich noch nicht.", "tr": "Hayır, henüz yapamıyorum." },
+            { "id": "gern_singen", "emoji": "🎤", "de": "Ich singe gern.", "tr": "Şarkı söylemeyi severim." },
+            { "id": "gern_basteln", "emoji": "✂️", "de": "Ich bastle gern.", "tr": "El işi yapmayı severim." },
+            { "id": "gern_computer", "emoji": "🎮", "de": "Ich spiele gern am Computer.", "tr": "Bilgisayarda oynamayı severim." }
+          ],
+          "scenes": [
+            { "speaker": "👧", "picture": "🚲", "de": "Kannst du Fahrrad fahren?", "tr": "Bisiklete binebilir misin?", "answers": ["ich_kann", "gern_singen", "kannst_du"], "correct": "ich_kann" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "festivals", "icon": "🎉", "title": { "tr": "Kutlamalar", "de": "Feste" },
+      "lessons": [
+        {
+          "id": "festivals_1",
+          "items": [
+            { "id": "geburtstag", "emoji": "🎂", "de": "der Geburtstag", "article": "der", "tr": "doğum günü" },
+            { "id": "alles_gute", "emoji": "🥳", "de": "Alles Gute zum Geburtstag!", "tr": "İyi ki doğdun!" },
+            { "id": "geschenk", "emoji": "🎁", "de": "das Geschenk", "article": "das", "tr": "hediye" },
+            { "id": "kuchen", "emoji": "🍰", "de": "der Kuchen", "article": "der", "tr": "pasta / kek" },
+            { "id": "einladung", "emoji": "✉️", "de": "die Einladung", "article": "die", "tr": "davetiye" },
+            { "id": "kerze", "emoji": "🕯️", "de": "die Kerze", "article": "die", "tr": "mum" }
+          ],
+          "scenes": [
+            { "speaker": "👧", "picture": "🎂", "de": "Heute ist mein Geburtstag!", "tr": "Bugün benim doğum günüm!", "answers": ["alles_gute", "kerze", "einladung"], "correct": "alles_gute" }
+          ]
+        },
+        {
+          "id": "festivals_2",
+          "items": [
+            { "id": "sankt_martin", "emoji": "🐴", "de": "Sankt Martin", "tr": "Aziz Martin günü (fener alayı)" },
+            { "id": "laterne", "emoji": "🏮", "de": "die Laterne", "article": "die", "tr": "fener" },
+            { "id": "nikolaus", "emoji": "🎅", "de": "der Nikolaus", "article": "der", "tr": "Nikolaus (6 Aralık, çizmeye hediye)" },
+            { "id": "weihnachten", "emoji": "🎄", "de": "Weihnachten", "tr": "Noel" },
+            { "id": "ostern", "emoji": "🐣", "de": "Ostern", "tr": "Paskalya" },
+            { "id": "fasching", "emoji": "🎭", "de": "der Fasching", "article": "der", "tr": "karnaval" },
+            { "id": "zuckerfest", "emoji": "🍬", "de": "das Zuckerfest", "article": "das", "tr": "Şeker Bayramı" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🍬", "de": "Welches Fest feierst du mit deiner Familie?", "tr": "Ailenle hangi bayramı kutluyorsun?", "answers": ["zuckerfest", "fasching", "ostern"], "correct": "zuckerfest" },
+            { "speaker": "🧑‍🏫", "picture": "🐴", "de": "Am Sankt-Martins-Tag basteln wir eine …", "tr": "Aziz Martin gününde bir … yapıyoruz.", "answers": ["laterne", "nikolaus", "zuckerfest"], "correct": "laterne" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "friends", "icon": "🤝", "title": { "tr": "Arkadaşlık", "de": "Streit und Frieden" },
+      "lessons": [
+        {
+          "id": "friends_1",
+          "items": [
+            { "id": "das_ist_meins", "emoji": "✋", "de": "Das ist meins!", "tr": "Bu benim!" },
+            { "id": "gib_zurueck", "emoji": "🔙", "de": "Gib es mir bitte zurück.", "tr": "Lütfen bana geri ver." },
+            { "id": "teilen", "emoji": "🤲", "de": "Lass uns teilen!", "tr": "Paylaşalım!" },
+            { "id": "nicht_fair", "emoji": "😤", "de": "Das ist nicht fair!", "tr": "Bu haksızlık!" },
+            { "id": "lass_das", "emoji": "🛑", "de": "Lass das!", "tr": "Bırak şunu! / Yapma!" },
+            { "id": "sag_lehrerin", "emoji": "🧑‍🏫", "de": "Ich sage es der Lehrerin.", "tr": "Öğretmene söyleyeceğim." }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "🍪", "de": "Ich habe zwei Kekse.", "tr": "İki kurabiyem var.", "answers": ["teilen", "lass_das", "sag_lehrerin"], "correct": "teilen" },
+            { "speaker": "👦", "picture": "🧸", "de": "Ha! Jetzt habe ich deinen Teddy!", "tr": "Ha! Şimdi oyuncak ayın bende!", "answers": ["gib_zurueck", "teilen", "das_ist_meins"], "correct": "gib_zurueck" }
+          ]
+        },
+        {
+          "id": "friends_2",
+          "items": [
+            { "id": "tut_mir_leid", "emoji": "😔", "de": "Es tut mir leid.", "tr": "Özür dilerim." },
+            { "id": "schon_gut", "emoji": "👌", "de": "Schon gut.", "tr": "Tamam, sorun değil." },
+            { "id": "vertragen", "emoji": "🤝", "de": "Wollen wir uns wieder vertragen?", "tr": "Barışalım mı?" },
+            { "id": "zusammen", "emoji": "👫", "de": "Wir spielen zusammen.", "tr": "Birlikte oynuyoruz." },
+            { "id": "mitmachen", "emoji": "🙌", "de": "Du darfst mitmachen.", "tr": "Sen de katılabilirsin." },
+            { "id": "hilfst_du", "emoji": "🙏", "de": "Hilfst du mir?", "tr": "Bana yardım eder misin?" }
+          ],
+          "scenes": [
+            { "speaker": "👧", "de": "Es tut mir leid.", "tr": "Özür dilerim.", "answers": ["schon_gut", "zusammen", "hilfst_du"], "correct": "schon_gut" },
+            { "speaker": "👦", "picture": "⚽", "de": "Darf ich mitspielen?", "tr": "Ben de oynayabilir miyim?", "answers": ["mitmachen", "tut_mir_leid", "vertragen"], "correct": "mitmachen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seasons", "icon": "🍂", "title": { "tr": "Mevsimler", "de": "Jahreszeiten" },
+      "lessons": [
+        {
+          "id": "seasons_1",
+          "items": [
+            { "id": "fruehling", "emoji": "🌷", "de": "der Frühling", "article": "der", "tr": "ilkbahar" },
+            { "id": "sommer", "emoji": "🌞", "de": "der Sommer", "article": "der", "tr": "yaz" },
+            { "id": "herbst", "emoji": "🍂", "de": "der Herbst", "article": "der", "tr": "sonbahar" },
+            { "id": "winter", "emoji": "⛄", "de": "der Winter", "article": "der", "tr": "kış" },
+            { "id": "jahreszeit", "emoji": "🔄", "de": "die Jahreszeit", "article": "die", "tr": "mevsim" },
+            { "id": "jahr", "emoji": "🗓️", "de": "das Jahr", "article": "das", "tr": "yıl" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🍁", "de": "Die Blätter fallen. Welche Jahreszeit ist das?", "tr": "Yapraklar dökülüyor. Bu hangi mevsim?", "answers": ["herbst", "sommer", "fruehling"], "correct": "herbst" }
+          ]
+        },
+        {
+          "id": "seasons_2",
+          "items": [
+            { "id": "baum", "emoji": "🌳", "de": "der Baum", "article": "der", "tr": "ağaç" },
+            { "id": "blume", "emoji": "🌻", "de": "die Blume", "article": "die", "tr": "çiçek" },
+            { "id": "blatt", "emoji": "🍁", "de": "das Blatt", "article": "das", "tr": "yaprak" },
+            { "id": "sonnencreme", "emoji": "🧴", "de": "die Sonnencreme", "article": "die", "tr": "güneş kremi" },
+            { "id": "schlitten", "emoji": "🛷", "de": "der Schlitten", "article": "der", "tr": "kızak" },
+            { "id": "eis", "emoji": "🍦", "de": "das Eis", "article": "das", "tr": "dondurma" }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "🌞", "de": "Es ist so heiß! Was essen wir?", "tr": "Çok sıcak! Ne yiyelim?", "answers": ["eis", "schlitten", "blatt"], "correct": "eis" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "questions", "icon": "❓", "title": { "tr": "Soru sormak", "de": "Fragen stellen" },
+      "lessons": [
+        {
+          "id": "questions_1",
+          "items": [
+            { "id": "frage_wer", "emoji": "🧑", "de": "Wer ist das?", "tr": "Bu kim?" },
+            { "id": "frage_was", "emoji": "📦", "de": "Was ist das?", "tr": "Bu ne?" },
+            { "id": "frage_wo", "emoji": "🎒", "de": "Wo ist mein Ranzen?", "tr": "Okul çantam nerede?" },
+            { "id": "frage_wann", "emoji": "⏰", "de": "Wann ist die Pause?", "tr": "Teneffüs ne zaman?" },
+            { "id": "frage_warum", "emoji": "😢", "de": "Warum weinst du?", "tr": "Neden ağlıyorsun?" },
+            { "id": "frage_wie", "emoji": "🔧", "de": "Wie macht man das?", "tr": "Bu nasıl yapılır?" }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "😭", "de": "Buhuhu …", "tr": "(Arkadaşın ağlıyor.)", "answers": ["frage_warum", "frage_wann", "frage_was"], "correct": "frage_warum" }
+          ]
+        },
+        {
+          "id": "questions_2",
+          "items": [
+            { "id": "darf_fragen", "emoji": "🙋", "de": "Darf ich etwas fragen?", "tr": "Bir şey sorabilir miyim?" },
+            { "id": "was_heisst", "emoji": "💬", "de": "Was heißt das auf Deutsch?", "tr": "Bunun Almancası ne?" },
+            { "id": "wie_sagt_man", "emoji": "🗨️", "de": "Wie sagt man das?", "tr": "Bu nasıl söylenir?" },
+            { "id": "darf_trinken", "emoji": "🚰", "de": "Darf ich etwas trinken?", "tr": "Bir şey içebilir miyim?" },
+            { "id": "welche_seite", "emoji": "📖", "de": "Welche Seite?", "tr": "Hangi sayfa?" },
+            { "id": "was_sollen", "emoji": "📋", "de": "Was sollen wir machen?", "tr": "Ne yapmamız gerekiyor?" }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "de": "Schlagt das Buch auf!", "tr": "Kitapları açın!", "answers": ["welche_seite", "darf_trinken", "was_heisst"], "correct": "welche_seite" },
+            { "speaker": "🧑‍🏫", "picture": "🥤", "de": "Was möchtest du?", "tr": "Ne istiyorsun?", "answers": ["darf_trinken", "welche_seite", "wie_sagt_man"], "correct": "darf_trinken" }
+          ]
+        }
+      ]
+    }
+  ]
+}

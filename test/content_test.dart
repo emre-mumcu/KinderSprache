@@ -9,7 +9,19 @@ void main() {
   final files = Directory('assets/content')
       .listSync(recursive: true)
       .whereType<File>()
-      .where((f) => f.path.endsWith('.json'));
+      .where((f) => f.path.endsWith('.json'))
+      .toList();
+
+  test("Öğe id'leri seviyeler arasında benzersiz (aralıklı tekrar anahtarı)", () {
+    final seen = <String, String>{};
+    for (final file in files) {
+      final level = LevelContent.fromJson(jsonDecode(file.readAsStringSync()) as Map<String, dynamic>);
+      for (final id in level.items.keys) {
+        expect(seen[id], isNull, reason: '$id hem ${seen[id]} hem ${file.path} içinde');
+        seen[id] = file.path;
+      }
+    }
+  });
 
   for (final file in files) {
     test('İçerik geçerli: ${file.path}', () {
