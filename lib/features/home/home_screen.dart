@@ -13,6 +13,7 @@ import '../../core/widgets/star_counter.dart';
 import '../lesson/lesson_player.dart';
 import '../parent/parent_gate.dart';
 import '../parent/parent_screen.dart';
+import '../profiles/profile_picker_screen.dart';
 import '../rewards/album_screen.dart';
 import '../topic/topic_screen.dart';
 
@@ -101,6 +102,7 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final profiles = AppScope.of(context).profiles;
     final progress = AppScope.of(context).progress;
     const levels = ContentRepository.availableLevels;
     return Scaffold(
@@ -116,7 +118,7 @@ class _HomeScreenState extends State<HomeScreen> {
               final levelLocked = snap.data!.locked;
               final pool = level.items.values.toList();
               return ListenableBuilder(
-                listenable: progress,
+                listenable: Listenable.merge([progress, profiles]),
                 builder: (context, _) {
                   final topics = level.topics;
                   final allOpen = progress.settings.unlockAll;
@@ -128,6 +130,19 @@ class _HomeScreenState extends State<HomeScreen> {
                     children: [
                       Row(
                         children: [
+                          if (profiles.profiles.length > 1) ...[
+                            BigButton(
+                              emoji: profiles.activeProfile.avatar,
+                              size: 64,
+                              color: AppColors.islands[3],
+                              semanticLabel: 'Profil değiştir',
+                              onTap: () => Navigator.of(context).pushAndRemoveUntil(
+                                MaterialPageRoute(builder: (_) => const ProfilePickerScreen()),
+                                (_) => false,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
+                          ],
                           StarCounter(stars: progress.totalStars),
                           const Spacer(),
                           if (levels.length > 1)

@@ -5,6 +5,7 @@ import '../../core/widgets/emoji.dart';
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/theme/app_theme.dart';
+import 'profiles_section.dart';
 
 /// Ebeveyn alanı: ilerleme özeti ve ayarlar. (Yetişkinler için; metin tabanlı.)
 class ParentScreen extends StatelessWidget {
@@ -29,7 +30,12 @@ class ParentScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.all(24),
             children: [
-              Text('İlerleme · Seviye ${level.level}', style: text.titleLarge),
+              const ProfilesSection(),
+              const Divider(height: 40),
+              Text(
+                'İlerleme · ${scope.profiles.activeProfile.avatar} ${scope.profiles.activeProfile.name} · Seviye ${level.level}',
+                style: text.titleLarge,
+              ),
               const SizedBox(height: 12),
               Wrap(
                 spacing: 12,

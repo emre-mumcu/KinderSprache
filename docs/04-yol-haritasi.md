@@ -13,7 +13,10 @@ Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) i
 | **6** ✅ | Ebeveyn alanı, ayarlar (Söyle aktivitesini aç/kapat dahil), Leitner tekrar ("Günün tekrarı"), çıkartma albümü | – | Tekrar ve ebeveyn kontrolü |
 | **7** ✅ | Seviye 2 içeriği (12 tema: Günüm, Günler ve saat, Dersler, Okulumuz, Alışveriş, Şehirde, Doktorda, Hobiler, Kutlamalar, Arkadaşlık, Mevsimler, Soru sormak); Artikel, Cümle kur, Farklı olan aktiviteleri | – | Seviye 2 tamam |
 | **8** ✅ | Açık lisanslı görsel seti, font, ses efektleri, (isteğe bağlı) kayıtlı ses; Android release APK ve tablete kurulum | `flutter_svg`, `audioplayers` | Kurulabilir sürüm |
-| **9+** | Seviye 2 ek tema: "Verben im Präsens" (ich/du/er çekimi); Seviye 3–5, yeni dil çiftleri, çoklu profil | – | – |
+| **9** ✅ | Seviye 2 "Fiiller" teması; çoklu çocuk profili (Kim oynuyor? ekranı, ebeveyn alanında profil yönetimi) | – | Kardeşler aynı cihazda |
+| **10** | Seviye 3 (Perfekt, sıfatlar, dativ kalıpları, Mülltrennung, görüş bildirme) + Hikâye aktivitesi | – | Seviye 3 |
+| **11** | Seviye 4–5 (akademik okul dili, yan cümleler, okuma-anlama) | – | – |
+| **12** | Yeni dil çiftleri (ör. tr_en), dil çifti seçimi | – | – |
 
 ## Token/limit dostu çalışma kuralları
 - Her fazda yalnızca o fazın dosyaları yazılır; mevcut dosyalar gerektiğinde kısmi okunur.

@@ -40,9 +40,12 @@ class LeitnerEntry {
 
 /// Çocuğun ilerlemesi ve ayarlar; cihazda JSON olarak saklanır, dışarı gönderilmez.
 class ProgressStore extends ChangeNotifier {
-  ProgressStore._(this._prefs, this._lessonStars, this._leitner, this.settings);
+  ProgressStore._(this._key, this._prefs, this._lessonStars, this._leitner, this.settings);
 
-  static const _key = 'progress_v1';
+  /// Varsayılan (ilk) profilin anahtarı; eski sürümlerle uyumlu.
+  static const defaultKey = 'progress_v1';
+
+  final String _key;
 
   /// Kutu → gün aralığı (kutu 1: ertesi gün … kutu 5: iki hafta sonra).
   static const intervals = [0, 1, 2, 4, 7, 14];
@@ -57,10 +60,10 @@ class ProgressStore extends ChangeNotifier {
     return DateTime(n.year, n.month, n.day);
   }
 
-  static Future<ProgressStore> load() async {
+  static Future<ProgressStore> load({String key = defaultKey}) async {
     try {
       final prefs = await SharedPreferences.getInstance();
-      final raw = prefs.getString(_key);
+      final raw = prefs.getString(key);
       final stars = <String, int>{};
       final leitner = <String, LeitnerEntry>{};
       Map<String, dynamic>? settings;
@@ -73,10 +76,10 @@ class ProgressStore extends ChangeNotifier {
         });
         settings = j['settings'] as Map<String, dynamic>?;
       }
-      return ProgressStore._(prefs, stars, leitner, AppSettings.fromJson(settings));
+      return ProgressStore._(key, prefs, stars, leitner, AppSettings.fromJson(settings));
     } catch (e) {
       debugPrint('İlerleme yüklenemedi: $e');
-      return ProgressStore._(null, {}, {}, AppSettings());
+      return ProgressStore._(key, null, {}, {}, AppSettings());
     }
   }
 
