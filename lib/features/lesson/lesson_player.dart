@@ -3,11 +3,13 @@ import 'package:material_ui/material_ui.dart';
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/audio/audio_service.dart';
+import '../../core/speech/speech_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/big_button.dart';
 import '../rewards/reward_screen.dart';
 import 'activities/flashcard_activity.dart';
 import 'activities/listen_choose_activity.dart';
+import 'activities/speak_activity.dart';
 import 'activities/true_false_activity.dart';
 import 'activity.dart';
 
@@ -19,7 +21,7 @@ class LessonPlayer extends StatefulWidget {
   final Lesson lesson;
 
   /// Henüz yazılmamış aktiviteler (memory, speak, scene…) atlanır.
-  static const supported = {'flashcard', 'listen_choose', 'true_false'};
+  static const supported = {'flashcard', 'listen_choose', 'true_false', 'speak'};
 
   @override
   State<LessonPlayer> createState() => _LessonPlayerState();
@@ -35,11 +37,13 @@ class _LessonPlayerState extends State<LessonPlayer> {
   int _correct = 0;
   int _total = 0;
   late AudioService _audio;
+  late SpeechService _speech;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _audio = AppScope.of(context).audio;
+    _speech = AppScope.of(context).speech;
   }
 
   Future<void> _onDone(ActivityResult r) async {
@@ -70,6 +74,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
     return switch (_plan[_step]) {
       'listen_choose' => ListenChooseActivity(lesson: lesson, onDone: _onDone),
       'true_false' => TrueFalseActivity(lesson: lesson, onDone: _onDone),
+      'speak' => SpeakActivity(lesson: lesson, onDone: _onDone),
       _ => FlashcardActivity(lesson: lesson, onDone: _onDone),
     };
   }
@@ -80,7 +85,10 @@ class _LessonPlayerState extends State<LessonPlayer> {
     // ödül ekranının sesini keserdi.
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
-        if (didPop) _audio.stop();
+        if (didPop) {
+          _audio.stop();
+          _speech.cancel();
+        }
       },
       child: Scaffold(
         body: SafeArea(

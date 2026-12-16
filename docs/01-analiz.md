@@ -51,7 +51,7 @@ Uygulamada **yaş gösterilmez**, yalnızca seviye (1–5) görünür. Yaş aral
 ## 5. Fonksiyonel Olmayan Gereksinimler
 - **Platformlar:** Android (öncelik: Samsung tablet), iOS, Windows, macOS, Linux, Web.
 - **Çevrimdışı çalışma:** İnternet gerekmez (TTS cihaz motoru; Android'de Almanca ses paketi indirilmiş olmalı).
-- **Gizlilik (DSGVO/KVKK, çocuk verisi):** Hesap yok, reklam yok, analitik/izleme yok, veri cihazdan çıkmaz. Mikrofon yalnızca "Konuş" aktivitesinde ve izinle kullanılır; ses kaydı saklanmaz.
+- **Gizlilik (DSGVO/KVKK, çocuk verisi):** Hesap yok, reklam yok, analitik/izleme yok, veri cihazdan çıkmaz. Mikrofon yalnızca "Söyle" aktivitesinde ve izinle kullanılır; ses kaydı saklanmaz. **Not:** Konuşma tanıma işletim sisteminin servisiyle yapılır (Android'de Google, iOS/macOS'ta Apple). Cihazda çevrimdışı dil paketi yoksa bu servis sesi kendi sunucularında işleyebilir. Tamamen çevrimdışı kullanım için tablete Almanca çevrimdışı konuşma tanıma paketi indirilmelidir; ileride ebeveyn ayarına "Söyle aktivitesini kapat" seçeneği eklenecek (Faz 6).
 - **Erişilebilirlik:** Dokunma alanı ≥ 64 dp, yüksek kontrast, metne bağımlı olmayan ikonlar.
 - **Performans:** Düşük/orta segment tablette akıcı (60 fps), uygulama boyutu < 50 MB (ilk sürüm).
 - **Yatay/dikey:** Tablet yatay öncelikli, telefon dikey desteklenir.
