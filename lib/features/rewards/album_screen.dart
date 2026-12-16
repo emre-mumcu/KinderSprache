@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/emoji.dart';
+
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/theme/app_theme.dart';
@@ -65,7 +67,7 @@ class AlbumScreen extends StatelessWidget {
                           ),
                           child: Opacity(
                             opacity: earned.contains(t) ? 1 : 0.15,
-                            child: Text(t.icon, style: const TextStyle(fontSize: 56)),
+                            child: Emoji(t.icon, size: 72),
                           ),
                         ),
                       ),

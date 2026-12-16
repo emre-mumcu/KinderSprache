@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/emoji.dart';
+
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/theme/app_theme.dart';
@@ -142,10 +144,7 @@ class _LessonButton extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               for (var s = 0; s < 3; s++)
-                Opacity(
-                  opacity: s < stars ? 1 : 0.2,
-                  child: const Text('⭐', style: TextStyle(fontSize: 28)),
-                ),
+                Opacity(opacity: s < stars ? 1 : 0.2, child: const Emoji('⭐', size: 32)),
             ],
           ),
         ],

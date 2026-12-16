@@ -43,6 +43,7 @@ abstract final class AppSizes {
 ThemeData buildAppTheme() {
   final scheme = ColorScheme.fromSeed(seedColor: AppColors.primary, surface: AppColors.background);
   return ThemeData(
+    fontFamily: 'Andika', // okumayı yeni öğrenenler için tasarlanmış yazı tipi (SIL OFL)
     colorScheme: scheme,
     scaffoldBackgroundColor: AppColors.background,
     textTheme: const TextTheme(

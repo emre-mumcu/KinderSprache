@@ -68,6 +68,7 @@ class _ArticleSortActivityState extends State<ArticleSortActivity> {
       if (!_missed) _correct++;
       _results[_item.id] = !_missed;
       await _audio.speak(_item.target, lang: 'de');
+      await _audio.effect(Sfx.correct);
       await _audio.speak(randomPraise(), lang: 'de');
       await Future<void>.delayed(const Duration(milliseconds: 300));
       if (!mounted) return;
@@ -87,6 +88,7 @@ class _ArticleSortActivityState extends State<ArticleSortActivity> {
         _missed = true;
         _shake++;
       });
+      await _audio.effect(Sfx.wrong);
       await _audio.speak('Nochmal!', lang: 'de');
       _busy = false;
     }

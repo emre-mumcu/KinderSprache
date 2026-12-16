@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/emoji.dart';
+
 import '../../../content/models.dart';
 import '../../../core/app_scope.dart';
 import '../../../core/audio/audio_service.dart';
@@ -85,6 +87,7 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
       setState(() => _solved = true);
       if (!_missed) _correct++;
       _results[_target.id] = !_missed;
+      await _audio.effect(Sfx.correct);
       await _audio.speak(randomPraise(), lang: 'de');
       await Future<void>.delayed(const Duration(milliseconds: 400));
       if (!mounted) return;
@@ -103,6 +106,7 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
         _wrong.add(item.id);
         _shakes[item.id] = (_shakes[item.id] ?? 0) + 1;
       });
+      await _audio.effect(Sfx.wrong);
       await _audio.speak('Nochmal!', lang: 'de');
       if (mounted && !_solved) await _speakPrompt();
     }
@@ -123,7 +127,7 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('🦊', style: TextStyle(fontSize: 56)),
+            const Emoji('🦊', size: 64),
             const SizedBox(width: AppSizes.gap),
             BigButton(
               emoji: '🔊',

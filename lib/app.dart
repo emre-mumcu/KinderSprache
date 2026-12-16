@@ -19,7 +19,8 @@ class KinderSpracheApp extends StatefulWidget {
 
 class _KinderSpracheAppState extends State<KinderSpracheApp> {
   final _content = ContentRepository();
-  late final _audio = TtsAudioService(speechRate: widget.progress.settings.speechRate);
+  late final _audio = TtsAudioService(speechRate: widget.progress.settings.speechRate)
+    ..effectsEnabled = widget.progress.settings.sfxEnabled;
   final _speech = SttSpeechService();
 
   @override
@@ -31,6 +32,7 @@ class _KinderSpracheAppState extends State<KinderSpracheApp> {
   void _applySettings() {
     final rate = widget.progress.settings.speechRate;
     if (rate != _audio.speechRate) _audio.setRate(rate);
+    _audio.effectsEnabled = widget.progress.settings.sfxEnabled;
   }
 
   @override

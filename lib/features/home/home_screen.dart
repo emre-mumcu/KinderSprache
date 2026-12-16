@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/emoji.dart';
+
 import '../../content/content_repository.dart';
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
@@ -254,7 +256,7 @@ class _TopicIsland extends StatelessWidget {
         children: [
           Badge(
             isLabelVisible: done,
-            label: const Text('⭐', style: TextStyle(fontSize: 22)),
+            label: const Emoji('⭐', size: 30),
             backgroundColor: Colors.transparent,
             largeSize: 36,
             child: BigButton(

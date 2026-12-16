@@ -92,11 +92,13 @@ class _SpeakActivityState extends State<SpeakActivity> {
 
     if (score >= 0.6 || _attempts >= 3) {
       setState(() => _phase = _Phase.success);
+      await _audio.effect(Sfx.correct);
       await _audio.speak(score >= 0.6 ? randomPraise() : 'Gut gemacht!', lang: 'de');
       await Future<void>.delayed(const Duration(milliseconds: 500));
       _next();
     } else if (score >= 0.4) {
       setState(() => _phase = _Phase.close);
+      await _audio.effect(Sfx.wrong);
       await _audio.speak('Fast! Nochmal!', lang: 'de');
     } else {
       setState(() => _phase = _Phase.retry);

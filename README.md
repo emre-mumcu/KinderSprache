@@ -19,3 +19,7 @@ flutter pub get
 flutter run            # bağlı cihaz / emülatör
 flutter run -d windows # masaüstü
 ```
+
+## Lisanslar
+Emoji çizimleri [OpenMoji](https://openmoji.org) (CC BY-SA 4.0), yazı tipi Andika (SIL OFL 1.1).
+Ayrıntılar: [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md)

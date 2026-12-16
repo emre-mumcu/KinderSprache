@@ -9,12 +9,14 @@ class AppSettings {
   bool speakEnabled = true;
   bool turkishHints = true;
   bool unlockAll = false;
+  bool sfxEnabled = true;
 
   Map<String, dynamic> toJson() => {
     'speechRate': speechRate,
     'speakEnabled': speakEnabled,
     'turkishHints': turkishHints,
     'unlockAll': unlockAll,
+    'sfxEnabled': sfxEnabled,
   };
 
   static AppSettings fromJson(Map<String, dynamic>? j) {
@@ -24,6 +26,7 @@ class AppSettings {
     s.speakEnabled = j['speakEnabled'] as bool? ?? s.speakEnabled;
     s.turkishHints = j['turkishHints'] as bool? ?? s.turkishHints;
     s.unlockAll = j['unlockAll'] as bool? ?? s.unlockAll;
+    s.sfxEnabled = j['sfxEnabled'] as bool? ?? s.sfxEnabled;
     return s;
   }
 }

@@ -12,7 +12,7 @@ Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) i
 | **5** ✅ | Hafıza ve Sahne (diyalog) aktiviteleri; Seviye 1 içeriğinin tamamlanması (15 tema) | – | Seviye 1 tamam |
 | **6** ✅ | Ebeveyn alanı, ayarlar (Söyle aktivitesini aç/kapat dahil), Leitner tekrar ("Günün tekrarı"), çıkartma albümü | – | Tekrar ve ebeveyn kontrolü |
 | **7** ✅ | Seviye 2 içeriği (12 tema: Günüm, Günler ve saat, Dersler, Okulumuz, Alışveriş, Şehirde, Doktorda, Hobiler, Kutlamalar, Arkadaşlık, Mevsimler, Soru sormak); Artikel, Cümle kur, Farklı olan aktiviteleri | – | Seviye 2 tamam |
-| **8** | Açık lisanslı görsel seti, font, ses efektleri, (isteğe bağlı) kayıtlı ses; Android release APK ve tablete kurulum | `flutter_svg`, `audioplayers` | Kurulabilir sürüm |
+| **8** ✅ | Açık lisanslı görsel seti, font, ses efektleri, (isteğe bağlı) kayıtlı ses; Android release APK ve tablete kurulum | `flutter_svg`, `audioplayers` | Kurulabilir sürüm |
 | **9+** | Seviye 2 ek tema: "Verben im Präsens" (ich/du/er çekimi); Seviye 3–5, yeni dil çiftleri, çoklu profil | – | – |
 
 ## Token/limit dostu çalışma kuralları
@@ -23,4 +23,9 @@ Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) i
 
 ## Kurulum notu (Samsung tablet)
 1. Tablette *Ayarlar → Genel yönetim → Dil ve giriş → Metin okuma (TTS)*: Google Metin Okuma motorunu seç, Almanca ve Türkçe ses verilerini indir.
-2. Faz 8'de üretilen `app-release.apk` dosyası USB ile veya `flutter install` ile yüklenir.
+2. APK üretimi: `flutter build apk --release` → `build/app/outputs/flutter-apk/app-release.apk`.
+   Sadece tablet için daha küçük dosya: `flutter build apk --release --split-per-abi` (arm64-v8a dosyasını kullanın).
+3. Yükleme: tablet USB ile bağlıyken `flutter install`, ya da APK dosyasını tablete kopyalayıp açın
+   (ilk seferde "Bilinmeyen kaynaklardan yükleme" izni istenir).
+4. Not: Sürüm şimdilik geliştirici (debug) anahtarıyla imzalı; kişisel kullanım için yeterli, Play Store için ayrı imza gerekir.
+5. Windows notu: `android/gradle.properties` içinde `kotlin.incremental=false` (proje ile pub önbelleği farklı sürücülerdeyken gerekli).

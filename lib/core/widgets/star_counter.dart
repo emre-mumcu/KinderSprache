@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'emoji.dart';
+
 import '../theme/app_theme.dart';
 
 class StarCounter extends StatelessWidget {
@@ -16,7 +18,14 @@ class StarCounter extends StatelessWidget {
         borderRadius: BorderRadius.circular(40),
         border: Border.all(color: AppColors.star, width: 3),
       ),
-      child: Text('⭐ $stars', style: Theme.of(context).textTheme.titleLarge),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Emoji('⭐', size: 28),
+          const SizedBox(width: 6),
+          Text('$stars', style: Theme.of(context).textTheme.titleLarge),
+        ],
+      ),
     );
   }
 }

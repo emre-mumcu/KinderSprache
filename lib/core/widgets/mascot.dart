@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'emoji.dart';
+
 import '../theme/app_theme.dart';
 
 /// Maskot "Fini" (tilki) ve konuşma balonu. Hafifçe zıplar.
@@ -34,7 +36,7 @@ class _MascotState extends State<Mascot> with SingleTickerProviderStateMixin {
           animation: _c,
           builder: (_, child) =>
               Transform.translate(offset: Offset(0, -6 * Curves.easeInOut.transform(_c.value)), child: child),
-          child: Text('🦊', style: TextStyle(fontSize: widget.size)),
+          child: Emoji('🦊', size: widget.size),
         ),
         if (widget.message != null) ...[
           const SizedBox(width: 8),

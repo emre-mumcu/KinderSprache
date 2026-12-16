@@ -82,6 +82,7 @@ class _OddOneOutActivityState extends State<OddOneOutActivity> {
       setState(() => _solved = true);
       if (!_missed) _correct++;
       await _audio.speak(item.target, lang: 'de');
+      await _audio.effect(Sfx.correct);
       await _audio.speak(randomPraise(), lang: 'de');
       if (!mounted) return;
       if (_round + 1 >= _odds.length) {
@@ -99,6 +100,7 @@ class _OddOneOutActivityState extends State<OddOneOutActivity> {
         _wrong.add(item.id);
         _shakes[item.id] = (_shakes[item.id] ?? 0) + 1;
       });
+      await _audio.effect(Sfx.wrong);
       await _audio.speak(item.target, lang: 'de');
     }
   }

@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/emoji.dart';
+
 import '../../../content/models.dart';
 import '../../../core/app_scope.dart';
 import '../../../core/audio/audio_service.dart';
@@ -96,6 +98,7 @@ class _SceneActivityState extends State<SceneActivity> {
       if (!_missed) _correct++;
       _results[_scene.correct.id] = !_missed;
       await _audio.speak(item.target, lang: 'de');
+      await _audio.effect(Sfx.correct);
       await _audio.speak(randomPraise(), lang: 'de');
       await Future<void>.delayed(const Duration(milliseconds: 400));
       if (!mounted) return;
@@ -115,6 +118,7 @@ class _SceneActivityState extends State<SceneActivity> {
         _wrong.add(item.id);
         _shakes[item.id] = (_shakes[item.id] ?? 0) + 1;
       });
+      await _audio.effect(Sfx.wrong);
       await _audio.speak('Nochmal!', lang: 'de');
       if (mounted && !_solved) _playScene();
     }
@@ -136,7 +140,7 @@ class _SceneActivityState extends State<SceneActivity> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(_scene.speaker, style: const TextStyle(fontSize: 72)),
+            Emoji(_scene.speaker, size: 84),
             const SizedBox(width: 12),
             Flexible(
               child: GestureDetector(
@@ -152,7 +156,7 @@ class _SceneActivityState extends State<SceneActivity> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       if (_scene.picture != null) ...[
-                        Text(_scene.picture!, style: const TextStyle(fontSize: 48)),
+                        Emoji(_scene.picture!, size: 56),
                         const SizedBox(width: 12),
                       ],
                       Flexible(child: Text(_scene.target, style: text.titleLarge)),

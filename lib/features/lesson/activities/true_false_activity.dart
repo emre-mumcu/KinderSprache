@@ -78,12 +78,14 @@ class _TrueFalseActivityState extends State<TrueFalseActivity> {
     if (saysTrue == _isTrue) {
       _correct++;
       setState(() => _revealed = true);
+      await _audio.effect(Sfx.correct);
       await _audio.speak(randomPraise(), lang: 'de');
     } else {
       setState(() {
         _shake++;
         _revealed = true;
       });
+      await _audio.effect(Sfx.wrong);
       await _audio.speak(_picture.target, lang: 'de');
       await Future<void>.delayed(const Duration(milliseconds: 600));
     }

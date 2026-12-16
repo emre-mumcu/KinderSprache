@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/emoji.dart';
+
 import '../../../content/models.dart';
 import '../../../core/app_scope.dart';
 import '../../../core/audio/audio_service.dart';
@@ -49,11 +51,13 @@ class _MemoryActivityState extends State<MemoryActivity> {
     setState(() => _open.add(i));
     final item = _cards[i];
     if (_open.length < 2) {
+      await _audio.effect(Sfx.flip);
       _audio.speak(item.target, lang: 'de');
       return;
     }
     _busy = true;
     final first = _cards[_open.first];
+    await _audio.effect(Sfx.flip);
     await _audio.speak(item.target, lang: 'de');
     if (!mounted) return;
     if (first.id == item.id) {
@@ -62,10 +66,12 @@ class _MemoryActivityState extends State<MemoryActivity> {
         _open.clear();
       });
       if (_matched.length == _cards.length ~/ 2) {
+        await _audio.effect(Sfx.success);
         await _audio.speak('Super! Alle gefunden!', lang: 'de');
         if (mounted) widget.onDone(const ActivityResult(0, 0));
         return;
       }
+      await _audio.effect(Sfx.correct);
       await _audio.speak(randomPraise(), lang: 'de');
     } else {
       await Future<void>.delayed(const Duration(milliseconds: 700));
@@ -130,7 +136,7 @@ class _FlipCard extends StatelessWidget {
         boxShadow: const [BoxShadow(color: Color(0x22000000), offset: Offset(0, 6), blurRadius: 10)],
       ),
       alignment: Alignment.center,
-      child: FittedBox(child: Text(faceUp ? item.emoji : '❓')),
+      child: FittedBox(child: Emoji(faceUp ? item.emoji : '❓', size: 200)),
     );
     return GestureDetector(
       onTap: onTap,

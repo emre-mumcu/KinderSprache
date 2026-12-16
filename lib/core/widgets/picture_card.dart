@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'emoji.dart';
+
 import '../theme/app_theme.dart';
 
 /// Resimli kart: büyük emoji/görsel, isteğe bağlı altta küçük yazı.
@@ -43,7 +45,7 @@ class PictureCard extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Expanded(child: FittedBox(child: Text(emoji))),
+            Expanded(child: FittedBox(child: Emoji(emoji, size: 200))),
             if (caption != null)
               Padding(
                 padding: const EdgeInsets.only(top: 6),

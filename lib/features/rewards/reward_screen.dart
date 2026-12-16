@@ -1,6 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/emoji.dart';
+
 import '../../core/app_scope.dart';
+import '../../core/audio/audio_service.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/big_button.dart';
 import '../../core/widgets/mascot.dart';
@@ -37,6 +40,7 @@ class _RewardScreenState extends State<RewardScreen> with SingleTickerProviderSt
 
   Future<void> _celebrate() async {
     final audio = AppScope.of(context).audio;
+    await audio.effect(Sfx.success);
     await audio.speak('Super gemacht!', lang: 'de');
     if (mounted) {
       await audio.speak('${widget.stars} yıldız kazandın!', lang: 'tr');
@@ -60,7 +64,7 @@ class _RewardScreenState extends State<RewardScreen> with SingleTickerProviderSt
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Text('🎉', style: TextStyle(fontSize: 80)),
+              const Emoji('🎉', size: 96),
               const SizedBox(height: 8),
               Row(
                 mainAxisSize: MainAxisSize.min,
@@ -75,7 +79,7 @@ class _RewardScreenState extends State<RewardScreen> with SingleTickerProviderSt
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: Opacity(
                           opacity: i < widget.stars ? 1 : 0.18,
-                          child: Text('⭐', style: TextStyle(fontSize: i == 1 ? 110 : 84)),
+                          child: Emoji('⭐', size: i == 1 ? 120 : 92),
                         ),
                       ),
                     ),
@@ -137,7 +141,7 @@ class _NewSticker extends StatelessWidget {
           border: Border.all(color: Colors.white, width: 6),
           boxShadow: const [BoxShadow(color: Color(0x33000000), blurRadius: 12, offset: Offset(0, 6))],
         ),
-        child: Text(emoji, style: const TextStyle(fontSize: 56)),
+        child: Emoji(emoji, size: 64),
       ),
     );
   }

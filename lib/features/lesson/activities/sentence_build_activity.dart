@@ -2,6 +2,8 @@ import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 
+import '../../../core/widgets/emoji.dart';
+
 import '../../../content/models.dart';
 import '../../../core/app_scope.dart';
 import '../../../core/audio/audio_service.dart';
@@ -101,6 +103,7 @@ class _SentenceBuildActivityState extends State<SentenceBuildActivity> {
       if (!_missed) _correct++;
       _results[_item.id] = !_missed;
       await _speakSentence();
+      await _audio.effect(Sfx.correct);
       await _audio.speak(randomPraise(), lang: 'de');
       if (!mounted) return;
       if (_round + 1 >= _queue.length) {
@@ -117,6 +120,7 @@ class _SentenceBuildActivityState extends State<SentenceBuildActivity> {
         _missed = true;
         _shakes[wordIndex] = (_shakes[wordIndex] ?? 0) + 1;
       });
+      _audio.effect(Sfx.wrong, wait: false);
     }
   }
 
@@ -148,7 +152,7 @@ class _SentenceBuildActivityState extends State<SentenceBuildActivity> {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Text(_item.emoji, style: const TextStyle(fontSize: 88)),
+            Emoji(_item.emoji, size: 100),
             const SizedBox(width: 24),
             BigButton(emoji: '🔊', color: AppColors.star, semanticLabel: 'Dinle', onTap: _speakSentence),
           ],

@@ -1,12 +1,19 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import 'sfx.dart';
+
+export 'sfx.dart' show Sfx;
+
 /// Ses çıkışı soyutlaması. İleride kayıtlı ses dosyaları için ikinci bir
 /// implementasyon eklenebilir; ekranlar yalnızca bu arayüzü bilir.
 abstract class AudioService {
   /// [lang]: "de", "tr" gibi dil kodu.
   Future<void> speak(String text, {required String lang});
   Future<void> stop();
+
+  /// Kısa ses efekti (doğru, yanlış…).
+  Future<void> effect(Sfx s, {bool wait = true});
 }
 
 /// Cihazın metin okuma (TTS) motorunu kullanır; çevrimdışı çalışır.
@@ -17,6 +24,9 @@ class TtsAudioService implements AudioService {
   double speechRate;
 
   final FlutterTts _tts = FlutterTts();
+  final SfxPlayer _sfx = SfxPlayer();
+
+  set effectsEnabled(bool v) => _sfx.enabled = v;
   String? _currentLang;
   bool _ready = false;
   bool _unsupported = false;
@@ -60,6 +70,9 @@ class TtsAudioService implements AudioService {
       debugPrint('TTS hatası: $e');
     }
   }
+
+  @override
+  Future<void> effect(Sfx s, {bool wait = true}) => _sfx.play(s, wait: wait);
 
   @override
   Future<void> stop() async {

@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/widgets/emoji.dart';
+
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/theme/app_theme.dart';
@@ -43,7 +45,7 @@ class ParentScreen extends StatelessWidget {
               const SizedBox(height: 16),
               for (final t in level.topics)
                 ListTile(
-                  leading: Text(t.icon, style: const TextStyle(fontSize: 28)),
+                  leading: Emoji(t.icon, size: 36),
                   title: Text('${t.titleSource} · ${t.titleTarget}'),
                   trailing: Text(
                     t.lessons
@@ -81,6 +83,12 @@ class ParentScreen extends StatelessWidget {
                 onChanged: (v) => progress.updateSettings((x) => x.speakEnabled = v),
               ),
               SwitchListTile(
+                title: const Text('Ses efektleri'),
+                subtitle: const Text('Doğru/yanlış cevaplarda kısa sesler.'),
+                value: s.sfxEnabled,
+                onChanged: (v) => progress.updateSettings((x) => x.sfxEnabled = v),
+              ),
+              SwitchListTile(
                 title: const Text('Türkçe ipucu butonu (🇹🇷)'),
                 subtitle: const Text('Kartlarda Türkçe anlamı dinleme butonu.'),
                 value: s.turkishHints,
@@ -100,6 +108,19 @@ class ParentScreen extends StatelessWidget {
                 '(TTS) bölümünden "Google Metin Okuma" motorunu seçin ve Almanca + Türkçe ses verilerini indirin.\n\n'
                 'Önerilen kullanım: günde 10–15 dakika, mümkünse birlikte. Yeni kelimeleri gün içinde '
                 'Almanca kullanmaya teşvik edin.',
+              ),
+              const SizedBox(height: 16),
+              Text('Lisanslar', style: text.titleLarge),
+              const SizedBox(height: 8),
+              const Text(
+                'Emoji çizimleri: OpenMoji – the open-source emoji and icon project (openmoji.org), '
+                'lisans CC BY-SA 4.0.\n'
+                'Yazı tipi: Andika, SIL International, SIL Open Font License 1.1.',
+              ),
+              const SizedBox(height: 8),
+              TextButton(
+                onPressed: () => showLicensePage(context: context, applicationName: 'KinderSprache'),
+                child: const Text('Tüm açık kaynak lisansları'),
               ),
               const SizedBox(height: 24),
               OutlinedButton.icon(

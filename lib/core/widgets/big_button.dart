@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import 'emoji.dart';
+
 import '../theme/app_theme.dart';
 
 /// Büyük, yuvarlak, ikon (emoji) tabanlı buton. Basınca hafifçe küçülür.
@@ -55,7 +57,7 @@ class _BigButtonState extends State<BigButton> {
                 ),
               ],
             ),
-            child: Text(widget.emoji, style: TextStyle(fontSize: size * 0.45)),
+            child: Emoji(widget.emoji, size: size * 0.55),
           ),
         ),
       ),
