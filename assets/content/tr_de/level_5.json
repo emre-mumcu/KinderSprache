@@ -1,0 +1,204 @@
+{
+  "level": 5,
+  "source": "tr",
+  "target": "de",
+  "activities": ["story", "flashcard", "listen_choose", "gap_fill", "sentence_build", "scene", "speak"],
+  "topics": [
+    {
+      "id": "presentation", "icon": "🎤", "title": { "tr": "Sunum yapmak", "de": "Ein Referat halten" },
+      "lessons": [
+        {
+          "id": "presentation_1",
+          "story": [
+            { "emoji": "🎤", "de": "Heute hält Ayla ein Referat über Bienen.", "tr": "Bugün Ayla arılar hakkında bir sunum yapıyor." },
+            { "emoji": "1️⃣", "de": "Zuerst erklärt sie, wie Bienen leben.", "tr": "Önce arıların nasıl yaşadığını açıklıyor." },
+            { "emoji": "2️⃣", "de": "Danach zeigt sie ein Bild von einem Bienenstock.", "tr": "Sonra bir arı kovanının resmini gösteriyor." },
+            { "emoji": "🏁", "de": "Zum Schluss fasst sie alles zusammen.", "tr": "Son olarak her şeyi özetliyor." },
+            { "emoji": "👏", "de": "Die Klasse klatscht und stellt viele Fragen.", "tr": "Sınıf alkışlıyor ve bir sürü soru soruyor." }
+          ],
+          "items": [
+            { "id": "ref_thema", "emoji": "🐝", "de": "Mein Thema heute ist: Bienen.", "tr": "Bugünkü konum: Arılar.", "gap": "ist", "options": ["sind", "bin"] },
+            { "id": "ref_zuerst", "emoji": "1️⃣", "de": "Zuerst erkläre ich, wie Bienen leben.", "tr": "Önce arıların nasıl yaşadığını açıklayacağım.", "gap": "erkläre", "options": ["erklärst", "erklären"] },
+            { "id": "ref_danach", "emoji": "2️⃣", "de": "Danach zeige ich euch ein Bild.", "tr": "Sonra size bir resim göstereceğim.", "gap": "zeige", "options": ["zeigt", "zeigen"] },
+            { "id": "ref_schluss", "emoji": "🏁", "de": "Zum Schluss fasse ich alles zusammen.", "tr": "Son olarak her şeyi özetleyeceğim.", "gap": "fasse", "options": ["fasst", "fassen"] },
+            { "id": "ref_fragen", "emoji": "❓", "de": "Habt ihr noch Fragen?", "tr": "Başka sorunuz var mı?", "gap": "Habt", "options": ["Hast", "Hat"] },
+            { "id": "ref_danke", "emoji": "🙏", "de": "Vielen Dank für eure Aufmerksamkeit.", "tr": "Dinlediğiniz için çok teşekkürler.", "gap": "eure", "options": ["euer", "euch"] }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🎤", "de": "Bitte fang an. Worüber sprichst du?", "tr": "Lütfen başla. Ne hakkında konuşacaksın?", "answers": ["ref_thema", "ref_danke", "ref_schluss"], "correct": "ref_thema" },
+            { "speaker": "🧑‍🏫", "picture": "🏁", "de": "Du bist fertig. Was sagst du am Ende?", "tr": "Bitirdin. Sonunda ne söylersin?", "answers": ["ref_danke", "ref_zuerst", "ref_thema"], "correct": "ref_danke" }
+          ]
+        },
+        {
+          "id": "presentation_2",
+          "story": [
+            { "emoji": "🗣️", "de": "Nach dem Referat geben die Mitschüler Feedback.", "tr": "Sunumdan sonra sınıf arkadaşları geri bildirim veriyor." },
+            { "emoji": "😀", "de": "Jonas sagt: „Du hast sehr deutlich gesprochen.“", "tr": "Jonas diyor ki: 'Çok anlaşılır konuştun.'" },
+            { "emoji": "⏱️", "de": "Sara meint: „Das Referat war etwas zu lang.“", "tr": "Sara'ya göre: 'Sunum biraz fazla uzundu.'" },
+            { "emoji": "💡", "de": "Die Lehrerin gibt einen Tipp: langsamer sprechen.", "tr": "Öğretmen bir ipucu veriyor: daha yavaş konuşmak." },
+            { "emoji": "📈", "de": "Ayla denkt: „Beim nächsten Mal mache ich es noch besser.“", "tr": "Ayla düşünüyor: 'Bir dahaki sefere daha da iyi yapacağım.'" }
+          ],
+          "items": [
+            { "id": "fb_deutlich", "emoji": "🗣️", "de": "Du hast sehr deutlich gesprochen.", "tr": "Çok anlaşılır konuştun.", "gap": "hast", "options": ["hat", "habt"] },
+            { "id": "fb_interessant", "emoji": "🖼️", "de": "Die Bilder waren interessant.", "tr": "Resimler ilginçti.", "gap": "waren", "options": ["war", "wart"] },
+            { "id": "fb_zu_lang", "emoji": "⏱️", "de": "Das Referat war etwas zu lang.", "tr": "Sunum biraz fazla uzundu.", "gap": "war", "options": ["waren", "wart"] },
+            { "id": "fb_tipp", "emoji": "💡", "de": "Mein Tipp: Sprich etwas langsamer.", "tr": "Tavsiyem: Biraz daha yavaş konuş.", "gap": "Sprich", "options": ["Sprichst", "Spricht"] },
+            { "id": "fb_gefallen", "emoji": "😀", "de": "Mir hat dein Referat gut gefallen.", "tr": "Sunumunu çok beğendim.", "gap": "gefallen", "options": ["gefällt", "gefiel"] },
+            { "id": "fb_naechstes_mal", "emoji": "📈", "de": "Beim nächsten Mal achte ich auf die Zeit.", "tr": "Bir dahaki sefere zamana dikkat edeceğim.", "gap": "achte", "options": ["achtest", "achten"] }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "⏱️", "de": "Wie lange hat das Referat gedauert? Was meinst du?", "tr": "Sunum ne kadar sürdü? Ne düşünüyorsun?", "answers": ["fb_zu_lang", "fb_deutlich", "fb_tipp"], "correct": "fb_zu_lang" },
+            { "speaker": "👧", "picture": "🎤", "de": "Wie fandest du mein Referat?", "tr": "Sunumumu nasıl buldun?", "answers": ["fb_gefallen", "fb_naechstes_mal", "fb_interessant"], "correct": "fb_gefallen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "formal", "icon": "✉️", "title": { "tr": "Resmî dil", "de": "Du oder Sie?" },
+      "lessons": [
+        {
+          "id": "formal_1",
+          "story": [
+            { "emoji": "👫", "de": "Zu Freunden und zur Familie sagen wir „du“.", "tr": "Arkadaşlara ve aileye 'du' (sen) deriz." },
+            { "emoji": "👔", "de": "Zu Erwachsenen, die wir nicht gut kennen, sagen wir „Sie“.", "tr": "İyi tanımadığımız yetişkinlere 'Sie' (siz) deriz." },
+            { "emoji": "🧑‍🏫", "de": "Viele Lehrer siezen wir auch.", "tr": "Birçok öğretmene de 'Sie' deriz." },
+            { "emoji": "🙇", "de": "Auf der Straße fragt Mert: „Entschuldigen Sie, wo ist der Bahnhof?“", "tr": "Sokakta Mert soruyor: 'Affedersiniz, istasyon nerede?'" },
+            { "emoji": "🙏", "de": "Die Frau hilft ihm und Mert bedankt sich höflich.", "tr": "Kadın ona yardım ediyor ve Mert kibarca teşekkür ediyor." }
+          ],
+          "items": [
+            { "id": "kannst_du_helfen", "emoji": "👫", "de": "Kannst du mir helfen?", "tr": "Bana yardım edebilir misin?", "gap": "Kannst", "options": ["Können", "Könnt"] },
+            { "id": "koennen_sie_helfen", "emoji": "👔", "de": "Können Sie mir bitte helfen?", "tr": "Bana yardım edebilir misiniz lütfen?", "gap": "Können", "options": ["Kannst", "Kann"] },
+            { "id": "wie_geht_es_ihnen", "emoji": "🤝", "de": "Wie geht es Ihnen?", "tr": "Nasılsınız?", "gap": "geht", "options": ["gehen", "gehst"] },
+            { "id": "entschuldigen_sie", "emoji": "🙇", "de": "Entschuldigen Sie, wo ist der Bahnhof?", "tr": "Affedersiniz, istasyon nerede?", "gap": "Entschuldigen", "options": ["Entschuldige", "Entschuldigt"] },
+            { "id": "haben_sie_zeit", "emoji": "⏳", "de": "Haben Sie kurz Zeit?", "tr": "Kısa bir vaktiniz var mı?", "gap": "Haben", "options": ["Hast", "Habt"] },
+            { "id": "danke_ihnen", "emoji": "🙏", "de": "Vielen Dank, das ist sehr nett von Ihnen.", "tr": "Çok teşekkürler, çok naziksiniz.", "gap": "Ihnen", "options": ["Sie", "Ihr"] }
+          ],
+          "scenes": [
+            { "speaker": "👵", "picture": "🚉", "de": "Ja, bitte?", "tr": "Evet, buyurun?", "answers": ["entschuldigen_sie", "kannst_du_helfen", "danke_ihnen"], "correct": "entschuldigen_sie" },
+            { "speaker": "👩‍💼", "picture": "🏫", "de": "Guten Tag! Was kann ich für Sie tun?", "tr": "İyi günler! Sizin için ne yapabilirim?", "answers": ["koennen_sie_helfen", "kannst_du_helfen", "wie_geht_es_ihnen"], "correct": "koennen_sie_helfen" }
+          ]
+        },
+        {
+          "id": "formal_2",
+          "story": [
+            { "emoji": "🤒", "de": "Elif ist krank und kann nicht zur Schule gehen.", "tr": "Elif hasta ve okula gidemiyor." },
+            { "emoji": "📧", "de": "Sie schreibt eine E-Mail an ihre Lehrerin.", "tr": "Öğretmenine bir e-posta yazıyor." },
+            { "emoji": "✍️", "de": "Sie beginnt mit „Sehr geehrte Frau Weber“.", "tr": "'Sayın Weber Hanım' diye başlıyor." },
+            { "emoji": "📝", "de": "Sie fragt höflich nach den Hausaufgaben.", "tr": "Ödevleri kibarca soruyor." },
+            { "emoji": "👋", "de": "Am Ende schreibt sie „Mit freundlichen Grüßen“.", "tr": "Sonunda 'Saygılarımla' yazıyor." }
+          ],
+          "items": [
+            { "id": "sehr_geehrte", "emoji": "✍️", "de": "Sehr geehrte Frau Weber,", "tr": "Sayın Weber Hanım,", "gap": "geehrte", "options": ["geehrter", "geehrten"] },
+            { "id": "leider_krank", "emoji": "🤒", "de": "Leider bin ich heute krank.", "tr": "Maalesef bugün hastayım.", "gap": "bin", "options": ["ist", "bist"] },
+            { "id": "koennten_sie", "emoji": "📝", "de": "Könnten Sie mir bitte die Hausaufgaben schicken?", "tr": "Bana lütfen ödevleri gönderebilir misiniz?", "gap": "Könnten", "options": ["Kannst", "Könnt"] },
+            { "id": "dank_im_voraus", "emoji": "🙏", "de": "Vielen Dank im Voraus.", "tr": "Şimdiden çok teşekkürler.", "gap": "Voraus", "options": ["Ende", "Anfang"] },
+            { "id": "mfg", "emoji": "👋", "de": "Mit freundlichen Grüßen", "tr": "Saygılarımla", "gap": "freundlichen", "options": ["freundliche", "freundlicher"] },
+            { "id": "die_email", "emoji": "📧", "de": "die E-Mail", "article": "die", "tr": "e-posta" }
+          ],
+          "scenes": [
+            { "speaker": "👩", "picture": "📧", "de": "Wie beginnst du die E-Mail an deine Lehrerin?", "tr": "Öğretmenine e-postaya nasıl başlarsın?", "answers": ["sehr_geehrte", "mfg", "dank_im_voraus"], "correct": "sehr_geehrte" },
+            { "speaker": "👩", "picture": "✍️", "de": "Und wie endet die E-Mail?", "tr": "Peki e-posta nasıl biter?", "answers": ["mfg", "sehr_geehrte", "leider_krank"], "correct": "mfg" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "debate", "icon": "⚖️", "title": { "tr": "Tartışma", "de": "Argumentieren" },
+      "lessons": [
+        {
+          "id": "debate_1",
+          "story": [
+            { "emoji": "📱", "de": "Die Klasse diskutiert: Sollen Handys in der Schule verboten sein?", "tr": "Sınıf tartışıyor: Okulda cep telefonu yasak olmalı mı?" },
+            { "emoji": "👍", "de": "Einerseits sind Handys praktisch, zum Beispiel im Notfall.", "tr": "Bir yandan telefonlar pratik, örneğin acil durumlarda." },
+            { "emoji": "👎", "de": "Andererseits lenken sie im Unterricht ab.", "tr": "Öte yandan derste dikkat dağıtıyorlar." },
+            { "emoji": "🤝", "de": "Am Ende finden alle einen Kompromiss.", "tr": "Sonunda herkes bir uzlaşma buluyor." },
+            { "emoji": "🎒", "de": "Handys bleiben im Unterricht in der Tasche.", "tr": "Telefonlar derste çantada kalıyor." }
+          ],
+          "items": [
+            { "id": "meinung_dass", "emoji": "💭", "de": "Ich bin der Meinung, dass Handys stören.", "tr": "Bence telefonlar rahatsız ediyor.", "gap": "dass", "options": ["denn", "ob"] },
+            { "id": "einerseits", "emoji": "👍", "de": "Einerseits sind Handys praktisch.", "tr": "Bir yandan telefonlar pratik.", "gap": "Einerseits", "options": ["Obwohl", "Dass"] },
+            { "id": "andererseits", "emoji": "👎", "de": "Andererseits lenken sie ab.", "tr": "Öte yandan dikkat dağıtıyorlar.", "gap": "Andererseits", "options": ["Weil", "Ob"] },
+            { "id": "ein_argument", "emoji": "☝️", "de": "Ein wichtiges Argument ist die Sicherheit.", "tr": "Önemli bir argüman güvenlik.", "gap": "wichtiges", "options": ["wichtige", "wichtiger"] },
+            { "id": "kompromiss", "emoji": "🤝", "de": "Wir finden einen Kompromiss.", "tr": "Bir uzlaşma buluyoruz.", "gap": "einen", "options": ["eine", "ein"] },
+            { "id": "zusammenfassend", "emoji": "📝", "de": "Zusammenfassend kann man sagen: Regeln helfen.", "tr": "Özetle şunu söyleyebiliriz: Kurallar yardımcı olur.", "gap": "Zusammenfassend", "options": ["Obwohl", "Weil"] }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "⚖️", "de": "Ihr habt unterschiedliche Meinungen. Was macht ihr jetzt?", "tr": "Farklı fikirleriniz var. Şimdi ne yapıyorsunuz?", "answers": ["kompromiss", "einerseits", "ein_argument"], "correct": "kompromiss" },
+            { "speaker": "👦", "picture": "📱", "de": "Handys sind praktisch! Gibt es auch einen Nachteil?", "tr": "Telefonlar pratik! Bir dezavantajı da var mı?", "answers": ["andererseits", "einerseits", "zusammenfassend"], "correct": "andererseits" }
+          ]
+        },
+        {
+          "id": "debate_2",
+          "story": [
+            { "emoji": "📚", "de": "Heute geht es um die Frage: Brauchen wir Hausaufgaben?", "tr": "Bugünkü soru: Ödeve ihtiyacımız var mı?" },
+            { "emoji": "✅", "de": "Ein Vorteil ist, dass man den Stoff übt.", "tr": "Bir avantajı, konuyu tekrar etmek." },
+            { "emoji": "❌", "de": "Ein Nachteil ist, dass sie viel Freizeit kosten.", "tr": "Bir dezavantajı, çok fazla boş zaman alması." },
+            { "emoji": "✋", "de": "Lukas widerspricht, aber Nora stimmt ihm teilweise zu.", "tr": "Lukas itiraz ediyor, ama Nora ona kısmen katılıyor." },
+            { "emoji": "💡", "de": "Nora schlägt vor, dass es am Wochenende keine Hausaufgaben gibt.", "tr": "Nora hafta sonu ödev olmamasını öneriyor." }
+          ],
+          "items": [
+            { "id": "vorteil", "emoji": "✅", "de": "Ein Vorteil ist, dass man übt.", "tr": "Bir avantajı, pratik yapılması.", "gap": "ist", "options": ["sind", "bist"] },
+            { "id": "nachteil", "emoji": "❌", "de": "Ein Nachteil ist, dass es viel Zeit kostet.", "tr": "Bir dezavantajı, çok zaman alması.", "gap": "kostet", "options": ["kosten", "koste"] },
+            { "id": "persoenlich", "emoji": "🙋", "de": "Ich persönlich finde Hausaufgaben wichtig.", "tr": "Ben şahsen ödevleri önemli buluyorum.", "gap": "finde", "options": ["findet", "finden"] },
+            { "id": "vorschlag", "emoji": "💡", "de": "Ich schlage vor, dass wir abstimmen.", "tr": "Oylama yapmamızı öneriyorum.", "gap": "vor", "options": ["auf", "an"] },
+            { "id": "zustimmen", "emoji": "🤝", "de": "Da stimme ich dir zu.", "tr": "Bu konuda sana katılıyorum.", "gap": "zu", "options": ["vor", "aus"] },
+            { "id": "widersprechen", "emoji": "✋", "de": "Da muss ich dir widersprechen.", "tr": "Bu konuda sana itiraz etmem gerek.", "gap": "widersprechen", "options": ["widerspreche", "widersprichst"] }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "📚", "de": "Hausaufgaben sind total unnötig!", "tr": "Ödevler tamamen gereksiz!", "answers": ["widersprechen", "zustimmen", "vorschlag"], "correct": "widersprechen" },
+            { "speaker": "👧", "picture": "⚽", "de": "Ich finde, wir brauchen mehr Pausen.", "tr": "Bence daha fazla teneffüse ihtiyacımız var.", "answers": ["zustimmen", "nachteil", "persoenlich"], "correct": "zustimmen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "career", "icon": "💼", "title": { "tr": "Meslek ve staj", "de": "Beruf und Praktikum" },
+      "lessons": [
+        {
+          "id": "career_1",
+          "story": [
+            { "emoji": "🏢", "de": "In der neunten Klasse machen alle ein Praktikum.", "tr": "Dokuzuncu sınıfta herkes staj yapıyor." },
+            { "emoji": "🩺", "de": "Deniz interessiert sich für Medizin.", "tr": "Deniz tıpla ilgileniyor." },
+            { "emoji": "📧", "de": "Sie schreibt eine Bewerbung an eine Arztpraxis.", "tr": "Bir doktor muayenehanesine başvuru yazıyor." },
+            { "emoji": "⭐", "de": "Sie schreibt: „Ich bin zuverlässig und pünktlich.“", "tr": "Şöyle yazıyor: 'Güvenilir ve dakik biriyim.'" },
+            { "emoji": "🎉", "de": "Eine Woche später bekommt sie eine Zusage!", "tr": "Bir hafta sonra olumlu cevap alıyor!" }
+          ],
+          "items": [
+            { "id": "das_praktikum", "emoji": "🏢", "de": "das Praktikum", "article": "das", "tr": "staj" },
+            { "id": "die_bewerbung", "emoji": "📧", "de": "die Bewerbung", "article": "die", "tr": "başvuru" },
+            { "id": "der_beruf", "emoji": "💼", "de": "der Beruf", "article": "der", "tr": "meslek" },
+            { "id": "interessiere", "emoji": "🩺", "de": "Ich interessiere mich für Medizin.", "tr": "Tıpla ilgileniyorum.", "gap": "mich", "options": ["mir", "sich"] },
+            { "id": "beruf_werden", "emoji": "👩‍⚕️", "de": "Ich möchte Ärztin werden.", "tr": "Doktor olmak istiyorum.", "gap": "werden", "options": ["wird", "geworden"] },
+            { "id": "zuverlaessig", "emoji": "⭐", "de": "Ich bin zuverlässig und pünktlich.", "tr": "Güvenilir ve dakiğim.", "gap": "pünktlich", "options": ["Pünktlichkeit", "pünktliche"] }
+          ],
+          "scenes": [
+            { "speaker": "👨‍⚕️", "picture": "🩺", "de": "Warum möchtest du bei uns ein Praktikum machen?", "tr": "Neden bizde staj yapmak istiyorsun?", "answers": ["interessiere", "zuverlaessig", "der_beruf"], "correct": "interessiere" },
+            { "speaker": "👨‍⚕️", "picture": "⏰", "de": "Wie bist du als Person?", "tr": "Nasıl birisin?", "answers": ["zuverlaessig", "beruf_werden", "das_praktikum"], "correct": "zuverlaessig" }
+          ]
+        },
+        {
+          "id": "career_2",
+          "story": [
+            { "emoji": "🤝", "de": "Deniz hat ein Vorstellungsgespräch bei Frau Schmidt.", "tr": "Deniz'in Schmidt Hanım'la bir iş görüşmesi var." },
+            { "emoji": "💬", "de": "Frau Schmidt fragt: „Warum möchten Sie ein Praktikum machen?“", "tr": "Schmidt Hanım soruyor: 'Neden staj yapmak istiyorsunuz?'" },
+            { "emoji": "🧑‍🤝‍🧑", "de": "Deniz antwortet: „Weil ich gern mit Menschen arbeite.“", "tr": "Deniz cevap veriyor: 'Çünkü insanlarla çalışmayı seviyorum.'" },
+            { "emoji": "💪", "de": "Sie erzählt auch von ihren Stärken.", "tr": "Güçlü yönlerinden de bahsediyor." },
+            { "emoji": "🎊", "de": "Frau Schmidt lächelt: „Sie können am Montag anfangen.“", "tr": "Schmidt Hanım gülümsüyor: 'Pazartesi başlayabilirsiniz.'" }
+          ],
+          "items": [
+            { "id": "guten_tag_frau", "emoji": "🤝", "de": "Guten Tag, Frau Schmidt!", "tr": "İyi günler, Schmidt Hanım!", "gap": "Guten", "options": ["Gute", "Guter"] },
+            { "id": "warum_praktikum", "emoji": "💬", "de": "Warum möchten Sie ein Praktikum machen?", "tr": "Neden staj yapmak istiyorsunuz?", "gap": "möchten", "options": ["möchtest", "möchte"] },
+            { "id": "mit_menschen", "emoji": "🧑‍🤝‍🧑", "de": "Weil ich gern mit Menschen arbeite.", "tr": "Çünkü insanlarla çalışmayı seviyorum.", "gap": "arbeite", "options": ["arbeitet", "arbeiten"] },
+            { "id": "staerken", "emoji": "💪", "de": "Meine Stärke ist Teamarbeit.", "tr": "Güçlü yönüm takım çalışması.", "gap": "Stärke", "options": ["Stärken", "stark"] },
+            { "id": "wann_anfangen", "emoji": "📅", "de": "Wann kann ich anfangen?", "tr": "Ne zaman başlayabilirim?", "gap": "anfangen", "options": ["angefangen", "fange"] },
+            { "id": "montag_anfangen", "emoji": "🎊", "de": "Sie können am Montag anfangen.", "tr": "Pazartesi başlayabilirsiniz.", "gap": "am", "options": ["im", "um"] }
+          ],
+          "scenes": [
+            { "speaker": "👩‍💼", "picture": "🧑‍🤝‍🧑", "de": "Warum passt dieser Beruf zu Ihnen?", "tr": "Bu meslek size neden uygun?", "answers": ["mit_menschen", "wann_anfangen", "guten_tag_frau"], "correct": "mit_menschen" },
+            { "speaker": "👩‍💼", "picture": "💪", "de": "Was können Sie besonders gut?", "tr": "En iyi yaptığınız şey ne?", "answers": ["staerken", "warum_praktikum", "montag_anfangen"], "correct": "staerken" }
+          ]
+        }
+      ]
+    }
+  ]
+}

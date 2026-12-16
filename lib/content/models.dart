@@ -10,6 +10,8 @@ class ContentItem {
     required this.source,
     this.article,
     this.prompt,
+    this.gap,
+    this.gapOptions = const [],
   });
 
   final String id;
@@ -27,6 +29,10 @@ class ContentItem {
   /// Dinle-Seç sorusu (ör. "Wo ist der Stift?"). Yoksa şablondan üretilir.
   final String? prompt;
 
+  /// Boşluk doldurma: cümlede boş bırakılacak kelime ve yanlış seçenekler.
+  final String? gap;
+  final List<String> gapOptions;
+
   factory ContentItem.fromJson(Map<String, dynamic> j, String src, String tgt) => ContentItem(
     id: j['id'] as String,
     emoji: j['emoji'] as String,
@@ -34,6 +40,8 @@ class ContentItem {
     source: j[src] as String,
     article: j['article'] as String?,
     prompt: j['prompt'] as String?,
+    gap: j['gap'] as String?,
+    gapOptions: [for (final o in (j['options'] as List? ?? const [])) o as String],
   );
 }
 

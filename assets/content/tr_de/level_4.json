@@ -1,0 +1,205 @@
+{
+  "level": 4,
+  "source": "tr",
+  "target": "de",
+  "activities": ["story", "flashcard", "listen_choose", "gap_fill", "sentence_build", "scene", "speak"],
+  "topics": [
+    {
+      "id": "tasks", "icon": "📝", "title": { "tr": "Görevleri anlamak", "de": "Aufgaben verstehen" },
+      "lessons": [
+        {
+          "id": "tasks_1",
+          "story": [
+            { "emoji": "🧑‍🏫", "de": "Frau Weber verteilt ein Arbeitsblatt.", "tr": "Weber Hanım bir çalışma kâğıdı dağıtıyor." },
+            { "emoji": "🖼️", "de": "In Aufgabe eins sollen wir ein Bild beschreiben.", "tr": "Birinci görevde bir resmi betimlememiz gerekiyor." },
+            { "emoji": "⚖️", "de": "In Aufgabe zwei vergleichen wir zwei Texte.", "tr": "İkinci görevde iki metni karşılaştırıyoruz." },
+            { "emoji": "💬", "de": "Am Ende sollen wir unsere Meinung begründen.", "tr": "Sonunda fikrimizi gerekçelendirmemiz gerekiyor." },
+            { "emoji": "😊", "de": "Jetzt weiß ich, was die Wörter bedeuten.", "tr": "Artık bu kelimelerin ne anlama geldiğini biliyorum." }
+          ],
+          "items": [
+            { "id": "op_beschreiben", "emoji": "🖼️", "de": "Beschreibe das Bild.", "tr": "Resmi betimle.", "gap": "das", "options": ["der", "die"] },
+            { "id": "op_erklaeren", "emoji": "🧠", "de": "Erkläre, warum das so ist.", "tr": "Bunun neden böyle olduğunu açıkla.", "gap": "ist", "options": ["sind", "bist"] },
+            { "id": "op_vergleichen", "emoji": "⚖️", "de": "Vergleiche die beiden Texte.", "tr": "İki metni karşılaştır.", "gap": "beiden", "options": ["beide", "beider"] },
+            { "id": "op_begruenden", "emoji": "💬", "de": "Begründe deine Meinung.", "tr": "Fikrini gerekçelendir.", "gap": "deine", "options": ["dein", "deinen"] },
+            { "id": "op_zusammenfassen", "emoji": "📝", "de": "Fasse den Text kurz zusammen.", "tr": "Metni kısaca özetle.", "gap": "zusammen", "options": ["zu", "weg"] },
+            { "id": "op_notieren", "emoji": "✏️", "de": "Notiere die wichtigsten Wörter.", "tr": "En önemli kelimeleri not et.", "gap": "wichtigsten", "options": ["wichtig", "wichtiger"] }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🖼️", "de": "Was siehst du auf dem Bild? Was sollst du tun?", "tr": "Resimde ne görüyorsun? Ne yapman gerekiyor?", "answers": ["op_beschreiben", "op_notieren", "op_begruenden"], "correct": "op_beschreiben" },
+            { "speaker": "🧑‍🏫", "picture": "📄", "de": "Hier sind zwei Texte. Was ist die Aufgabe?", "tr": "İşte iki metin. Görev ne?", "answers": ["op_vergleichen", "op_zusammenfassen", "op_erklaeren"], "correct": "op_vergleichen" }
+          ]
+        },
+        {
+          "id": "tasks_2",
+          "story": [
+            { "emoji": "📊", "de": "In Mathe haben wir eine Tabelle bekommen.", "tr": "Matematikte bir tablo aldık." },
+            { "emoji": "🤔", "de": "Ich verstehe die Aufgabe nicht.", "tr": "Görevi anlamıyorum." },
+            { "emoji": "🙋", "de": "Ich melde mich und frage nach.", "tr": "Parmak kaldırıp soruyorum." },
+            { "emoji": "🧑‍🏫", "de": "Der Lehrer erklärt es noch einmal.", "tr": "Öğretmen bir kez daha açıklıyor." },
+            { "emoji": "🎯", "de": "Am Ende ist mein Ergebnis richtig!", "tr": "Sonunda sonucum doğru!" }
+          ],
+          "items": [
+            { "id": "die_aufgabe", "emoji": "📋", "de": "die Aufgabe", "article": "die", "tr": "görev, ödev sorusu" },
+            { "id": "das_arbeitsblatt", "emoji": "📄", "de": "das Arbeitsblatt", "article": "das", "tr": "çalışma kâğıdı" },
+            { "id": "der_absatz", "emoji": "📑", "de": "der Absatz", "article": "der", "tr": "paragraf" },
+            { "id": "die_tabelle", "emoji": "📊", "de": "die Tabelle", "article": "die", "tr": "tablo" },
+            { "id": "das_ergebnis", "emoji": "🎯", "de": "das Ergebnis", "article": "das", "tr": "sonuç" },
+            { "id": "nachfragen", "emoji": "🙋", "de": "Können Sie das bitte noch einmal erklären?", "tr": "Bunu lütfen bir kez daha açıklar mısınız?", "gap": "erklären", "options": ["erklärt", "erklärst"] },
+            { "id": "unterstreichen", "emoji": "🖍️", "de": "Unterstreiche die Verben im Text.", "tr": "Metindeki fiillerin altını çiz.", "gap": "im", "options": ["am", "um"] }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🤔", "de": "Hast du eine Frage?", "tr": "Bir sorun var mı?", "answers": ["nachfragen", "unterstreichen", "das_ergebnis"], "correct": "nachfragen" },
+            { "speaker": "🧑‍🏫", "picture": "✏️", "de": "Was machst du mit den Verben?", "tr": "Fiillerle ne yapıyorsun?", "answers": ["unterstreichen", "nachfragen", "die_tabelle"], "correct": "unterstreichen" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "because", "icon": "🔗", "title": { "tr": "Bağlaçlar", "de": "weil, dass, wenn" },
+      "lessons": [
+        {
+          "id": "because_1",
+          "story": [
+            { "emoji": "🤒", "de": "Tim ist heute nicht in der Schule, weil er krank ist.", "tr": "Tim bugün okulda değil, çünkü hasta." },
+            { "emoji": "📱", "de": "Lena schreibt ihm: „Ich hoffe, dass du bald gesund bist.“", "tr": "Lena ona yazıyor: 'Umarım yakında iyileşirsin.'" },
+            { "emoji": "😴", "de": "Tim antwortet: „Ich bin müde, weil ich Fieber habe.“", "tr": "Tim cevap veriyor: 'Yorgunum, çünkü ateşim var.'" },
+            { "emoji": "💭", "de": "„Ich glaube, dass ich am Freitag wiederkomme.“", "tr": "'Sanırım cuma günü geri geleceğim.'" },
+            { "emoji": "🤞", "de": "Lena freut sich, weil sie Tim vermisst.", "tr": "Lena seviniyor, çünkü Tim'i özlüyor." }
+          ],
+          "items": [
+            { "id": "weil_krank", "emoji": "🤒", "de": "Ich bleibe zu Hause, weil ich krank bin.", "tr": "Evde kalıyorum, çünkü hastayım.", "gap": "bin", "options": ["ist", "sind"] },
+            { "id": "weil_muede", "emoji": "😴", "de": "Ich gehe früh ins Bett, weil ich müde bin.", "tr": "Erken yatıyorum, çünkü yorgunum.", "gap": "bin", "options": ["ist", "habe"] },
+            { "id": "dass_hoffe", "emoji": "🤞", "de": "Ich hoffe, dass du bald kommst.", "tr": "Umarım yakında gelirsin.", "gap": "dass", "options": ["ob", "denn"] },
+            { "id": "dass_glaube", "emoji": "💭", "de": "Ich glaube, dass die Antwort falsch ist.", "tr": "Bence cevap yanlış.", "gap": "ist", "options": ["sind", "bin"] },
+            { "id": "dass_weiss", "emoji": "✅", "de": "Ich weiß, dass du recht hast.", "tr": "Haklı olduğunu biliyorum.", "gap": "hast", "options": ["hat", "habe"] },
+            { "id": "weil_spaet", "emoji": "⏰", "de": "Ich komme zu spät, weil der Bus nicht kommt.", "tr": "Geç kalıyorum, çünkü otobüs gelmiyor.", "gap": "kommt", "options": ["kommen", "komme"] }
+          ],
+          "scenes": [
+            { "speaker": "🧑‍🏫", "picture": "🪑", "de": "Warum bist du gestern nicht gekommen?", "tr": "Dün neden gelmedin?", "answers": ["weil_krank", "dass_hoffe", "dass_weiss"], "correct": "weil_krank" },
+            { "speaker": "🧑‍🏫", "picture": "🚌", "de": "Warum kommst du so spät?", "tr": "Neden bu kadar geç geliyorsun?", "answers": ["weil_spaet", "weil_muede", "dass_glaube"], "correct": "weil_spaet" }
+          ]
+        },
+        {
+          "id": "because_2",
+          "story": [
+            { "emoji": "☀️", "de": "Wenn das Wetter schön ist, gehen wir in den Park.", "tr": "Hava güzel olursa parka gideriz." },
+            { "emoji": "🌧️", "de": "Heute regnet es leider.", "tr": "Bugün maalesef yağmur yağıyor." },
+            { "emoji": "☂️", "de": "Obwohl es regnet, gehen wir raus.", "tr": "Yağmur yağmasına rağmen dışarı çıkıyoruz." },
+            { "emoji": "❓", "de": "Mama fragt, ob wir Gummistiefel haben.", "tr": "Annem lastik çizmemiz olup olmadığını soruyor." },
+            { "emoji": "😄", "de": "Wir springen in jede Pfütze!", "tr": "Her su birikintisine atlıyoruz!" }
+          ],
+          "items": [
+            { "id": "wenn_zeit", "emoji": "⏳", "de": "Wenn ich Zeit habe, lese ich ein Buch.", "tr": "Vaktim olursa kitap okurum.", "gap": "Wenn", "options": ["Dass", "Ob"] },
+            { "id": "wenn_regnet", "emoji": "☂️", "de": "Wenn es regnet, nehme ich einen Schirm mit.", "tr": "Yağmur yağarsa yanıma şemsiye alırım.", "gap": "regnet", "options": ["regnen", "regne"] },
+            { "id": "obwohl_kalt", "emoji": "🥶", "de": "Obwohl es kalt ist, spielen wir draußen.", "tr": "Hava soğuk olmasına rağmen dışarıda oynuyoruz.", "gap": "Obwohl", "options": ["Dass", "Ob"] },
+            { "id": "obwohl_muede", "emoji": "🥱", "de": "Ich lerne weiter, obwohl ich müde bin.", "tr": "Yorgun olmama rağmen çalışmaya devam ediyorum.", "gap": "obwohl", "options": ["dass", "ob"] },
+            { "id": "ob_fragt", "emoji": "❓", "de": "Sie fragt, ob ich mitkomme.", "tr": "Benim de gelip gelmeyeceğimi soruyor.", "gap": "ob", "options": ["dass", "denn"] },
+            { "id": "ob_weiss_nicht", "emoji": "🤷", "de": "Ich weiß nicht, ob das stimmt.", "tr": "Bunun doğru olup olmadığını bilmiyorum.", "gap": "ob", "options": ["denn", "deshalb"] }
+          ],
+          "scenes": [
+            { "speaker": "👩", "picture": "🥶", "de": "Es ist kalt. Spielt ihr trotzdem draußen?", "tr": "Hava soğuk. Yine de dışarıda mı oynuyorsunuz?", "answers": ["obwohl_kalt", "wenn_zeit", "ob_fragt"], "correct": "obwohl_kalt" },
+            { "speaker": "👦", "picture": "📚", "de": "Was machst du, wenn du Zeit hast?", "tr": "Vaktin olunca ne yaparsın?", "answers": ["wenn_zeit", "obwohl_muede", "ob_weiss_nicht"], "correct": "wenn_zeit" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fairytale", "icon": "🏰", "title": { "tr": "Masal", "de": "Es war einmal" },
+      "lessons": [
+        {
+          "id": "fairytale_1",
+          "story": [
+            { "emoji": "🐉", "de": "Es war einmal ein kleiner Drache.", "tr": "Bir varmış bir yokmuş, küçük bir ejderha varmış." },
+            { "emoji": "😢", "de": "Er konnte kein Feuer spucken, und die anderen lachten ihn aus.", "tr": "Ateş püsküremiyormuş, diğerleri de ona gülüyormuş." },
+            { "emoji": "💪", "de": "Aber er übte jeden Tag.", "tr": "Ama her gün çalışmış." },
+            { "emoji": "❄️", "de": "Eines Tages kam ein kalter Winter.", "tr": "Bir gün soğuk bir kış gelmiş." },
+            { "emoji": "🔥", "de": "Da hatte er endlich Feuer und wärmte alle.", "tr": "İşte o zaman sonunda ateşi olmuş ve herkesi ısıtmış." }
+          ],
+          "items": [
+            { "id": "prt_war", "emoji": "🏰", "de": "Es war einmal ein Drache.", "tr": "Bir varmış bir yokmuş, bir ejderha varmış.", "gap": "war", "options": ["sind", "bin"] },
+            { "id": "prt_konnte", "emoji": "🐉", "de": "Er konnte kein Feuer spucken.", "tr": "Ateş püsküremiyordu.", "gap": "konnte", "options": ["konnten", "konntest"] },
+            { "id": "prt_lachten", "emoji": "😆", "de": "Die anderen lachten ihn aus.", "tr": "Diğerleri ona güldü.", "gap": "lachten", "options": ["lacht", "lachst"] },
+            { "id": "prt_kam", "emoji": "❄️", "de": "Eines Tages kam der Winter.", "tr": "Bir gün kış geldi.", "gap": "kam", "options": ["kamen", "kamst"] },
+            { "id": "prt_uebte", "emoji": "💪", "de": "Er übte jeden Tag.", "tr": "Her gün çalıştı.", "gap": "übte", "options": ["übten", "übtest"] },
+            { "id": "prt_hatte", "emoji": "🔥", "de": "Endlich hatte er ein Feuer.", "tr": "Sonunda ateşi oldu.", "gap": "hatte", "options": ["hatten", "hattest"] }
+          ],
+          "scenes": [
+            { "speaker": "👧", "picture": "😢", "de": "Warum war der Drache traurig?", "tr": "Ejderha neden üzgündü?", "answers": ["prt_konnte", "prt_kam", "prt_hatte"], "correct": "prt_konnte" },
+            { "speaker": "👧", "picture": "💪", "de": "Was hat der Drache dann gemacht?", "tr": "Ejderha sonra ne yaptı?", "answers": ["prt_uebte", "prt_lachten", "prt_war"], "correct": "prt_uebte" }
+          ]
+        },
+        {
+          "id": "fairytale_2",
+          "story": [
+            { "emoji": "🌲", "de": "Ein Mädchen ging allein in den Wald.", "tr": "Bir kız ormana tek başına gitmiş." },
+            { "emoji": "🦊", "de": "Dort traf sie einen Fuchs. Er hatte sich verlaufen.", "tr": "Orada bir tilkiyle karşılaşmış. Tilki yolunu kaybetmiş." },
+            { "emoji": "🗺️", "de": "Das Mädchen zeigte ihm den Weg.", "tr": "Kız ona yolu göstermiş." },
+            { "emoji": "🎁", "de": "Der Fuchs sagte „Danke!“ und gab ihr einen goldenen Stein.", "tr": "Tilki 'Teşekkürler!' demiş ve ona altın bir taş vermiş." },
+            { "emoji": "🏡", "de": "Am Abend fand sie den Weg nach Hause.", "tr": "Akşam eve giden yolu bulmuş." }
+          ],
+          "items": [
+            { "id": "prt_ging", "emoji": "🌲", "de": "Ein Mädchen ging in den Wald.", "tr": "Bir kız ormana gitti.", "gap": "ging", "options": ["gingen", "gingst"] },
+            { "id": "prt_traf", "emoji": "🦊", "de": "Dort traf sie einen Fuchs.", "tr": "Orada bir tilkiyle karşılaştı.", "gap": "traf", "options": ["trafen", "trafst"] },
+            { "id": "prt_zeigte", "emoji": "🗺️", "de": "Sie zeigte ihm den Weg.", "tr": "Ona yolu gösterdi.", "gap": "zeigte", "options": ["zeigten", "zeigtest"] },
+            { "id": "prt_gab", "emoji": "🎁", "de": "Der Fuchs gab ihr ein Geschenk.", "tr": "Tilki ona bir hediye verdi.", "gap": "gab", "options": ["gaben", "gabst"] },
+            { "id": "prt_fand", "emoji": "🏡", "de": "Am Abend fand sie den Weg nach Hause.", "tr": "Akşam eve giden yolu buldu.", "gap": "fand", "options": ["fanden", "fandest"] },
+            { "id": "prt_sagte", "emoji": "💬", "de": "Der Fuchs sagte: „Danke!“", "tr": "Tilki 'Teşekkürler!' dedi.", "gap": "sagte", "options": ["sagten", "sagtest"] }
+          ],
+          "scenes": [
+            { "speaker": "👦", "picture": "🌲", "de": "Wen hat das Mädchen im Wald getroffen?", "tr": "Kız ormanda kiminle karşılaştı?", "answers": ["prt_traf", "prt_ging", "prt_fand"], "correct": "prt_traf" },
+            { "speaker": "👦", "picture": "🦊", "de": "Was hat der Fuchs dem Mädchen gegeben?", "tr": "Tilki kıza ne verdi?", "answers": ["prt_gab", "prt_zeigte", "prt_sagte"], "correct": "prt_gab" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media", "icon": "📱", "title": { "tr": "Medya ve telefon", "de": "Handy und Internet" },
+      "lessons": [
+        {
+          "id": "media_1",
+          "story": [
+            { "emoji": "📱", "de": "Mia hat zum Geburtstag ein Handy bekommen.", "tr": "Mia doğum gününde bir cep telefonu aldı." },
+            { "emoji": "🏫", "de": "In der Schule bleibt das Handy in der Tasche.", "tr": "Okulda telefon çantada kalıyor." },
+            { "emoji": "🔒", "de": "Ihr Passwort sagt sie niemandem.", "tr": "Şifresini kimseye söylemiyor." },
+            { "emoji": "💬", "de": "Eines Tages bekommt sie eine komische Nachricht.", "tr": "Bir gün tuhaf bir mesaj alıyor." },
+            { "emoji": "👨‍👩‍👧", "de": "Sie zeigt sie sofort ihren Eltern.", "tr": "Onu hemen anne babasına gösteriyor." }
+          ],
+          "items": [
+            { "id": "das_handy", "emoji": "📱", "de": "das Handy", "article": "das", "tr": "cep telefonu" },
+            { "id": "das_passwort", "emoji": "🔒", "de": "das Passwort", "article": "das", "tr": "şifre" },
+            { "id": "die_nachricht", "emoji": "💬", "de": "die Nachricht", "article": "die", "tr": "mesaj" },
+            { "id": "der_bildschirm", "emoji": "🖥️", "de": "der Bildschirm", "article": "der", "tr": "ekran" },
+            { "id": "teile_nicht", "emoji": "🤐", "de": "Ich teile mein Passwort mit niemandem.", "tr": "Şifremi kimseyle paylaşmam.", "gap": "niemandem", "options": ["niemand", "niemanden"] },
+            { "id": "sage_eltern", "emoji": "👨‍👩‍👧", "de": "Ich sage es meinen Eltern.", "tr": "Bunu anne babama söylerim.", "gap": "meinen", "options": ["meine", "mein"] }
+          ],
+          "scenes": [
+            { "speaker": "👤", "picture": "🔒", "de": "Hallo! Wie ist dein Passwort?", "tr": "Merhaba! Şifren ne?", "answers": ["teile_nicht", "das_handy", "die_nachricht"], "correct": "teile_nicht" },
+            { "speaker": "👩", "picture": "😟", "de": "Du hast etwas Komisches im Internet gesehen. Was machst du?", "tr": "İnternette tuhaf bir şey gördün. Ne yaparsın?", "answers": ["sage_eltern", "der_bildschirm", "das_passwort"], "correct": "sage_eltern" }
+          ]
+        },
+        {
+          "id": "media_2",
+          "story": [
+            { "emoji": "🎮", "de": "Nach den Hausaufgaben darf Emil eine Stunde spielen.", "tr": "Ödevlerden sonra Emil bir saat oynayabiliyor." },
+            { "emoji": "⏰", "de": "Die Stunde ist schnell vorbei.", "tr": "Bir saat çabucak geçiyor." },
+            { "emoji": "👀", "de": "Seine Augen werden müde.", "tr": "Gözleri yoruluyor." },
+            { "emoji": "📴", "de": "Er schaltet das Tablet aus.", "tr": "Tableti kapatıyor." },
+            { "emoji": "🌳", "de": "Dann geht er mit seinem Hund nach draußen.", "tr": "Sonra köpeğiyle dışarı çıkıyor." }
+          ],
+          "items": [
+            { "id": "eine_stunde", "emoji": "⏰", "de": "Ich darf eine Stunde spielen.", "tr": "Bir saat oynayabilirim.", "gap": "eine", "options": ["einen", "ein"] },
+            { "id": "laenger", "emoji": "🎮", "de": "Ich möchte länger spielen.", "tr": "Daha uzun oynamak istiyorum.", "gap": "möchte", "options": ["möchtest", "möchten"] },
+            { "id": "augen_muede", "emoji": "👀", "de": "Meine Augen werden müde.", "tr": "Gözlerim yoruluyor.", "gap": "werden", "options": ["wird", "wirst"] },
+            { "id": "deshalb", "emoji": "🌳", "de": "Deshalb gehe ich nach draußen.", "tr": "Bu yüzden dışarı çıkıyorum.", "gap": "Deshalb", "options": ["Obwohl", "Weil"] },
+            { "id": "pause_machen", "emoji": "⏸️", "de": "Ich mache eine Pause.", "tr": "Mola veriyorum.", "gap": "mache", "options": ["macht", "machen"] },
+            { "id": "ausschalten", "emoji": "📴", "de": "Ich schalte das Tablet aus.", "tr": "Tableti kapatıyorum.", "gap": "schalte", "options": ["schaltest", "schalten"] }
+          ],
+          "scenes": [
+            { "speaker": "👩", "picture": "🎮", "de": "Wie lange darfst du heute spielen?", "tr": "Bugün ne kadar oynayabilirsin?", "answers": ["eine_stunde", "laenger", "pause_machen"], "correct": "eine_stunde" },
+            { "speaker": "👩", "picture": "😵", "de": "Warum hörst du auf?", "tr": "Neden bırakıyorsun?", "answers": ["augen_muede", "laenger", "deshalb"], "correct": "augen_muede" }
+          ]
+        }
+      ]
+    }
+  ]
+}

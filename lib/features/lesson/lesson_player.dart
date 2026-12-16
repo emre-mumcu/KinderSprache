@@ -9,6 +9,7 @@ import '../../core/widgets/big_button.dart';
 import '../rewards/reward_screen.dart';
 import 'activities/article_sort_activity.dart';
 import 'activities/flashcard_activity.dart';
+import 'activities/gap_fill_activity.dart';
 import 'activities/listen_choose_activity.dart';
 import 'activities/memory_activity.dart';
 import 'activities/odd_one_out_activity.dart';
@@ -53,6 +54,7 @@ class LessonPlayer extends StatefulWidget {
     'sentence_build',
     'odd_one_out',
     'story',
+    'gap_fill',
   };
 
   @override
@@ -83,6 +85,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
         .where(LessonPlayer.supported.contains)
         .where((a) => a != 'scene' || lesson.scenes.isNotEmpty)
         .where((a) => a != 'story' || lesson.story.isNotEmpty)
+        .where((a) => a != 'gap_fill' || GapFillActivity.canPlay(lesson))
         .where((a) => a != 'speak' || speakEnabled)
         .where((a) => a != 'article_sort' || ArticleSortActivity.canPlay(lesson))
         .where((a) => a != 'sentence_build' || SentenceBuildActivity.canPlay(lesson))
@@ -151,6 +154,7 @@ class _LessonPlayerState extends State<LessonPlayer> {
       'speak' => SpeakActivity(lesson: lesson, onDone: _onDone),
       'article_sort' => ArticleSortActivity(lesson: lesson, onDone: _onDone),
       'sentence_build' => SentenceBuildActivity(lesson: lesson, onDone: _onDone),
+      'gap_fill' => GapFillActivity(lesson: lesson, onDone: _onDone),
       'story' => StoryActivity(lesson: lesson, onDone: _onDone),
       'odd_one_out' => OddOneOutActivity(lesson: lesson, others: _others, onDone: _onDone),
       _ => FlashcardActivity(lesson: lesson, onDone: _onDone),

@@ -15,7 +15,7 @@ Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) i
 | **8** ✅ | Açık lisanslı görsel seti, font, ses efektleri, (isteğe bağlı) kayıtlı ses; Android release APK ve tablete kurulum | `flutter_svg`, `audioplayers` | Kurulabilir sürüm |
 | **9** ✅ | Seviye 2 "Fiiller" teması; çoklu çocuk profili (Kim oynuyor? ekranı, ebeveyn alanında profil yönetimi) | – | Kardeşler aynı cihazda |
 | **10** ✅ | Seviye 3 (Perfekt, sıfatlar, dativ kalıpları, Mülltrennung, görüş bildirme) + Hikâye aktivitesi | – | Seviye 3 |
-| **11** | Seviye 4–5 (akademik okul dili, yan cümleler, okuma-anlama) | – | – |
+| **11** ✅ | Seviye 4 (görev fiilleri, weil/dass/wenn/obwohl/ob, Präteritum masalları, medya güvenliği) ve Seviye 5 (sunum, du/Sie ve resmî e-posta, tartışma, staj) + Boşluk doldurma aktivitesi | – | Seviye 4–5 |
 | **12** | Yeni dil çiftleri (ör. tr_en), dil çifti seçimi | – | – |
 
 ## Token/limit dostu çalışma kuralları

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kindersprache/content/models.dart';
+import 'package:kindersprache/features/lesson/activities/gap_fill_activity.dart';
 
 /// Tüm içerik JSON dosyalarının ayrıştırılabildiğini ve id'lerin benzersiz olduğunu doğrular.
 void main() {
@@ -41,6 +42,12 @@ void main() {
             expect(i.source.trim(), isNotEmpty);
             expect(i.emoji.trim(), isNotEmpty);
             if (i.article != null) expect(['der', 'die', 'das'], contains(i.article));
+            if (i.gap != null) {
+              final words = i.target.split(' ').map(GapFillActivity.core);
+              expect(words, contains(i.gap), reason: '${i.id}: boşluk kelimesi cümlede yok');
+              expect(i.gapOptions.length, greaterThanOrEqualTo(2), reason: '${i.id}: en az 2 yanlış seçenek');
+              expect(i.gapOptions, isNot(contains(i.gap)), reason: '${i.id}: doğru cevap seçeneklerde');
+            }
           }
         }
       }
