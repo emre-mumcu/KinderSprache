@@ -1,0 +1,26 @@
+# 04 · Aşamalı Geliştirme Planı
+
+Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) ile kapanır. Fazlar arasında durulup kullanıcı onayı alınabilir; özellikle **harici paket gerektiren fazlardan önce onay istenir**.
+
+| Faz | Kapsam | Harici paket | Çıktı |
+|---|---|---|---|
+| **0** | Analiz, pedagoji, tasarım, yol haritası dokümanları; `.gitignore`; README | – | `docs/` |
+| **1** | Flutter proje iskeleti (tüm platformlar), tema, klasör yapısı, ana ekran (seviye haritası, sahte veri), ortak widget'lar (BigButton, PictureCard, Mascot) | – | Açılan, gezilebilen uygulama |
+| **2** | İçerik modeli + JSON yükleyici; Seviye 1'in ilk 3 teması (Merhaba, Acil ihtiyaçlar, Öğretmen diyor ki); Kartlar aktivitesi; sesli okuma | `flutter_tts` | Kartlarla sesli kelime öğrenme |
+| **3** | Ders oynatıcı, Dinle-Seç ve Doğru mu? aktiviteleri, ödül ekranı, yıldızlar, ilerleme kaydı | `shared_preferences` | Oynanabilir ilk dersler |
+| **4** | Söyle aktivitesi (konuşma tanıma, esnek değerlendirme), mikrofon izinleri | `speech_to_text` | Sesli cevap verme |
+| **5** | Hafıza ve Sahne (diyalog) aktiviteleri; Seviye 1 içeriğinin tamamlanması (15 tema) | – | Seviye 1 tamam |
+| **6** | Ebeveyn alanı, ayarlar, Leitner tekrar ("Günün tekrarı"), çıkartma albümü | – | Tekrar ve ebeveyn kontrolü |
+| **7** | Seviye 2 içeriği; Artikel, Cümle kur, Farklı olan aktiviteleri | – | Seviye 2 tamam |
+| **8** | Açık lisanslı görsel seti, font, ses efektleri, (isteğe bağlı) kayıtlı ses; Android release APK ve tablete kurulum | `flutter_svg`, `audioplayers` | Kurulabilir sürüm |
+| **9+** | Seviye 3–5, yeni dil çiftleri, çoklu profil | – | – |
+
+## Token/limit dostu çalışma kuralları
+- Her fazda yalnızca o fazın dosyaları yazılır; mevcut dosyalar gerektiğinde kısmi okunur.
+- İçerik JSON'ları tema tema eklenir (bir seferde tüm seviye değil).
+- Testler minimal (bkz. teknik tasarım §8); her faz sonunda `flutter analyze`.
+- Faz sonunda commit; kişisel bilgi içeren dosyalar (ör. `Prompt.md`, `*.local.*`) commit edilmez.
+
+## Kurulum notu (Samsung tablet)
+1. Tablette *Ayarlar → Genel yönetim → Dil ve giriş → Metin okuma (TTS)*: Google Metin Okuma motorunu seç, Almanca ve Türkçe ses verilerini indir.
+2. Faz 8'de üretilen `app-release.apk` dosyası USB ile veya `flutter install` ile yüklenir.
