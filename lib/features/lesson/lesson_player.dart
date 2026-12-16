@@ -10,6 +10,8 @@ import '../rewards/reward_screen.dart';
 import 'activities/article_sort_activity.dart';
 import 'activities/flashcard_activity.dart';
 import 'activities/gap_fill_activity.dart';
+import 'activities/initial_sound_activity.dart';
+import 'activities/letter_cards_activity.dart';
 import 'activities/listen_choose_activity.dart';
 import 'activities/memory_activity.dart';
 import 'activities/odd_one_out_activity.dart';
@@ -17,6 +19,8 @@ import 'activities/scene_activity.dart';
 import 'activities/sentence_build_activity.dart';
 import 'activities/speak_activity.dart';
 import 'activities/story_activity.dart';
+import 'activities/syllables_activity.dart';
+import 'activities/trace_activity.dart';
 import 'activities/true_false_activity.dart';
 import 'activity.dart';
 
@@ -55,6 +59,11 @@ class LessonPlayer extends StatefulWidget {
     'odd_one_out',
     'story',
     'gap_fill',
+    // Harfler bölümü
+    'letter_cards',
+    'initial_sound',
+    'syllables',
+    'trace',
   };
 
   @override
@@ -86,6 +95,10 @@ class _LessonPlayerState extends State<LessonPlayer> {
         .where((a) => a != 'scene' || lesson.scenes.isNotEmpty)
         .where((a) => a != 'story' || lesson.story.isNotEmpty)
         .where((a) => a != 'gap_fill' || GapFillActivity.canPlay(lesson))
+        .where((a) => a != 'letter_cards' || lesson.letters.isNotEmpty)
+        .where((a) => a != 'initial_sound' || InitialSoundActivity.canPlay(lesson))
+        .where((a) => a != 'syllables' || SyllablesActivity.canPlay(lesson))
+        .where((a) => a != 'trace' || TraceActivity.canPlay(lesson))
         .where((a) => a != 'speak' || speakEnabled)
         .where((a) => a != 'article_sort' || ArticleSortActivity.canPlay(lesson))
         .where((a) => a != 'sentence_build' || SentenceBuildActivity.canPlay(lesson))
@@ -155,6 +168,10 @@ class _LessonPlayerState extends State<LessonPlayer> {
       'article_sort' => ArticleSortActivity(lesson: lesson, onDone: _onDone),
       'sentence_build' => SentenceBuildActivity(lesson: lesson, onDone: _onDone),
       'gap_fill' => GapFillActivity(lesson: lesson, onDone: _onDone),
+      'letter_cards' => LetterCardsActivity(lesson: lesson, onDone: _onDone),
+      'initial_sound' => InitialSoundActivity(lesson: lesson, onDone: _onDone),
+      'syllables' => SyllablesActivity(lesson: lesson, onDone: _onDone),
+      'trace' => TraceActivity(lesson: lesson, onDone: _onDone),
       'story' => StoryActivity(lesson: lesson, onDone: _onDone),
       'odd_one_out' => OddOneOutActivity(lesson: lesson, others: _others, onDone: _onDone),
       _ => FlashcardActivity(lesson: lesson, onDone: _onDone),

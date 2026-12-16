@@ -17,6 +17,9 @@ Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) i
 | **10** ✅ | Seviye 3 (Perfekt, sıfatlar, dativ kalıpları, Mülltrennung, görüş bildirme) + Hikâye aktivitesi | – | Seviye 3 |
 | **11** ✅ | Seviye 4 (görev fiilleri, weil/dass/wenn/obwohl/ob, Präteritum masalları, medya güvenliği) ve Seviye 5 (sunum, du/Sie ve resmî e-posta, tartışma, staj) + Boşluk doldurma aktivitesi | – | Seviye 4–5 |
 | **12** ✅ | Dil çifti altyapısı (profil başına dil, dil başına ayrı ilerleme, hedef dilde övgüler) + tr_en Seviye 1 (15 tema, 30 ders) | – | İngilizce Seviye 1 |
+| **13** ✅ | İngilizce kapatıldı (altyapı duruyor). Harfler bölümü (okula hazırlık): 20 harf, harf kartı, Anlaut (ne ile başlıyor?), hece sayma (mavi/kırmızı heceler), parmakla harf çizme | – | Harfler |
+| **14** | Ebeveynin kendi sesiyle kayıt (record): kayıtlı metinlerde TTS yerine kayıt çalar | record, path_provider | Kendi sesimiz |
+| **15** | Kişisel kelimeler: kelime + fotoğraf/emoji + ses, "Benim kelimelerim" teması | image_picker | Kişisel içerik |
 
 ## Token/limit dostu çalışma kuralları
 - Her fazda yalnızca o fazın dosyaları yazılır; mevcut dosyalar gerektiğinde kısmi okunur.

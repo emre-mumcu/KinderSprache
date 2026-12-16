@@ -38,25 +38,27 @@ class ProfilesSection extends StatelessWidget {
                     ),
                 ],
               ),
-              const SizedBox(height: 16),
-              const Align(alignment: Alignment.centerLeft, child: Text('Öğrenilen dil')),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                children: [
-                  for (final lp in LanguagePair.all)
-                    ChoiceChip(
-                      avatar: Emoji(lp.flag, size: 22),
-                      label: Text(lp.name),
-                      selected: lp.id == pair,
-                      onSelected: (_) => setState(() => pair = lp.id),
-                    ),
-                ],
-              ),
-              const Text(
-                'Her dilin ilerlemesi ayrı saklanır; dil değiştirince eski ilerleme silinmez.',
-                style: TextStyle(fontSize: 12),
-              ),
+              if (LanguagePair.hasChoice) ...[
+                const SizedBox(height: 16),
+                const Align(alignment: Alignment.centerLeft, child: Text('Öğrenilen dil')),
+                const SizedBox(height: 8),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    for (final lp in LanguagePair.all)
+                      ChoiceChip(
+                        avatar: Emoji(lp.flag, size: 22),
+                        label: Text(lp.name),
+                        selected: lp.id == pair,
+                        onSelected: (_) => setState(() => pair = lp.id),
+                      ),
+                  ],
+                ),
+                const Text(
+                  'Her dilin ilerlemesi ayrı saklanır; dil değiştirince eski ilerleme silinmez.',
+                  style: TextStyle(fontSize: 12),
+                ),
+              ],
             ],
           ),
           actions: [
@@ -102,7 +104,12 @@ class ProfilesSection extends StatelessWidget {
           for (final p in m.profiles)
             ListTile(
               leading: Emoji(p.avatar, size: 36),
-              title: Text('${p.name.isEmpty ? '(adsız)' : p.name} · ${LanguagePair.byId(p.pair).name}'),
+              title: Text(
+                [
+                  p.name.isEmpty ? '(adsız)' : p.name,
+                  if (LanguagePair.hasChoice) LanguagePair.byId(p.pair).name,
+                ].join(' · '),
+              ),
               subtitle: p.id == m.activeProfile.id ? const Text('Şu an oynayan') : null,
               trailing: Row(
                 mainAxisSize: MainAxisSize.min,

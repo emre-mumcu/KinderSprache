@@ -36,7 +36,15 @@ class LanguagePair {
     levels: [1],
   );
 
-  static const all = [german, english];
+  /// Uygulamada seçilebilen dil çiftleri. İngilizce (tr_en) şimdilik kapalı:
+  /// içeriği repoda duruyor ama pakete girmiyor. Açmak için [english] buraya ve
+  /// pubspec.yaml'a `assets/content/tr_en/` eklenir.
+  static const all = [german];
+
+  /// Birden fazla dil seçilebiliyorsa dil seçimi ve bayrak gösterilir.
+  static bool get hasChoice => all.length > 1;
+
+  static bool isEnabled(String id) => all.any((p) => p.id == id);
   static const defaultId = 'tr_de';
 
   static LanguagePair byId(String id) => all.firstWhere((p) => p.id == id, orElse: () => german);

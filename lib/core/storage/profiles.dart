@@ -38,7 +38,8 @@ class Profile {
     id: j['id'] as String,
     avatar: j['avatar'] as String,
     name: j['name'] as String? ?? '',
-    pair: j['pair'] as String? ?? LanguagePair.defaultId,
+    // Kapatılmış bir dil seçiliyse varsayılana (Almanca) dön.
+    pair: LanguagePair.isEnabled(j['pair'] as String? ?? '') ? j['pair'] as String : LanguagePair.defaultId,
   );
 }
 

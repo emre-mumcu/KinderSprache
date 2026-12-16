@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/emoji.dart';
 
+import '../../content/language_pairs.dart';
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/storage/progress_store.dart';
@@ -92,6 +93,17 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Harfler bölümü: seviyelerden bağımsız, her zaman açık.
+  Future<void> _openLetters() async {
+    final letters = await AppScope.of(context).content.loadLetters();
+    if (!mounted) return;
+    await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => TopicScreen(topic: letters.topics.first, pool: letters.items.values.toList()),
+      ),
+    );
+  }
+
   Future<void> _openParent(LevelContent level) async {
     if (!await showParentGate(context) || !mounted) return;
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ParentScreen(level: level)));
@@ -158,8 +170,10 @@ class _HomeScreenState extends State<HomeScreen> {
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 // Öğrenilen dilin bayrağı (ebeveyn alanından profil başına seçilir).
-                                Emoji(AppScope.of(context).content.pair.flag, size: 36),
-                                const SizedBox(width: 8),
+                                if (LanguagePair.hasChoice) ...[
+                                  Emoji(AppScope.of(context).content.pair.flag, size: 36),
+                                  const SizedBox(width: 8),
+                                ],
                                 Text('Seviye $_level', style: text.headlineMedium),
                               ],
                             ),
@@ -218,6 +232,13 @@ class _HomeScreenState extends State<HomeScreen> {
                               semanticLabel: 'Günün tekrarı',
                               onTap: levelLocked ? null : () => _startReview(level),
                             ),
+                          ),
+                          const SizedBox(width: AppSizes.gap),
+                          BigButton(
+                            emoji: '🔤',
+                            color: AppColors.islands[2],
+                            semanticLabel: 'Harfler',
+                            onTap: _openLetters,
                           ),
                           const SizedBox(width: AppSizes.gap),
                           BigButton(

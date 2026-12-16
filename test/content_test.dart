@@ -50,6 +50,14 @@ void main() {
         for (final l in t.lessons) {
           expect(ids.add('lesson:${l.id}'), isTrue, reason: 'Tekrarlı ders id: ${l.id}');
           expect(l.items.length, greaterThanOrEqualTo(4), reason: '${l.id}: Dinle-Seç için en az 4 öğe');
+          for (final letter in l.letters) {
+            expect(
+              l.wordsFor(letter).length,
+              greaterThanOrEqualTo(2),
+              reason: '${l.id}: ${letter.upper} için en az 2 kelime',
+            );
+            expect(letter.say, startsWith(letter.upper));
+          }
           final emojis = l.items.map((i) => i.emoji).toSet();
           expect(emojis.length, l.items.length, reason: '${l.id}: ders içinde aynı emoji iki kez');
           for (final i in l.items) {
@@ -57,6 +65,7 @@ void main() {
             expect(i.target.trim(), isNotEmpty);
             expect(i.source.trim(), isNotEmpty);
             expect(i.emoji.trim(), isNotEmpty);
+            if (i.syllables != null) expect(i.syllableList.join(), i.target, reason: '${i.id}: hece yazımı');
             if (i.article != null) expect(['der', 'die', 'das'], contains(i.article));
             if (i.gap != null) {
               final words = i.target.split(' ').map(GapFillActivity.core);

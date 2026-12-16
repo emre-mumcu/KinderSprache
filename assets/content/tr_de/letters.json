@@ -1,0 +1,138 @@
+{
+  "level": 0,
+  "source": "tr",
+  "target": "de",
+  "activities": [
+    "letter_cards",
+    "initial_sound",
+    "syllables",
+    "trace"
+  ],
+  "topics": [
+    {
+      "id": "letters",
+      "icon": "🔤",
+      "title": {
+        "tr": "Harfler",
+        "de": "Buchstaben"
+      },
+      "lessons": [
+        {
+          "id": "abc_1",
+          "letters": [
+            { "upper": "M", "lower": "m", "say": "M wie Maus" },
+            { "upper": "A", "lower": "a", "say": "A wie Affe" },
+            { "upper": "L", "lower": "l", "say": "L wie Löwe" },
+            { "upper": "I", "lower": "i", "say": "I wie Igel" }
+          ],
+          "items": [
+            { "id": "abc_maus", "emoji": "🐭", "de": "Maus", "tr": "fare", "syllables": "Maus" },
+            { "id": "abc_mond", "emoji": "🌙", "de": "Mond", "tr": "ay", "syllables": "Mond" },
+            { "id": "abc_melone", "emoji": "🍉", "de": "Melone", "tr": "karpuz", "syllables": "Me-lo-ne" },
+            { "id": "abc_affe", "emoji": "🐒", "de": "Affe", "tr": "maymun", "syllables": "Af-fe" },
+            { "id": "abc_apfel", "emoji": "🍎", "de": "Apfel", "tr": "elma", "syllables": "Ap-fel" },
+            { "id": "abc_ananas", "emoji": "🍍", "de": "Ananas", "tr": "ananas", "syllables": "A-na-nas" },
+            { "id": "abc_loewe", "emoji": "🦁", "de": "Löwe", "tr": "aslan", "syllables": "Lö-we" },
+            { "id": "abc_loeffel", "emoji": "🥄", "de": "Löffel", "tr": "kaşık", "syllables": "Löf-fel" },
+            { "id": "abc_luftballon", "emoji": "🎈", "de": "Luftballon", "tr": "balon", "syllables": "Luft-bal-lon" },
+            { "id": "abc_igel", "emoji": "🦔", "de": "Igel", "tr": "kirpi", "syllables": "I-gel" },
+            { "id": "abc_insel", "emoji": "🏝️", "de": "Insel", "tr": "ada", "syllables": "In-sel" },
+            { "id": "abc_insekt", "emoji": "🐞", "de": "Insekt", "tr": "böcek", "syllables": "In-sekt" }
+          ]
+        },
+        {
+          "id": "abc_2",
+          "letters": [
+            { "upper": "O", "lower": "o", "say": "O wie Oma" },
+            { "upper": "E", "lower": "e", "say": "E wie Elefant" },
+            { "upper": "S", "lower": "s", "say": "S wie Sonne" },
+            { "upper": "R", "lower": "r", "say": "R wie Rakete" }
+          ],
+          "items": [
+            { "id": "abc_oma", "emoji": "👵", "de": "Oma", "tr": "büyükanne", "syllables": "O-ma" },
+            { "id": "abc_ohr", "emoji": "👂", "de": "Ohr", "tr": "kulak", "syllables": "Ohr" },
+            { "id": "abc_orange", "emoji": "🍊", "de": "Orange", "tr": "portakal", "syllables": "O-ran-ge" },
+            { "id": "abc_elefant", "emoji": "🐘", "de": "Elefant", "tr": "fil", "syllables": "E-le-fant" },
+            { "id": "abc_ente", "emoji": "🦆", "de": "Ente", "tr": "ördek", "syllables": "En-te" },
+            { "id": "abc_erdbeere", "emoji": "🍓", "de": "Erdbeere", "tr": "çilek", "syllables": "Erd-bee-re" },
+            { "id": "abc_sonne", "emoji": "☀️", "de": "Sonne", "tr": "güneş", "syllables": "Son-ne" },
+            { "id": "abc_socke", "emoji": "🧦", "de": "Socke", "tr": "çorap", "syllables": "So-cke" },
+            { "id": "abc_sofa", "emoji": "🛋️", "de": "Sofa", "tr": "kanepe", "syllables": "So-fa" },
+            { "id": "abc_rakete", "emoji": "🚀", "de": "Rakete", "tr": "roket", "syllables": "Ra-ke-te" },
+            { "id": "abc_rose", "emoji": "🌹", "de": "Rose", "tr": "gül", "syllables": "Ro-se" },
+            { "id": "abc_roboter", "emoji": "🤖", "de": "Roboter", "tr": "robot", "syllables": "Ro-bo-ter" }
+          ]
+        },
+        {
+          "id": "abc_3",
+          "letters": [
+            { "upper": "N", "lower": "n", "say": "N wie Nase" },
+            { "upper": "T", "lower": "t", "say": "T wie Tiger" },
+            { "upper": "U", "lower": "u", "say": "U wie Uhr" },
+            { "upper": "H", "lower": "h", "say": "H wie Hund" }
+          ],
+          "items": [
+            { "id": "abc_nase", "emoji": "👃", "de": "Nase", "tr": "burun", "syllables": "Na-se" },
+            { "id": "abc_nest", "emoji": "🪺", "de": "Nest", "tr": "kuş yuvası", "syllables": "Nest" },
+            { "id": "abc_nudeln", "emoji": "🍝", "de": "Nudeln", "tr": "makarna", "syllables": "Nu-deln" },
+            { "id": "abc_tiger", "emoji": "🐯", "de": "Tiger", "tr": "kaplan", "syllables": "Ti-ger" },
+            { "id": "abc_tomate", "emoji": "🍅", "de": "Tomate", "tr": "domates", "syllables": "To-ma-te" },
+            { "id": "abc_tasse", "emoji": "☕", "de": "Tasse", "tr": "fincan", "syllables": "Tas-se" },
+            { "id": "abc_uhr", "emoji": "⌚", "de": "Uhr", "tr": "saat", "syllables": "Uhr" },
+            { "id": "abc_ufo", "emoji": "🛸", "de": "Ufo", "tr": "UFO", "syllables": "U-fo" },
+            { "id": "abc_uhu", "emoji": "🦉", "de": "Uhu", "tr": "puhu kuşu", "syllables": "U-hu" },
+            { "id": "abc_hund", "emoji": "🐶", "de": "Hund", "tr": "köpek", "syllables": "Hund" },
+            { "id": "abc_haus", "emoji": "🏠", "de": "Haus", "tr": "ev", "syllables": "Haus" },
+            { "id": "abc_hase", "emoji": "🐰", "de": "Hase", "tr": "tavşan", "syllables": "Ha-se" }
+          ]
+        },
+        {
+          "id": "abc_4",
+          "letters": [
+            { "upper": "F", "lower": "f", "say": "F wie Fisch" },
+            { "upper": "D", "lower": "d", "say": "D wie Dino" },
+            { "upper": "B", "lower": "b", "say": "B wie Ball" },
+            { "upper": "K", "lower": "k", "say": "K wie Katze" }
+          ],
+          "items": [
+            { "id": "abc_fisch", "emoji": "🐟", "de": "Fisch", "tr": "balık", "syllables": "Fisch" },
+            { "id": "abc_fuss", "emoji": "🦶", "de": "Fuß", "tr": "ayak", "syllables": "Fuß" },
+            { "id": "abc_feder", "emoji": "🪶", "de": "Feder", "tr": "tüy", "syllables": "Fe-der" },
+            { "id": "abc_dino", "emoji": "🦕", "de": "Dino", "tr": "dinozor", "syllables": "Di-no" },
+            { "id": "abc_drache", "emoji": "🐉", "de": "Drache", "tr": "ejderha", "syllables": "Dra-che" },
+            { "id": "abc_dusche", "emoji": "🚿", "de": "Dusche", "tr": "duş", "syllables": "Du-sche" },
+            { "id": "abc_ball", "emoji": "⚽", "de": "Ball", "tr": "top", "syllables": "Ball" },
+            { "id": "abc_banane", "emoji": "🍌", "de": "Banane", "tr": "muz", "syllables": "Ba-na-ne" },
+            { "id": "abc_biene", "emoji": "🐝", "de": "Biene", "tr": "arı", "syllables": "Bie-ne" },
+            { "id": "abc_katze", "emoji": "🐱", "de": "Katze", "tr": "kedi", "syllables": "Kat-ze" },
+            { "id": "abc_kuh", "emoji": "🐮", "de": "Kuh", "tr": "inek", "syllables": "Kuh" },
+            { "id": "abc_kaese", "emoji": "🧀", "de": "Käse", "tr": "peynir", "syllables": "Kä-se" }
+          ]
+        },
+        {
+          "id": "abc_5",
+          "letters": [
+            { "upper": "W", "lower": "w", "say": "W wie Wal" },
+            { "upper": "P", "lower": "p", "say": "P wie Pinguin" },
+            { "upper": "G", "lower": "g", "say": "G wie Giraffe" },
+            { "upper": "Z", "lower": "z", "say": "Z wie Zebra" }
+          ],
+          "items": [
+            { "id": "abc_wal", "emoji": "🐋", "de": "Wal", "tr": "balina", "syllables": "Wal" },
+            { "id": "abc_wolke", "emoji": "☁️", "de": "Wolke", "tr": "bulut", "syllables": "Wol-ke" },
+            { "id": "abc_wurm", "emoji": "🪱", "de": "Wurm", "tr": "solucan", "syllables": "Wurm" },
+            { "id": "abc_pinguin", "emoji": "🐧", "de": "Pinguin", "tr": "penguen", "syllables": "Pin-gu-in" },
+            { "id": "abc_pizza", "emoji": "🍕", "de": "Pizza", "tr": "pizza", "syllables": "Piz-za" },
+            { "id": "abc_pilz", "emoji": "🍄", "de": "Pilz", "tr": "mantar", "syllables": "Pilz" },
+            { "id": "abc_giraffe", "emoji": "🦒", "de": "Giraffe", "tr": "zürafa", "syllables": "Gi-raf-fe" },
+            { "id": "abc_gurke", "emoji": "🥒", "de": "Gurke", "tr": "salatalık", "syllables": "Gur-ke" },
+            { "id": "abc_gabel", "emoji": "🍴", "de": "Gabel", "tr": "çatal", "syllables": "Ga-bel" },
+            { "id": "abc_zebra", "emoji": "🦓", "de": "Zebra", "tr": "zebra", "syllables": "Ze-bra" },
+            { "id": "abc_zug", "emoji": "🚆", "de": "Zug", "tr": "tren", "syllables": "Zug" },
+            { "id": "abc_zitrone", "emoji": "🍋", "de": "Zitrone", "tr": "limon", "syllables": "Zi-tro-ne" }
+          ]
+        }
+      ]
+    }
+  ]
+}

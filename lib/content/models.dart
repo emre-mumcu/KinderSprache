@@ -12,6 +12,7 @@ class ContentItem {
     this.prompt,
     this.gap,
     this.gapOptions = const [],
+    this.syllables,
   });
 
   final String id;
@@ -33,6 +34,12 @@ class ContentItem {
   final String? gap;
   final List<String> gapOptions;
 
+  /// Hecelere bölünmüş yazım, ör. "Ba-na-ne" (Harfler bölümü).
+  final String? syllables;
+
+  /// Hece listesi; yoksa kelimenin kendisi tek hecedir.
+  List<String> get syllableList => (syllables ?? target).split('-');
+
   factory ContentItem.fromJson(Map<String, dynamic> j, String src, String tgt) => ContentItem(
     id: j['id'] as String,
     emoji: j['emoji'] as String,
@@ -42,6 +49,7 @@ class ContentItem {
     prompt: j['prompt'] as String?,
     gap: j['gap'] as String?,
     gapOptions: [for (final o in (j['options'] as List? ?? const [])) o as String],
+    syllables: j['syllables'] as String?,
   );
 }
 
@@ -104,6 +112,7 @@ class Lesson {
     required this.activities,
     this.scenes = const [],
     this.story = const [],
+    this.letters = const [],
   });
 
   /// JSON'da "activities" yoksa kullanılan varsayılan ders akışı.
@@ -116,6 +125,12 @@ class Lesson {
 
   /// Dersi açan kısa hikâye (isteğe bağlı).
   final List<StoryLine> story;
+
+  /// Harfler bölümünde bu derste öğretilen harfler.
+  final List<Letter> letters;
+
+  /// Bir harfle başlayan kelimeler (ilk kelime harfin örneğidir: "M wie Maus").
+  List<ContentItem> wordsFor(Letter l) => items.where((i) => i.target.startsWith(l.upper)).toList();
 
   factory Lesson.fromJson(
     Map<String, dynamic> j,
@@ -135,7 +150,24 @@ class Lesson {
       for (final s in (j['story'] as List? ?? const []))
         StoryLine.fromJson(s as Map<String, dynamic>, src, tgt),
     ],
+    letters: [
+      for (final l in (j['letters'] as List? ?? const [])) Letter.fromJson(l as Map<String, dynamic>),
+    ],
   );
+}
+
+/// Harfler bölümü: büyük/küçük harf ve örnekli söylenişi ("M wie Maus").
+class Letter {
+  const Letter({required this.upper, required this.lower, required this.say});
+
+  final String upper;
+  final String lower;
+
+  /// Sesli okunan örnek; ebeveyn bunu kendi sesiyle de kaydedebilir.
+  final String say;
+
+  factory Letter.fromJson(Map<String, dynamic> j) =>
+      Letter(upper: j['upper'] as String, lower: j['lower'] as String, say: j['say'] as String);
 }
 
 class Topic {
