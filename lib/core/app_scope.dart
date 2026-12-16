@@ -2,6 +2,7 @@ import 'package:flutter/widgets.dart';
 
 import '../content/content_repository.dart';
 import 'audio/audio_service.dart';
+import 'audio/voice_store.dart';
 import 'speech/speech_service.dart';
 import 'storage/profiles.dart';
 import 'storage/progress_store.dart';
@@ -15,6 +16,7 @@ class AppScope extends InheritedWidget {
     required this.progress,
     required this.speech,
     required this.profiles,
+    required this.voices,
     required super.child,
   });
 
@@ -23,6 +25,9 @@ class AppScope extends InheritedWidget {
   final ProgressStore progress;
   final SpeechService speech;
   final ProfileManager profiles;
+
+  /// Ebeveynin kendi sesiyle kayıtları.
+  final VoiceStore voices;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -36,5 +41,6 @@ class AppScope extends InheritedWidget {
       audio != oldWidget.audio ||
       progress != oldWidget.progress ||
       speech != oldWidget.speech ||
-      profiles != oldWidget.profiles;
+      profiles != oldWidget.profiles ||
+      voices != oldWidget.voices;
 }

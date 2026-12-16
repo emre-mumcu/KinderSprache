@@ -6,6 +6,7 @@ import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/theme/app_theme.dart';
 import 'profiles_section.dart';
+import 'voice_record_screen.dart';
 
 /// Ebeveyn alanı: ilerleme özeti ve ayarlar. (Yetişkinler için; metin tabanlı.)
 class ParentScreen extends StatelessWidget {
@@ -31,6 +32,18 @@ class ParentScreen extends StatelessWidget {
             padding: const EdgeInsets.all(24),
             children: [
               const ProfilesSection(),
+              const Divider(height: 40),
+              Text('Kendi sesiniz', style: text.titleLarge),
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Emoji('🎙️', size: 36),
+                title: Text('Kelimeleri ve harfleri kendi sesinizle kaydedin (${scope.voices.count} kayıt)'),
+                subtitle: const Text('Kayıtlı kelimeler cihazın sesi yerine sizin sesinizle çalınır.'),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () =>
+                    Navigator.of(context)
+                        .push(MaterialPageRoute(builder: (_) => VoiceRecordScreen(level: level))),
+              ),
               const Divider(height: 40),
               Text(
                 'İlerleme · ${scope.profiles.activeProfile.avatar} ${scope.profiles.activeProfile.name} · Seviye ${level.level}',

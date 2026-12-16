@@ -3,6 +3,7 @@ import 'package:flutter_tts/flutter_tts.dart';
 
 import '../i18n/phrases.dart';
 import 'sfx.dart';
+import 'voice_store.dart';
 
 export 'sfx.dart' show Sfx;
 
@@ -28,7 +29,10 @@ abstract class AudioService {
 
 /// Cihazın metin okuma (TTS) motorunu kullanır; çevrimdışı çalışır.
 class TtsAudioService extends AudioService {
-  TtsAudioService({this.speechRate = 0.45});
+  TtsAudioService({this.speechRate = 0.45, this.voices});
+
+  /// Ebeveyn kayıtları: kayıtlı metin TTS yerine kayıttan çalınır.
+  final VoiceStore? voices;
 
   /// 0.0–1.0; çocuklar için yavaş tutulur.
   double speechRate;
@@ -67,6 +71,10 @@ class TtsAudioService extends AudioService {
 
   @override
   Future<void> speak(String text, {required String lang}) async {
+    if (voices != null) {
+      await stop();
+      if (await voices!.play(lang, text)) return;
+    }
     await _init();
     if (_unsupported) return;
     try {
@@ -86,6 +94,7 @@ class TtsAudioService extends AudioService {
 
   @override
   Future<void> stop() async {
+    await voices?.stopPlayback();
     if (!_ready) return;
     try {
       await _tts.stop();
