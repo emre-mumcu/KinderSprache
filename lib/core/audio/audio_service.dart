@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_tts/flutter_tts.dart';
 
+import '../i18n/phrases.dart';
 import 'sfx.dart';
 
 export 'sfx.dart' show Sfx;
@@ -14,10 +15,19 @@ abstract class AudioService {
 
   /// Kısa ses efekti (doğru, yanlış…).
   Future<void> effect(Sfx s, {bool wait = true});
+
+  /// Öğrenilen dilin kodu ("de", "en"); etkin profilin dil çiftinden gelir.
+  String targetLang = 'de';
+
+  /// Metni öğrenilen dilde okur.
+  Future<void> speakTarget(String text) => speak(text, lang: targetLang);
+
+  /// Öğrenilen dildeki kalıp sözler (övgü, "bir daha"…).
+  Phrases get phrases => Phrases.of(targetLang);
 }
 
 /// Cihazın metin okuma (TTS) motorunu kullanır; çevrimdışı çalışır.
-class TtsAudioService implements AudioService {
+class TtsAudioService extends AudioService {
   TtsAudioService({this.speechRate = 0.45});
 
   /// 0.0–1.0; çocuklar için yavaş tutulur.
@@ -31,7 +41,7 @@ class TtsAudioService implements AudioService {
   bool _ready = false;
   bool _unsupported = false;
 
-  static const _locales = {'de': 'de-DE', 'tr': 'tr-TR', 'en': 'en-US'};
+  static const _locales = {'de': 'de-DE', 'tr': 'tr-TR', 'en': 'en-GB'};
 
   Future<void> _init() async {
     if (_ready || _unsupported) return;

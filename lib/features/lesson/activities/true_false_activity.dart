@@ -69,7 +69,7 @@ class _TrueFalseActivityState extends State<TrueFalseActivity> {
     if (mounted) await _speakStatement();
   }
 
-  Future<void> _speakStatement() => _audio.speak(_spoken.target, lang: 'de');
+  Future<void> _speakStatement() => _audio.speakTarget(_spoken.target);
 
   Future<void> _answer(bool saysTrue) async {
     if (_busy) return;
@@ -79,14 +79,14 @@ class _TrueFalseActivityState extends State<TrueFalseActivity> {
       _correct++;
       setState(() => _revealed = true);
       await _audio.effect(Sfx.correct);
-      await _audio.speak(randomPraise(), lang: 'de');
+      await _audio.speakTarget(_audio.phrases.randomPraise());
     } else {
       setState(() {
         _shake++;
         _revealed = true;
       });
       await _audio.effect(Sfx.wrong);
-      await _audio.speak(_picture.target, lang: 'de');
+      await _audio.speakTarget(_picture.target);
       await Future<void>.delayed(const Duration(milliseconds: 600));
     }
     await Future<void>.delayed(const Duration(milliseconds: 400));

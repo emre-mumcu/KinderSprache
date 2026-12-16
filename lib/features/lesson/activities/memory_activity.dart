@@ -52,13 +52,13 @@ class _MemoryActivityState extends State<MemoryActivity> {
     final item = _cards[i];
     if (_open.length < 2) {
       await _audio.effect(Sfx.flip);
-      _audio.speak(item.target, lang: 'de');
+      _audio.speakTarget(item.target);
       return;
     }
     _busy = true;
     final first = _cards[_open.first];
     await _audio.effect(Sfx.flip);
-    await _audio.speak(item.target, lang: 'de');
+    await _audio.speakTarget(item.target);
     if (!mounted) return;
     if (first.id == item.id) {
       setState(() {
@@ -67,12 +67,12 @@ class _MemoryActivityState extends State<MemoryActivity> {
       });
       if (_matched.length == _cards.length ~/ 2) {
         await _audio.effect(Sfx.success);
-        await _audio.speak('Super! Alle gefunden!', lang: 'de');
+        await _audio.speakTarget(_audio.phrases.allFound);
         if (mounted) widget.onDone(const ActivityResult(0, 0));
         return;
       }
       await _audio.effect(Sfx.correct);
-      await _audio.speak(randomPraise(), lang: 'de');
+      await _audio.speakTarget(_audio.phrases.randomPraise());
     } else {
       await Future<void>.delayed(const Duration(milliseconds: 700));
       if (!mounted) return;

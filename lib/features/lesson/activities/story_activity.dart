@@ -55,7 +55,7 @@ class _StoryActivityState extends State<StoryActivity> {
     if (mounted) await _speakLine();
   }
 
-  Future<void> _speakLine() => _audio.speak(_line.target, lang: 'de');
+  Future<void> _speakLine() => _audio.speakTarget(_line.target);
 
   void _next() {
     if (_index + 1 >= _lines.length) {
@@ -112,7 +112,7 @@ class _StoryActivityState extends State<StoryActivity> {
                   children: [
                     for (var i = 0; i <= _index; i++)
                       GestureDetector(
-                        onTap: () => _audio.speak(_lines[i].target, lang: 'de'),
+                        onTap: () => _audio.speakTarget(_lines[i].target),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 250),
                           margin: const EdgeInsets.only(bottom: 10),

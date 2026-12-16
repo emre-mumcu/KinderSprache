@@ -20,4 +20,18 @@ void main() {
     await m.remove(p2.id);
     expect(m.profiles.length, 1);
   });
+
+  test('Profiller: her dil çiftinin ilerlemesi ayrı, dil değişince eski ilerleme kalır', () async {
+    SharedPreferences.setMockInitialValues({'progress_v1': '{"lessons":{"greetings_1":3}}'});
+    final m = await ProfileManager.load();
+    final p = m.activeProfile;
+
+    await m.update(p.id, avatar: p.avatar, name: p.name, pair: 'tr_en');
+    expect(m.activeProfile.pair, 'tr_en');
+    expect(m.progress.totalStars, 0); // İngilizce sıfırdan başlar
+    await m.progress.recordLesson('greetings_1', 2);
+
+    await m.update(p.id, avatar: p.avatar, name: p.name, pair: 'tr_de');
+    expect(m.progress.starsFor('greetings_1'), 3); // Almanca ilerleme yerinde
+  });
 }

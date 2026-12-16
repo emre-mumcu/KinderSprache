@@ -3,23 +3,43 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../content/language_pairs.dart';
 import 'progress_store.dart';
 
 /// Bir çocuk profili. Ad yalnızca cihazda saklanır.
 class Profile {
-  const Profile({required this.id, required this.avatar, required this.name});
+  const Profile({
+    required this.id,
+    required this.avatar,
+    required this.name,
+    this.pair = LanguagePair.defaultId,
+  });
 
   final String id;
   final String avatar;
   final String name;
 
-  /// İlk profil eski sürümün anahtarını kullanır (ilerleme kaybolmaz).
-  String get storageKey => id == 'p1' ? ProgressStore.defaultKey : '${ProgressStore.defaultKey}_$id';
+  /// Öğrenilen dil çifti, ör. "tr_de".
+  final String pair;
 
-  Map<String, dynamic> toJson() => {'id': id, 'avatar': avatar, 'name': name};
+  /// İlerleme deposunun anahtarı. Her dil çiftinin ilerlemesi ayrı tutulur.
+  String get storageKey => storageKeyFor(pair);
 
-  static Profile fromJson(Map<String, dynamic> j) =>
-      Profile(id: j['id'] as String, avatar: j['avatar'] as String, name: j['name'] as String? ?? '');
+  /// İlk profil eski sürümün anahtarını kullanır; Almanca da eski anahtarda kalır
+  /// (güncellemeden sonra ilerleme kaybolmaz).
+  String storageKeyFor(String pair) {
+    final base = id == 'p1' ? ProgressStore.defaultKey : '${ProgressStore.defaultKey}_$id';
+    return pair == LanguagePair.defaultId ? base : '${base}_$pair';
+  }
+
+  Map<String, dynamic> toJson() => {'id': id, 'avatar': avatar, 'name': name, 'pair': pair};
+
+  static Profile fromJson(Map<String, dynamic> j) => Profile(
+    id: j['id'] as String,
+    avatar: j['avatar'] as String,
+    name: j['name'] as String? ?? '',
+    pair: j['pair'] as String? ?? LanguagePair.defaultId,
+  );
 }
 
 /// Profilleri ve etkin profilin ilerleme deposunu yönetir.
@@ -72,22 +92,31 @@ class ProfileManager extends ChangeNotifier {
     await _save();
   }
 
-  Future<Profile> add({required String avatar, required String name}) async {
+  Future<Profile> add({
+    required String avatar,
+    required String name,
+    String pair = LanguagePair.defaultId,
+  }) async {
     var n = _profiles.length + 1;
     while (_profiles.any((p) => p.id == 'p$n')) {
       n++;
     }
-    final p = Profile(id: 'p$n', avatar: avatar, name: name.trim());
+    final p = Profile(id: 'p$n', avatar: avatar, name: name.trim(), pair: pair);
     _profiles.add(p);
     notifyListeners();
     await _save();
     return p;
   }
 
-  Future<void> update(String id, {required String avatar, required String name}) async {
+  Future<void> update(String id, {required String avatar, required String name, String? pair}) async {
     final i = _profiles.indexWhere((p) => p.id == id);
     if (i < 0) return;
-    _profiles[i] = Profile(id: id, avatar: avatar, name: name.trim());
+    final old = _profiles[i];
+    _profiles[i] = Profile(id: id, avatar: avatar, name: name.trim(), pair: pair ?? old.pair);
+    // Etkin profilin dili değiştiyse o dilin ilerleme deposuna geç.
+    if (id == _activeId && _profiles[i].pair != old.pair) {
+      _active = await ProgressStore.load(key: _profiles[i].storageKey);
+    }
     notifyListeners();
     await _save();
   }
@@ -97,7 +126,9 @@ class ProfileManager extends ChangeNotifier {
     if (_profiles.length <= 1) return;
     final p = _profiles.firstWhere((p) => p.id == id);
     _profiles.remove(p);
-    await _prefs?.remove(p.storageKey);
+    for (final lp in LanguagePair.all) {
+      await _prefs?.remove(p.storageKeyFor(lp.id));
+    }
     if (_activeId == id) {
       await select(_profiles.first.id);
     } else {

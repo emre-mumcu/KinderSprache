@@ -16,7 +16,7 @@ Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) i
 | **9** ✅ | Seviye 2 "Fiiller" teması; çoklu çocuk profili (Kim oynuyor? ekranı, ebeveyn alanında profil yönetimi) | – | Kardeşler aynı cihazda |
 | **10** ✅ | Seviye 3 (Perfekt, sıfatlar, dativ kalıpları, Mülltrennung, görüş bildirme) + Hikâye aktivitesi | – | Seviye 3 |
 | **11** ✅ | Seviye 4 (görev fiilleri, weil/dass/wenn/obwohl/ob, Präteritum masalları, medya güvenliği) ve Seviye 5 (sunum, du/Sie ve resmî e-posta, tartışma, staj) + Boşluk doldurma aktivitesi | – | Seviye 4–5 |
-| **12** | Yeni dil çiftleri (ör. tr_en), dil çifti seçimi | – | – |
+| **12** ✅ | Dil çifti altyapısı (profil başına dil, dil başına ayrı ilerleme, hedef dilde övgüler) + tr_en Seviye 1 (15 tema, 30 ders) | – | İngilizce Seviye 1 |
 
 ## Token/limit dostu çalışma kuralları
 - Her fazda yalnızca o fazın dosyaları yazılır; mevcut dosyalar gerektiğinde kısmi okunur.

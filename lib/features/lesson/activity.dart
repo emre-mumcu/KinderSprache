@@ -23,11 +23,6 @@ int starsForScore(int correct, int total) {
   return 1;
 }
 
-final _rnd = math.Random();
-const _praise = ['Super!', 'Toll!', 'Richtig!', 'Prima!', 'Klasse!', 'Sehr gut!'];
-
-String randomPraise() => _praise[_rnd.nextInt(_praise.length)];
-
 /// Yanlış cevapta kartı hafifçe sallar. [trigger] her artışta animasyon oynar.
 class Shake extends StatelessWidget {
   const Shake({super.key, required this.trigger, required this.child});

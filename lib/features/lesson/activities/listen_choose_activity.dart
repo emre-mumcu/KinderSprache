@@ -75,11 +75,9 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
     if (mounted) await _speakPrompt();
   }
 
-  /// İsimlerde "Wo ist der Stift?" sorusu, diğerlerinde ifadenin kendisi.
-  String get _promptText =>
-      _target.prompt ?? (_target.article != null ? 'Wo ist ${_target.target}?' : _target.target);
+  String get _promptText => _audio.phrases.questionFor(_target);
 
-  Future<void> _speakPrompt() => _audio.speak(_promptText, lang: 'de');
+  Future<void> _speakPrompt() => _audio.speakTarget(_promptText);
 
   Future<void> _onTap(ContentItem item) async {
     if (_solved || _wrong.contains(item.id)) return;
@@ -88,7 +86,7 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
       if (!_missed) _correct++;
       _results[_target.id] = !_missed;
       await _audio.effect(Sfx.correct);
-      await _audio.speak(randomPraise(), lang: 'de');
+      await _audio.speakTarget(_audio.phrases.randomPraise());
       await Future<void>.delayed(const Duration(milliseconds: 400));
       if (!mounted) return;
       if (_round + 1 >= _queue.length) {
@@ -107,7 +105,7 @@ class _ListenChooseActivityState extends State<ListenChooseActivity> {
         _shakes[item.id] = (_shakes[item.id] ?? 0) + 1;
       });
       await _audio.effect(Sfx.wrong);
-      await _audio.speak('Nochmal!', lang: 'de');
+      await _audio.speakTarget(_audio.phrases.again);
       if (mounted && !_solved) await _speakPrompt();
     }
   }

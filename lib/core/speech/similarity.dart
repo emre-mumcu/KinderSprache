@@ -1,6 +1,9 @@
 import 'dart:math' as math;
 
-const _fillers = {'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'bitte'};
+const _fillers = {
+  'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem', 'bitte', // Almanca
+  'the', 'a', 'an', 'please', // İngilizce
+};
 
 /// Küçük harf, noktalama yok, artikel ve dolgu sözcükleri atılmış hali.
 String normalizeSpeech(String s) {

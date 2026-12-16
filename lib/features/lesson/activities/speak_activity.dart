@@ -75,7 +75,7 @@ class _SpeakActivityState extends State<SpeakActivity> {
     if (mounted) await _speakTarget();
   }
 
-  Future<void> _speakTarget() => _audio.speak(_item.target, lang: 'de');
+  Future<void> _speakTarget() => _audio.speakTarget(_item.target);
 
   Future<void> _onMic() async {
     if (_phase == _Phase.listening) {
@@ -85,7 +85,7 @@ class _SpeakActivityState extends State<SpeakActivity> {
     if (_phase == _Phase.success) return;
     await _audio.stop();
     setState(() => _phase = _Phase.listening);
-    final heard = await _speech.listenOnce(lang: 'de');
+    final heard = await _speech.listenOnce(lang: _audio.targetLang);
     if (!mounted) return;
     final score = bestSimilarity(_item.target, heard);
     _attempts++;
@@ -93,19 +93,19 @@ class _SpeakActivityState extends State<SpeakActivity> {
     if (score >= 0.6 || _attempts >= 3) {
       setState(() => _phase = _Phase.success);
       await _audio.effect(Sfx.correct);
-      await _audio.speak(score >= 0.6 ? randomPraise() : 'Gut gemacht!', lang: 'de');
+      await _audio.speakTarget(score >= 0.6 ? _audio.phrases.randomPraise() : _audio.phrases.wellDone);
       await Future<void>.delayed(const Duration(milliseconds: 500));
       _next();
     } else if (score >= 0.4) {
       setState(() => _phase = _Phase.close);
       await _audio.effect(Sfx.wrong);
-      await _audio.speak('Fast! Nochmal!', lang: 'de');
+      await _audio.speakTarget(_audio.phrases.almost);
     } else {
       setState(() => _phase = _Phase.retry);
       if (heard.isEmpty) {
         await _audio.speak('Seni duyamadım. Bir daha dene.', lang: 'tr');
       } else {
-        await _audio.speak('Hör gut zu!', lang: 'de');
+        await _audio.speakTarget(_audio.phrases.listenCarefully);
         if (mounted) await _speakTarget();
       }
     }

@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:kindersprache/content/language_pairs.dart';
 import 'package:kindersprache/content/models.dart';
 import 'package:kindersprache/features/lesson/activities/gap_fill_activity.dart';
 
@@ -13,13 +14,28 @@ void main() {
       .where((f) => f.path.endsWith('.json'))
       .toList();
 
-  test("Öğe id'leri seviyeler arasında benzersiz (aralıklı tekrar anahtarı)", () {
+  // Her dil çiftinin ilerlemesi ayrı saklandığından benzersizlik dil çifti içinde aranır.
+  test("Öğe id'leri bir dil çiftinin seviyeleri arasında benzersiz (aralıklı tekrar anahtarı)", () {
     final seen = <String, String>{};
     for (final file in files) {
+      final pair = file.parent.path;
       final level = LevelContent.fromJson(jsonDecode(file.readAsStringSync()) as Map<String, dynamic>);
       for (final id in level.items.keys) {
-        expect(seen[id], isNull, reason: '$id hem ${seen[id]} hem ${file.path} içinde');
-        seen[id] = file.path;
+        final key = '$pair/$id';
+        expect(seen[key], isNull, reason: '$id hem ${seen[key]} hem ${file.path} içinde');
+        seen[key] = file.path;
+      }
+    }
+  });
+
+  test('Her dil çiftinin klasöründe tanımlı seviyelerin dosyası var', () {
+    for (final lp in LanguagePair.all) {
+      for (final n in lp.levels) {
+        expect(
+          File('assets/content/${lp.id}/level_$n.json').existsSync(),
+          isTrue,
+          reason: '${lp.id} seviye $n',
+        );
       }
     }
   });

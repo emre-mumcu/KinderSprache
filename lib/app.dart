@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'content/content_repository.dart';
+import 'content/language_pairs.dart';
 import 'core/app_scope.dart';
 import 'core/audio/audio_service.dart';
 import 'core/speech/speech_service.dart';
@@ -20,7 +21,7 @@ class KinderSpracheApp extends StatefulWidget {
 }
 
 class _KinderSpracheAppState extends State<KinderSpracheApp> {
-  final _content = ContentRepository();
+  final _contents = <String, ContentRepository>{};
   final _audio = TtsAudioService();
   final _speech = SttSpeechService();
   late ProgressStore _progress;
@@ -45,6 +46,13 @@ class _KinderSpracheAppState extends State<KinderSpracheApp> {
       _bind(next);
     }
     setState(() {});
+  }
+
+  /// Etkin profilin dil çiftinin içeriği (dil başına bir kez yüklenir).
+  ContentRepository get _content {
+    final pair = LanguagePair.byId(widget.profiles.activeProfile.pair);
+    _audio.targetLang = pair.target;
+    return _contents.putIfAbsent(pair.id, () => ContentRepository(pair: pair));
   }
 
   void _applySettings() {

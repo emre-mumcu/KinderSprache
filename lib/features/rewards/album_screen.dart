@@ -52,7 +52,7 @@ class AlbumScreen extends StatelessWidget {
                   children: [
                     for (final (i, t) in topics.indexed)
                       GestureDetector(
-                        onTap: earned.contains(t) ? () => scope.audio.speak(t.titleTarget, lang: 'de') : null,
+                        onTap: earned.contains(t) ? () => scope.audio.speakTarget(t.titleTarget) : null,
                         child: Container(
                           alignment: Alignment.center,
                           decoration: BoxDecoration(

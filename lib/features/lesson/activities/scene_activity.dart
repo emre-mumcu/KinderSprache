@@ -77,12 +77,12 @@ class _SceneActivityState extends State<SceneActivity> {
   /// Karakterin cümlesini, ardından seçenekleri vurgulayarak okur.
   Future<void> _playScene() async {
     final token = ++_token;
-    await _audio.speak(_scene.target, lang: 'de');
+    await _audio.speakTarget(_scene.target);
     for (final o in _options) {
       if (!mounted || token != _token || _solved) return;
       if (_wrong.contains(o.id)) continue;
       setState(() => _reading = o.id);
-      await _audio.speak(o.target, lang: 'de');
+      await _audio.speakTarget(o.target);
     }
     if (mounted && token == _token) setState(() => _reading = null);
   }
@@ -97,9 +97,9 @@ class _SceneActivityState extends State<SceneActivity> {
       });
       if (!_missed) _correct++;
       _results[_scene.correct.id] = !_missed;
-      await _audio.speak(item.target, lang: 'de');
+      await _audio.speakTarget(item.target);
       await _audio.effect(Sfx.correct);
-      await _audio.speak(randomPraise(), lang: 'de');
+      await _audio.speakTarget(_audio.phrases.randomPraise());
       await Future<void>.delayed(const Duration(milliseconds: 400));
       if (!mounted) return;
       if (_round + 1 >= _scenes.length) {
@@ -119,7 +119,7 @@ class _SceneActivityState extends State<SceneActivity> {
         _shakes[item.id] = (_shakes[item.id] ?? 0) + 1;
       });
       await _audio.effect(Sfx.wrong);
-      await _audio.speak('Nochmal!', lang: 'de');
+      await _audio.speakTarget(_audio.phrases.again);
       if (mounted && !_solved) _playScene();
     }
   }

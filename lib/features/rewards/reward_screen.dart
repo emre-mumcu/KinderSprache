@@ -41,7 +41,7 @@ class _RewardScreenState extends State<RewardScreen> with SingleTickerProviderSt
   Future<void> _celebrate() async {
     final audio = AppScope.of(context).audio;
     await audio.effect(Sfx.success);
-    await audio.speak('Super gemacht!', lang: 'de');
+    await audio.speakTarget(audio.phrases.greatJob);
     if (mounted) {
       await audio.speak('${widget.stars} yıldız kazandın!', lang: 'tr');
     }

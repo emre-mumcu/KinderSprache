@@ -83,7 +83,7 @@ class _SentenceBuildActivityState extends State<SentenceBuildActivity> {
     if (mounted) await _speakSentence();
   }
 
-  Future<void> _speakSentence() => _audio.speak(_item.target, lang: 'de');
+  Future<void> _speakSentence() => _audio.speakTarget(_item.target);
 
   Future<void> _onTile(int wordIndex) async {
     if (_placed >= _words.length || wordIndex < _placed) return;
@@ -97,14 +97,14 @@ class _SentenceBuildActivityState extends State<SentenceBuildActivity> {
         _placed++;
       });
       if (_placed < _words.length) {
-        _audio.speak(_words[_placed - 1], lang: 'de');
+        _audio.speakTarget(_words[_placed - 1]);
         return;
       }
       if (!_missed) _correct++;
       _results[_item.id] = !_missed;
       await _speakSentence();
       await _audio.effect(Sfx.correct);
-      await _audio.speak(randomPraise(), lang: 'de');
+      await _audio.speakTarget(_audio.phrases.randomPraise());
       if (!mounted) return;
       if (_round + 1 >= _queue.length) {
         widget.onDone(ActivityResult(_correct, _queue.length, _results));

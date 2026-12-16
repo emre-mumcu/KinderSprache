@@ -58,7 +58,7 @@ class _ArticleSortActivityState extends State<ArticleSortActivity> {
     if (mounted) await _speakNoun();
   }
 
-  Future<void> _speakNoun() => _audio.speak(_noun, lang: 'de');
+  Future<void> _speakNoun() => _audio.speakTarget(_noun);
 
   Future<void> _answer(String article) async {
     if (_busy || _solved) return;
@@ -67,9 +67,9 @@ class _ArticleSortActivityState extends State<ArticleSortActivity> {
       setState(() => _solved = true);
       if (!_missed) _correct++;
       _results[_item.id] = !_missed;
-      await _audio.speak(_item.target, lang: 'de');
+      await _audio.speakTarget(_item.target);
       await _audio.effect(Sfx.correct);
-      await _audio.speak(randomPraise(), lang: 'de');
+      await _audio.speakTarget(_audio.phrases.randomPraise());
       await Future<void>.delayed(const Duration(milliseconds: 300));
       if (!mounted) return;
       if (_round + 1 >= _queue.length) {
@@ -89,7 +89,7 @@ class _ArticleSortActivityState extends State<ArticleSortActivity> {
         _shake++;
       });
       await _audio.effect(Sfx.wrong);
-      await _audio.speak('Nochmal!', lang: 'de');
+      await _audio.speakTarget(_audio.phrases.again);
       _busy = false;
     }
   }

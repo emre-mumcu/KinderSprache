@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/emoji.dart';
 
-import '../../content/content_repository.dart';
 import '../../content/models.dart';
 import '../../core/app_scope.dart';
 import '../../core/storage/progress_store.dart';
@@ -50,7 +49,7 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _switchLevel(int delta) {
-    const levels = ContentRepository.availableLevels;
+    final levels = AppScope.of(context).content.availableLevels;
     final i = levels.indexOf(_level) + delta;
     if (i < 0 || i >= levels.length) return;
     setState(() {
@@ -96,7 +95,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Future<void> _openParent(LevelContent level) async {
     if (!await showParentGate(context) || !mounted) return;
     await Navigator.of(context).push(MaterialPageRoute(builder: (_) => ParentScreen(level: level)));
-    if (mounted) setState(() => _future = _load(_level)); // "hepsini aç" değişmiş olabilir
+    if (!mounted) return;
+    // "Hepsini aç" ya da profilin öğrendiği dil değişmiş olabilir.
+    final levels = AppScope.of(context).content.availableLevels;
+    setState(() {
+      if (!levels.contains(_level)) _level = levels.first;
+      _future = _load(_level);
+    });
   }
 
   @override
@@ -104,7 +109,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final text = Theme.of(context).textTheme;
     final profiles = AppScope.of(context).profiles;
     final progress = AppScope.of(context).progress;
-    const levels = ContentRepository.availableLevels;
+    final levels = AppScope.of(context).content.availableLevels;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -149,7 +154,15 @@ class _HomeScreenState extends State<HomeScreen> {
                             _Arrow('◀️', enabled: _level != levels.first, onTap: () => _switchLevel(-1)),
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 12),
-                            child: Text('Seviye $_level', style: text.headlineMedium),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                // Öğrenilen dilin bayrağı (ebeveyn alanından profil başına seçilir).
+                                Emoji(AppScope.of(context).content.pair.flag, size: 36),
+                                const SizedBox(width: 8),
+                                Text('Seviye $_level', style: text.headlineMedium),
+                              ],
+                            ),
                           ),
                           if (levels.length > 1)
                             _Arrow('▶️', enabled: _level != levels.last, onTap: () => _switchLevel(1)),
@@ -190,7 +203,9 @@ class _HomeScreenState extends State<HomeScreen> {
                             child: Mascot(
                               message: levelLocked
                                   ? 'Önce Seviye ${_level - 1}\'i bitir!'
-                                  : (due > 0 ? 'Tekrar zamanı! 🔁' : 'Hallo! Komm, wir spielen!'),
+                                  : (due > 0
+                                        ? 'Tekrar zamanı! 🔁'
+                                        : AppScope.of(context).audio.phrases.welcome),
                             ),
                           ),
                           Badge(

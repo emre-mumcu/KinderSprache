@@ -81,7 +81,7 @@ class _GapFillActivityState extends State<GapFillActivity> {
       if (!_missed) _correct++;
       _results[_item.id] = !_missed;
       await _audio.effect(Sfx.correct);
-      await _audio.speak(_item.target, lang: 'de');
+      await _audio.speakTarget(_item.target);
       await Future<void>.delayed(const Duration(milliseconds: 500));
       if (!mounted) return;
       if (_round + 1 >= _queue.length) {
@@ -186,7 +186,7 @@ class _GapFillActivityState extends State<GapFillActivity> {
             color: AppColors.star,
             semanticLabel: 'Cümleyi dinle',
             // Cevabı ele vermemek için cümle yalnızca çözüldükten sonra okunur.
-            onTap: _solved ? () => _audio.speak(_item.target, lang: 'de') : null,
+            onTap: _solved ? () => _audio.speakTarget(_item.target) : null,
           ),
         ),
       ],

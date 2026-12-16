@@ -31,7 +31,7 @@ class _TopicScreenState extends State<TopicScreen> {
     super.didChangeDependencies();
     if (!_spoken) {
       _spoken = true;
-      AppScope.of(context).audio.speak(widget.topic.titleTarget, lang: 'de');
+      AppScope.of(context).audio.speakTarget(widget.topic.titleTarget);
     }
   }
 
@@ -59,7 +59,7 @@ class _TopicScreenState extends State<TopicScreen> {
                   const SizedBox(width: AppSizes.gap),
                   Flexible(
                     child: GestureDetector(
-                      onTap: () => audio.speak(topic.titleTarget, lang: 'de'),
+                      onTap: () => audio.speakTarget(topic.titleTarget),
                       child: Text(
                         '${topic.icon}  ${topic.titleTarget}',
                         style: Theme.of(context).textTheme.headlineMedium,

@@ -47,7 +47,7 @@ class _FlashcardActivityState extends State<FlashcardActivity> {
     if (mounted) await _speakTarget();
   }
 
-  Future<void> _speakTarget() => _audio.speak(_item.target, lang: 'de');
+  Future<void> _speakTarget() => _audio.speakTarget(_item.target);
 
   Future<void> _speakSource() async {
     setState(() => _showSource = true);

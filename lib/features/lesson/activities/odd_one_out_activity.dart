@@ -73,7 +73,7 @@ class _OddOneOutActivityState extends State<OddOneOutActivity> {
 
   Future<void> _intro() async {
     await _audio.speak('Hangisi diğerlerine benzemiyor?', lang: 'tr');
-    if (mounted) await _audio.speak('Was passt nicht?', lang: 'de');
+    if (mounted) await _audio.speakTarget(_audio.phrases.oddOneOut);
   }
 
   Future<void> _onTap(ContentItem item) async {
@@ -81,9 +81,9 @@ class _OddOneOutActivityState extends State<OddOneOutActivity> {
     if (item.id == _odd.id) {
       setState(() => _solved = true);
       if (!_missed) _correct++;
-      await _audio.speak(item.target, lang: 'de');
+      await _audio.speakTarget(item.target);
       await _audio.effect(Sfx.correct);
-      await _audio.speak(randomPraise(), lang: 'de');
+      await _audio.speakTarget(_audio.phrases.randomPraise());
       if (!mounted) return;
       if (_round + 1 >= _odds.length) {
         widget.onDone(ActivityResult(_correct, _odds.length));
@@ -93,7 +93,7 @@ class _OddOneOutActivityState extends State<OddOneOutActivity> {
         _round++;
         _setupRound();
       });
-      _audio.speak('Was passt nicht?', lang: 'de');
+      _audio.speakTarget(_audio.phrases.oddOneOut);
     } else {
       setState(() {
         _missed = true;
@@ -101,7 +101,7 @@ class _OddOneOutActivityState extends State<OddOneOutActivity> {
         _shakes[item.id] = (_shakes[item.id] ?? 0) + 1;
       });
       await _audio.effect(Sfx.wrong);
-      await _audio.speak(item.target, lang: 'de');
+      await _audio.speakTarget(item.target);
     }
   }
 

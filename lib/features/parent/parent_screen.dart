@@ -76,7 +76,7 @@ class ParentScreen extends StatelessWidget {
                 trailing: IconButton(
                   icon: const Icon(Icons.volume_up),
                   tooltip: 'Sesi dene',
-                  onPressed: () => scope.audio.speak('Guten Morgen! Wie geht es dir?', lang: 'de'),
+                  onPressed: () => scope.audio.speakTarget(scope.audio.phrases.sample),
                 ),
               ),
               SwitchListTile(
@@ -111,9 +111,9 @@ class ParentScreen extends StatelessWidget {
               const SizedBox(height: 8),
               const Text(
                 'Ses gelmiyorsa veya kalitesizse: Ayarlar → Genel yönetim → Dil ve giriş → Metin okuma '
-                '(TTS) bölümünden "Google Metin Okuma" motorunu seçin ve Almanca + Türkçe ses verilerini indirin.\n\n'
+                '(TTS) bölümünden "Google Metin Okuma" motorunu seçin ve öğrenilen dilin (Almanca / İngilizce) ve Türkçenin ses verilerini indirin.\n\n'
                 'Önerilen kullanım: günde 10–15 dakika, mümkünse birlikte. Yeni kelimeleri gün içinde '
-                'Almanca kullanmaya teşvik edin.',
+                'öğrenilen dilde kullanmaya teşvik edin.',
               ),
               const SizedBox(height: 16),
               Text('Lisanslar', style: text.titleLarge),

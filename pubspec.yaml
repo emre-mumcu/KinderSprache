@@ -65,6 +65,7 @@ flutter:
 
   assets:
     - assets/content/tr_de/
+    - assets/content/tr_en/
     - assets/images/openmoji/
     - assets/sfx/
 
