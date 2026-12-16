@@ -4,9 +4,9 @@ Her faz küçük, bağımsız ve tek bir commit (veya birkaç küçük commit) i
 
 | Faz | Kapsam | Harici paket | Çıktı |
 |---|---|---|---|
-| **0** | Analiz, pedagoji, tasarım, yol haritası dokümanları; `.gitignore`; README | – | `docs/` |
-| **1** | Flutter proje iskeleti (tüm platformlar), tema, klasör yapısı, ana ekran (seviye haritası, sahte veri), ortak widget'lar (BigButton, PictureCard, Mascot) | – | Açılan, gezilebilen uygulama |
-| **2** | İçerik modeli + JSON yükleyici; Seviye 1'in ilk 3 teması (Merhaba, Acil ihtiyaçlar, Öğretmen diyor ki); Kartlar aktivitesi; sesli okuma | `flutter_tts` | Kartlarla sesli kelime öğrenme |
+| **0** ✅ | Analiz, pedagoji, tasarım, yol haritası dokümanları; `.gitignore`; README | – | `docs/` |
+| **1** ✅ | Flutter proje iskeleti (tüm platformlar), tema, klasör yapısı, ana ekran (seviye haritası, sahte veri), ortak widget'lar (BigButton, PictureCard, Mascot) | – | Açılan, gezilebilen uygulama |
+| **2** ✅ | İçerik modeli + JSON yükleyici; Seviye 1'in ilk 3 teması (Merhaba, Acil ihtiyaçlar, Öğretmen diyor ki); Kartlar aktivitesi; sesli okuma | `flutter_tts` | Kartlarla sesli kelime öğrenme |
 | **3** | Ders oynatıcı, Dinle-Seç ve Doğru mu? aktiviteleri, ödül ekranı, yıldızlar, ilerleme kaydı | `shared_preferences` | Oynanabilir ilk dersler |
 | **4** | Söyle aktivitesi (konuşma tanıma, esnek değerlendirme), mikrofon izinleri | `speech_to_text` | Sesli cevap verme |
 | **5** | Hafıza ve Sahne (diyalog) aktiviteleri; Seviye 1 içeriğinin tamamlanması (15 tema) | – | Seviye 1 tamam |

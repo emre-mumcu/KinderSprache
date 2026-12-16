@@ -1,20 +1,39 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../content/demo_topics.dart';
+import '../../content/models.dart';
+import '../../core/app_scope.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/widgets/big_button.dart';
 import '../../core/widgets/mascot.dart';
+import '../lesson/activities/flashcard_activity.dart';
 
 /// Tema ekranı: dersler büyük numaralı butonlar olarak listelenir.
-/// Faz 3'te ders oynatıcıya bağlanacak.
-class TopicScreen extends StatelessWidget {
+class TopicScreen extends StatefulWidget {
   const TopicScreen({super.key, required this.topic});
 
-  final TopicPreview topic;
+  final Topic topic;
+
+  @override
+  State<TopicScreen> createState() => _TopicScreenState();
+}
+
+class _TopicScreenState extends State<TopicScreen> {
+  static const _numbers = ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '5️⃣', '6️⃣', '7️⃣', '8️⃣', '9️⃣'];
+  bool _spoken = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (!_spoken) {
+      _spoken = true;
+      AppScope.of(context).audio.speak(widget.topic.titleTarget, lang: 'de');
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    const lessons = ['1️⃣', '2️⃣', '3️⃣'];
+    final topic = widget.topic;
+    final audio = AppScope.of(context).audio;
     return Scaffold(
       body: SafeArea(
         child: Padding(
@@ -31,8 +50,13 @@ class TopicScreen extends StatelessWidget {
                     onTap: () => Navigator.of(context).pop(),
                   ),
                   const SizedBox(width: AppSizes.gap),
-                  Text('${topic.icon}  ${topic.titleDe}',
-                      style: Theme.of(context).textTheme.headlineMedium),
+                  Flexible(
+                    child: GestureDetector(
+                      onTap: () => audio.speak(topic.titleTarget, lang: 'de'),
+                      child: Text('${topic.icon}  ${topic.titleTarget}',
+                          style: Theme.of(context).textTheme.headlineMedium),
+                    ),
+                  ),
                 ],
               ),
               Expanded(
@@ -41,12 +65,23 @@ class TopicScreen extends StatelessWidget {
                     spacing: 40,
                     runSpacing: 24,
                     children: [
-                      for (final l in lessons)
+                      for (var i = 0; i < topic.lessons.length; i++)
                         Column(
                           mainAxisSize: MainAxisSize.min,
                           children: [
-                            BigButton(emoji: l, size: 130, onTap: () {}),
+                            BigButton(
+                              emoji: _numbers[i % _numbers.length],
+                              size: 130,
+                              color: AppColors.islands[i % AppColors.islands.length],
+                              semanticLabel: 'Ders ${i + 1}',
+                              onTap: () => Navigator.of(context).push(
+                                MaterialPageRoute(
+                                  builder: (_) => FlashcardActivity(lesson: topic.lessons[i]),
+                                ),
+                              ),
+                            ),
                             const SizedBox(height: 8),
+                            // Faz 3: kazanılan yıldızlar
                             const Text('☆☆☆', style: TextStyle(fontSize: 28, color: AppColors.star)),
                           ],
                         ),
@@ -56,7 +91,7 @@ class TopicScreen extends StatelessWidget {
               ),
               const Align(
                 alignment: Alignment.centerLeft,
-                child: Mascot(message: 'Los geht\'s!'),
+                child: Mascot(message: "Los geht's!"),
               ),
             ],
           ),

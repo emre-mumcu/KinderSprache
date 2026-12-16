@@ -1,0 +1,63 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_tts/flutter_tts.dart';
+
+/// Ses çıkışı soyutlaması. İleride kayıtlı ses dosyaları için ikinci bir
+/// implementasyon eklenebilir; ekranlar yalnızca bu arayüzü bilir.
+abstract class AudioService {
+  /// [lang]: "de", "tr" gibi dil kodu.
+  Future<void> speak(String text, {required String lang});
+  Future<void> stop();
+}
+
+/// Cihazın metin okuma (TTS) motorunu kullanır; çevrimdışı çalışır.
+class TtsAudioService implements AudioService {
+  TtsAudioService({this.speechRate = 0.45});
+
+  /// 0.0–1.0; çocuklar için yavaş tutulur.
+  double speechRate;
+
+  final FlutterTts _tts = FlutterTts();
+  String? _currentLang;
+  bool _ready = false;
+  bool _unsupported = false;
+
+  static const _locales = {'de': 'de-DE', 'tr': 'tr-TR', 'en': 'en-US'};
+
+  Future<void> _init() async {
+    if (_ready || _unsupported) return;
+    try {
+      await _tts.awaitSpeakCompletion(true);
+      await _tts.setSpeechRate(speechRate);
+      await _tts.setPitch(1.05);
+      _ready = true;
+    } catch (e) {
+      // Ör. Linux: eklenti desteği yok → sessiz mod.
+      _unsupported = true;
+      debugPrint('TTS kullanılamıyor: $e');
+    }
+  }
+
+  @override
+  Future<void> speak(String text, {required String lang}) async {
+    await _init();
+    if (_unsupported) return;
+    try {
+      if (_currentLang != lang) {
+        await _tts.setLanguage(_locales[lang] ?? lang);
+        _currentLang = lang;
+      }
+      await _tts.stop();
+      await _tts.speak(text);
+    } catch (e) {
+      debugPrint('TTS hatası: $e');
+    }
+  }
+
+  @override
+  Future<void> stop() async {
+    if (!_ready) return;
+    try {
+      await _tts.stop();
+    } catch (_) {}
+  }
+}

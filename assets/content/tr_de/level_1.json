@@ -1,0 +1,100 @@
+{
+  "level": 1,
+  "source": "tr",
+  "target": "de",
+  "topics": [
+    {
+      "id": "greetings",
+      "icon": "👋",
+      "title": { "tr": "Merhaba!", "de": "Hallo!" },
+      "lessons": [
+        {
+          "id": "greetings_1",
+          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "items": [
+            { "id": "hallo", "emoji": "🙋", "de": "Hallo!", "tr": "Merhaba!" },
+            { "id": "guten_morgen", "emoji": "🌅", "de": "Guten Morgen!", "tr": "Günaydın!" },
+            { "id": "tschuess", "emoji": "👋", "de": "Tschüss!", "tr": "Hoşça kal!" },
+            { "id": "bis_morgen", "emoji": "📅", "de": "Bis morgen!", "tr": "Yarın görüşürüz!" },
+            { "id": "danke", "emoji": "🙏", "de": "Danke!", "tr": "Teşekkürler!" },
+            { "id": "bitte", "emoji": "🎁", "de": "Bitte!", "tr": "Lütfen! / Buyrun!" }
+          ]
+        },
+        {
+          "id": "greetings_2",
+          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "items": [
+            { "id": "ja", "emoji": "👍", "de": "Ja!", "tr": "Evet!" },
+            { "id": "nein", "emoji": "👎", "de": "Nein!", "tr": "Hayır!" },
+            { "id": "wie_gehts", "emoji": "🤔", "de": "Wie geht's?", "tr": "Nasılsın?" },
+            { "id": "mir_gehts_gut", "emoji": "😊", "de": "Mir geht's gut!", "tr": "İyiyim!" },
+            { "id": "entschuldigung", "emoji": "🙇", "de": "Entschuldigung!", "tr": "Özür dilerim! / Affedersin!" },
+            { "id": "gute_nacht", "emoji": "🌙", "de": "Gute Nacht!", "tr": "İyi geceler!" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "needs",
+      "icon": "🆘",
+      "title": { "tr": "Yardım", "de": "Ich brauche Hilfe" },
+      "lessons": [
+        {
+          "id": "needs_1",
+          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "items": [
+            { "id": "toilette", "emoji": "🚽", "de": "Ich muss auf die Toilette.", "tr": "Tuvalete gitmem lazım." },
+            { "id": "durst", "emoji": "🥤", "de": "Ich habe Durst.", "tr": "Susadım." },
+            { "id": "hunger", "emoji": "🍞", "de": "Ich habe Hunger.", "tr": "Acıktım." },
+            { "id": "schlecht", "emoji": "🤢", "de": "Mir ist schlecht.", "tr": "Midem bulanıyor." },
+            { "id": "bauchweh", "emoji": "🤕", "de": "Mein Bauch tut weh.", "tr": "Karnım ağrıyor." },
+            { "id": "kalt", "emoji": "🥶", "de": "Mir ist kalt.", "tr": "Üşüdüm." }
+          ]
+        },
+        {
+          "id": "needs_2",
+          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "items": [
+            { "id": "verstehe_nicht", "emoji": "❓", "de": "Ich verstehe das nicht.", "tr": "Anlamıyorum." },
+            { "id": "weiss_nicht", "emoji": "🤷", "de": "Ich weiß es nicht.", "tr": "Bilmiyorum." },
+            { "id": "helfen", "emoji": "🆘", "de": "Kannst du mir helfen?", "tr": "Bana yardım eder misin?" },
+            { "id": "noch_einmal", "emoji": "🔁", "de": "Noch einmal, bitte.", "tr": "Bir daha, lütfen." },
+            { "id": "langsamer", "emoji": "🐢", "de": "Langsamer, bitte.", "tr": "Daha yavaş, lütfen." },
+            { "id": "fertig", "emoji": "✅", "de": "Ich bin fertig.", "tr": "Bitirdim." }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "teacher",
+      "icon": "🧑‍🏫",
+      "title": { "tr": "Öğretmen diyor ki", "de": "Die Lehrerin sagt" },
+      "lessons": [
+        {
+          "id": "teacher_1",
+          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "items": [
+            { "id": "setz_dich", "emoji": "🪑", "de": "Setz dich!", "tr": "Otur!" },
+            { "id": "steh_auf", "emoji": "🧍", "de": "Steh auf!", "tr": "Ayağa kalk!" },
+            { "id": "hoer_zu", "emoji": "👂", "de": "Hör zu!", "tr": "Dinle!" },
+            { "id": "sei_leise", "emoji": "🤫", "de": "Sei leise!", "tr": "Sessiz ol!" },
+            { "id": "schau_her", "emoji": "👀", "de": "Schau her!", "tr": "Buraya bak!" },
+            { "id": "komm_her", "emoji": "👈", "de": "Komm her!", "tr": "Buraya gel!" }
+          ]
+        },
+        {
+          "id": "teacher_2",
+          "activities": ["flashcard", "listen_choose", "memory", "speak"],
+          "items": [
+            { "id": "buch_auf", "emoji": "📖", "de": "Mach das Buch auf!", "tr": "Kitabı aç!" },
+            { "id": "pack_ein", "emoji": "🎒", "de": "Pack deine Sachen ein!", "tr": "Eşyalarını çantana koy!" },
+            { "id": "raeum_auf", "emoji": "🧹", "de": "Räum auf!", "tr": "Ortalığı topla!" },
+            { "id": "haende_waschen", "emoji": "🧼", "de": "Wasch dir die Hände!", "tr": "Ellerini yıka!" },
+            { "id": "reihe", "emoji": "🚶🚶🚶", "de": "Stellt euch in einer Reihe auf!", "tr": "Sıraya girin!" },
+            { "id": "melde_dich", "emoji": "✋", "de": "Melde dich!", "tr": "Parmak kaldır!" }
+          ]
+        }
+      ]
+    }
+  ]
+}
